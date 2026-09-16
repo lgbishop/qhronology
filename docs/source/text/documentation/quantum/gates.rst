@@ -729,6 +729,24 @@ Read-only properties
 
    \hrulefillthick
 
+.. autoproperty:: qhronology.quantum.gates.QuantumGate.qasm
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. autoproperty:: qhronology.quantum.gates.QuantumGate.parametrized
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. autoproperty:: qhronology.quantum.gates.QuantumGate.parameters
+
+.. raw:: latex
+
+   \hrulefillthick
+
 .. _`sec:docs_gates_methods`:
 
 Methods
@@ -1532,6 +1550,209 @@ Methods
 .. raw:: latex
 
    \newpage
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. automethod:: qhronology.quantum.gates.QuantumGate.definition
+
+   .. raw:: latex
+
+      \begin{adjustwidth}{0.00cm}{0cm}
+
+   .. rubric:: :styleheader6:`Examples`
+
+   .. raw:: latex
+
+      \begin{code}
+
+   .. code:: python
+
+      >>> Not(targets=[0, 1]).definition()
+      gate xx q_0, q_1 {
+        x q_0;
+        x q_1;
+      }
+
+   .. raw:: latex
+
+      \end{code}
+
+   .. raw:: latex
+
+      \begin{code}
+
+   .. code:: python
+
+      >>> Rotation(
+      ...     axis=3,
+      ...     angle="π / 2",
+      ...     targets=[1, 2],
+      ...     controls=[0],
+      ... ).definition()
+      gate rzrz(p_0) q_0, q_1 {
+        rz(p_0) q_0;
+        rz(p_0) q_1;
+      }
+
+   .. raw:: latex
+
+      \end{code}
+
+   .. raw:: latex
+
+      \begin{code}
+
+   .. code:: python
+
+      >>> GateInterleave(
+      ...     Hadamard(targets=[0, 2], controls=[1]),
+      ...     Hadamard(targets=[4, 5], anticontrols=[3]),
+      ... ).definition()
+      gate hh q_0, q_1 {
+        h q_0;
+        h q_1;
+      }
+
+   .. raw:: latex
+
+      \end{code}
+
+   .. raw:: latex
+
+      \begin{code}
+
+   .. code:: python
+
+      >>> GateStack(
+      ...     Phase(phase=sp.pi, targets=[0, 1]),
+      ...     Phase(phase=sp.pi / 2, targets=[0, 1, 2]),
+      ...     Phase(phase=sp.pi / 4, targets=[0, 1, 2, 3]),
+      ... ).definition()
+      gate zz q_0, q_1 {
+        z q_0;
+        z q_1;
+      }
+      gate sss q_0, q_1, q_2 {
+        s q_0;
+        s q_1;
+        s q_2;
+      }
+      gate tttt q_0, q_1, q_2, q_3 {
+        t q_0;
+        t q_1;
+        t q_2;
+        t q_3;
+      }
+
+   .. raw:: latex
+
+      \end{code}
+
+   .. raw:: latex
+
+      \end{adjustwidth}
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. automethod:: qhronology.quantum.gates.QuantumGate.compile
+
+   .. raw:: latex
+
+      \begin{adjustwidth}{0.00cm}{0cm}
+
+   .. rubric:: :styleheader6:`Examples`
+
+   .. raw:: latex
+
+      \begin{code}
+
+   .. code:: python
+
+      >>> Swap(targets=[1, 2], controls=[0], exponent=1 / 2).compile()
+      ctrl @ pow(0.5) @ swap q[0], q[1], q[2];
+
+   .. raw:: latex
+
+      \end{code}
+
+   .. raw:: latex
+
+      \begin{code}
+
+   .. code:: python
+
+      >>> Fourier(
+      ...     targets=[1, 2, 3],
+      ...     controls=[0],
+      ...     anticontrols=[4],
+      ...     conjugation=True,
+      ... ).compile()
+      gate fff q_0, q_1, q_2 {
+        h q_0;
+        ctrl @ pow(0.5) @ z q_1, q_0;
+        ctrl @ pow(0.25) @ z q_2, q_0;
+        h q_1;
+        ctrl @ pow(0.5) @ z q_2, q_1;
+        h q_2;
+      }
+      ctrl @ negctrl @ inv @ fff q[0], q[4], q[1], q[2], q[3];
+
+   .. raw:: latex
+
+      \end{code}
+
+   .. raw:: latex
+
+      \begin{code}
+
+   .. code:: python
+
+      >>> GateStack(
+      ...     Phase(phase=sp.pi / 3, targets=[0, 1], conjugation=True),
+      ...     Hadamard(targets=[0, 1], controls=[2]),
+      ... ).compile(expand=True)
+      inv @ p(pi/3) q[0];
+      inv @ p(pi/3) q[1];
+      ctrl @ h q[4], q[2];
+      ctrl @ h q[4], q[3];
+
+   .. raw:: latex
+
+      \end{code}
+
+   .. raw:: latex
+
+      \begin{code}
+
+   .. code:: python
+
+      >>> GateStack(
+      ...     Fourier(targets=[0, 1], composite=False),
+      ...     Fourier(targets=[0, 1], reverse=True),
+      ... ).compile(expand=True)
+      gate f q_0 {
+        h q_0;
+      }
+      gate FF q_0, q_1 {
+        h q_1;
+        h q_0;
+        ctrl @ pow(0.5) @ z q_0, q_0;
+      }
+      f q[0];
+      f q[1];
+      FF q[2], q[3];
+
+   .. raw:: latex
+
+      \end{code}
+
+   .. raw:: latex
+
+      \end{adjustwidth}
 
 .. raw:: latex
 
@@ -2563,9 +2784,9 @@ Please be aware that the documentation of these subclasses included hereafter co
       >>> W = Phase(phase="w", dim=3, label="W")
       >>> W.output()
       Matrix([
-      [1, 0,    0],
-      [0, w,    0],
-      [0, 0, w**2]])
+      [1,        0,          0],
+      [0, exp(I*w),          0],
+      [0,        0, exp(2*I*w)]])
       >>> W.diagram()
 
    .. raw:: latex

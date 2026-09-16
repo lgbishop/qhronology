@@ -20,7 +20,15 @@ from typing import Any
 import numpy as np
 
 from qhronology.mechanics.operations import densify
-from qhronology.quantum.gates import GateInterleave, GateStack, QuantumGate, _Single
+from qhronology.mechanics.matrices import encode, decode
+from qhronology.quantum.gates import (
+    GateInterleave,
+    GateStack,
+    Measurement,
+    Not,
+    QuantumGate,
+    _Single,
+)
 from qhronology.quantum.states import QuantumState
 from qhronology.utilities.classification import (
     Forms,
@@ -1614,3 +1622,183 @@ class QuantumCircuit(SymbolicsProperties):
             if type(gate) is GateInterleave:
                 gates[index] = gate.gates
         self.gates = flatten_list(gates)
+
+    def compile(
+        self,
+        return_string: bool | None = None,
+        dtype: type[num] | object | None = None,
+        expand: bool | None = None,
+        headings: bool | None = None,
+        align: bool | None = None,
+    ) -> None | str:
+        """Compile the quantum circuit to OpenQASM.
+
+        Currently, OpenQASM (version 3) is the sole supported target language, though support for other languages may be implemented in future. In accordance with this standard, only numerical circuits with :math:`2`-dimensional (qubit) systems can be compiled, and no post-processing operations (i.e., traces and postselections) are supported. Additionally, measurements are always performed in the :math:`z`-basis, with each measured qubit being assigned a corresponding classical bit onto which its measurement results are conferred.
+
+        By setting the :python:`return_string` argument to :python:`True`, the compiled OpenQASM program can be obtained as a multiline string, which can subsequently be written to a file in the standard way (or any variation thereof):
+
+        .. raw:: latex
+
+           \\begin{code}
+
+        .. code:: python
+
+           compiled = circuit.compiled(return_string=True)
+           file = open("circuit.qasm", "w+")
+           file.write(compiled)
+           file.close()
+
+        .. raw:: latex
+
+           \\end{code}
+
+        Arguments
+        ---------
+        return_string : bool
+            Whether to return the compiled representation as a multiline string.
+            If :python:`False`, the string is printed (not returned).
+            Defaults to :python:`False`.
+        dtype : type[num] | object
+            The data type to which the circuit's constants (gate coefficients, exponents, and parameters) in the compiled representation are cast.
+            If :python:`object`, conversion is not performed.
+            Defaults to :python:`object`.
+        expand : bool
+            Whether to expand any fundamentally unpartite gates targeting multiple systems into equivalent sequences of single-system gates.
+            Defaults to :python:`False`.
+        headings : bool
+            Whether to include section headings (as comments).
+            Defaults to :python:`False`.
+        align : bool
+            Whether to include a column-alignment comment.
+            Defaults to :python:`False`.
+
+        Returns
+        -------
+        None
+            Returned if :python:`return_string` is :python:`False`.
+        str
+            The circuit's OpenQASM representation. Returned if :python:`return_string` is :python:`True`.
+
+        Note
+        ----
+        This method is currently experimental, and so non-conforming or otherwise invalid OpenQASM code may be assembled. Note also that not every gate provided by Qhronology has a corresponding definition in the OpenQASM language---those which cannot be compiled are:
+
+        - :py:class:`~qhronology.quantum.gates.QuantumGate`
+        - :py:class:`~qhronology.quantum.gates.GellMann`
+        - :py:class:`~qhronology.quantum.gates.Diagonal`
+        - (anti)controlled-:py:class:`~qhronology.quantum.gates.Measurement`
+
+        in addition to :py:class:`~qhronology.quantum.gates.GateInterleave` or :py:class:`~qhronology.quantum.gates.GateStack` instances containing them.
+
+        Note
+        ----
+        The input on each system must be in a non-superposition state in the computational basis, i.e., :math:`\\ket{0}` or :math:`\\ket{1}`. The corresponding input state is then replicated in the compilation via applying NOT gates to the appropriate systems of the default quantum register (initially in the state :math:`\\ket{0}^{\\otimes n}` for :math:`n` qubits).
+
+        Note
+        ----
+        Although the compiler goes to great effort to produce conformant OpenQASM code, it is ultimately the responsibility of the user to ensure that all circuit customizations are compatible with the OpenQASM standard (and the intended target implementation or architecture). In particular, this includes the formats of all constants (i.e., coefficients, exponents, and parameters). In some cases, a circuit and its compiled representation may not correspond exactly, even if the OpenQASM code was assembled without error.
+        """
+        if self.dim != 2:
+            raise ValueError("""Circuits with dimensionality not equal to 2 cannot be compiled.""")
+
+        dtype = object if dtype is None else dtype
+        expand = False if expand is None else expand
+        headings = False if headings is None else headings
+        align = False if align is None else align
+
+        compiled = []
+        circuit = copy.deepcopy(self)
+        circuit.decompactify()
+
+        targets_measurements = list(set(flatten_list(
+            [gate.targets for gate in self.gates if isinstance(gate, Measurement)]
+        )))
+        num_bits = len(targets_measurements)
+
+        header = []
+        header.append("OPENQASM 3.0;")
+        header.append("""include "stdgates.inc";""")
+        header.append("")
+
+        if headings is True:
+            header.append("// Registers")
+        header.append(f"qubit[{self.num_systems}] q;")
+        num_gates = 0
+        num_nots = 0
+        if len(self.inputs) != 0:
+            bitstring = encode(
+                integer=decode(circuit.input()),
+                num_systems=self.num_systems,
+                return_type=str,
+            )
+            for index, bit in enumerate(bitstring):
+                if bit == "1":
+                    header.append(f"{Not.QASM} q[{index}];")
+                    num_nots += 1
+        if num_bits > 0:
+            header.append(f"bit[{num_bits}] c;")
+        header.append("")
+
+        for gate in circuit.gates:
+            if isinstance(gate, Measurement) is True:
+                gate.controls = []
+                gate.anticontrols = []
+            gate_compiled = gate.compile(
+                return_string=True,
+                dtype=dtype,
+                expand=expand,
+            )
+            compiled.append(gate_compiled)
+
+        compiled = "\n".join(compiled)
+        split = compiled.split("\n")
+        definitions = []
+        definition = []
+        for index, line in enumerate(split):
+            if "{" in line:
+                definition.append(line)
+                split[index] = None
+            elif "}" in line:
+                definition.append(line)
+                definitions.append("\n".join(definition))
+                definition = []
+                split[index] = None
+            elif len(definition) != 0:
+                definition.append(line)
+                split[index] = None
+
+        definitions = list(dict.fromkeys(definitions))
+
+        if len(definitions) != 0:
+            definitions.append("")
+            if headings is True:
+                definitions.insert(0, "// Definitions")
+
+        instructions = [line for line in split if line != None]
+        for index, line in enumerate(instructions):
+            if "measure" in line:
+                bit = "".join([s for s in list(line) if s.isdigit()])
+                instructions[index] = (
+                    f"c[{targets_measurements.index(int(bit))}] = " + line
+                )
+
+        num_gates += len(instructions)
+
+        if headings is True and len(instructions) != 0:
+            instructions.insert(0, "// Instructions")
+
+        if align is True:
+            header.insert(
+                2,
+                "// @columns "
+                + f"{[0] * num_nots + list(range(1 if num_nots != 0 else 0, num_gates + 1 if num_nots != 0 else num_gates))}".replace(
+                    " ", ""
+                ),
+            )
+
+        compiled = header + definitions + instructions
+        compiled = "\n".join(compiled)
+        if return_string is True:
+            return compiled
+        else:
+            print(compiled)

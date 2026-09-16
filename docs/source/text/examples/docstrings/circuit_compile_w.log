@@ -1,0 +1,18 @@
+      ┏━┓                 
+|0⟩╶──┨R┠──●──────●──⨁─── 
+      ┗━┛ ┏┷┓     │       
+|0⟩╶──────┨H┠──●──⨁────── 
+          ┗━┛  │          
+|0⟩╶───────────⨁───────── 
+OPENQASM 3.0;
+include "stdgates.inc";
+
+// Registers
+qubit[3] q;
+
+// Instructions
+ry(1.9106332) q[0];
+ctrl @ h q[0], q[1];
+ctrl @ x q[1], q[2];
+ctrl @ x q[0], q[1];
+x q[0];

@@ -92,8 +92,13 @@ for f in $(find "./examples" -type f -name "*.py"); do
     # sed -i '/\.print(/d' "${PATH_SNIPPETS}/${NAME}.py"
     # sed -i '/print(/d' "${PATH_SNIPPETS}/${NAME}.py"
 
-    sed -n '1,/\# Results/p' "${PATH_SNIPPETS}/${NAME}.py" > "${PATH_SNIPPETS}/${NAME}.py.preresults"
-    sed -n '/\# Results/,$p' "${PATH_SNIPPETS}/${NAME}.py" > "${PATH_SNIPPETS}/${NAME}.py.postresults"
+    if grep -q "# Compile" "${PATH_SNIPPETS}/${NAME}.py"; then
+        sed -n '1,/\# Compile/p' "${PATH_SNIPPETS}/${NAME}.py" > "${PATH_SNIPPETS}/${NAME}.py.preresults"
+        sed -n '/\# Compile/,$p' "${PATH_SNIPPETS}/${NAME}.py" > "${PATH_SNIPPETS}/${NAME}.py.postresults"
+	else
+        sed -n '1,/\# Results/p' "${PATH_SNIPPETS}/${NAME}.py" > "${PATH_SNIPPETS}/${NAME}.py.preresults"
+        sed -n '/\# Results/,$p' "${PATH_SNIPPETS}/${NAME}.py" > "${PATH_SNIPPETS}/${NAME}.py.postresults"
+    fi
 
     sed -i 's/^/    /' "${PATH_SNIPPETS}/${NAME}.py.postresults"
     sed -i '1s/^/    print\(\"\"\)\n/' "${PATH_SNIPPETS}/${NAME}.py.postresults"

@@ -154,6 +154,7 @@ class QuantumGate(QuantumObject):
     UNIPARTITE = False
     PARAMETRIZED = False
     INVOLUTORY = False
+    QASM = "?"
 
     def __init__(
         self,
@@ -422,6 +423,15 @@ class QuantumGate(QuantumObject):
     @coefficient.setter
     def coefficient(self, coefficient: num | expr | str):
         self._coefficient = coefficient
+
+    @property
+    def qasm(self) -> str:
+        """The string representation of the gate in its OpenQASM definition."""
+        return QuantumGate.QASM
+
+    @qasm.setter
+    def qasm(self, qasm: str):
+        pass
 
     @property
     def parametrized(self) -> bool:
@@ -1069,6 +1079,277 @@ class QuantumGate(QuantumObject):
         # print(f"Total number of decompositions found: {len(found_sequences)}")
         return found_sequences
 
+    def definition(
+        self,
+        return_string: bool | None = None,
+    ) -> None | str:
+        """Construct the gate's OpenQASM definition.
+
+        Does nothing when the definition is already in the OpenQASM standard library (``stdgates.inc``).
+
+        Individual gates in :py:class:`~qhronology.quantum.gates.GateInterleave` and :py:class:`~qhronology.quantum.gates.GateStack` compositions are treated as being distinct, in which case multiple definitions appear sequentially.
+
+        Arguments
+        ---------
+        return_string : bool
+            Whether to return the definition as a multiline string.
+            If :python:`False`, the string is printed (not returned).
+            Defaults to :python:`False`.
+
+        Returns
+        -------
+        None
+            Returned if :python:`return_string` is :python:`False`.
+        str
+            The gate's OpenQASM definition. Returned if :python:`return_string` is :python:`True`.
+        """
+        return_string = False if return_string is None else return_string
+
+        num_parameters = len(self.parameters)
+        definition = []
+        if len(self.targets) > 1:
+            definition.append(
+                "gate "
+                + (len(self.targets) if self.UNIPARTITE is True else 1) * f"{self.qasm}"
+                + (num_parameters >= 1 and self.parametrized is True)
+                * f"({", ".join(f"p_{n}" for n in range(0, num_parameters))})"
+                + " "
+                + ", ".join([f"q_{n}" for n in range(0, len(self.targets))])
+                + " {",
+            )
+
+            if self.UNIPARTITE is True:
+                for t in range(0, len(self.targets)):
+                    definition.append(
+                        "  "
+                        + f"{self.qasm}"
+                        + (num_parameters >= 1 and self.parametrized is True)
+                        * f"({", ".join(f"p_{n}" for n in range(0, num_parameters))})"
+                        + " "
+                        + f"q_{t}"
+                        + ";"
+                    )
+                    # Not needed anymore.
+                    # if isinstance(self, Unitary):
+                    #     definition.append(f"  gphase(-p_0/2);")
+
+            definition.append("}")
+
+        definition = "\n".join(definition)
+        if return_string is True:
+            return definition
+        else:
+            print(definition)
+
+    def compile(
+        self,
+        return_string: bool | None = None,
+        dtype: type[num] | object | None = None,
+        expand: bool | None = None,
+    ) -> None | str:
+        """Compile the quantum gate to OpenQASM.
+
+        Includes any necessary gate definitions, in addition to instructions.
+
+        Arguments
+        ---------
+        return_string : bool
+            Whether to return the compiled representation as a multiline string.
+            If :python:`False`, the string is printed (not returned).
+            Defaults to :python:`False`.
+        dtype : type[num] | object
+            The data type to which the circuit's constants (gate coefficients, exponents, and parameters) in the compiled representation are cast.
+            If :python:`object`, conversion is not performed.
+            Defaults to :python:`object`.
+        expand : bool
+            Whether to expand any fundamentally unpartite gates targeting multiple systems into equivalent sequences of single-system gates.
+            Defaults to :python:`False`.
+
+        Returns
+        -------
+        None
+            Returned if :python:`return_string` is :python:`False`.
+        str
+            The gate's OpenQASM instruction(s). Returned if :python:`return_string` is :python:`True`.
+        """
+        return_string = False if return_string is None else return_string
+        dtype = object if dtype is None else dtype
+        expand = False if expand is None else expand
+
+        if self.dim != 2:
+            raise ValueError("""Gates with dimensionality not equal to 2 cannot be compiled.""")
+
+        gates = []
+        if hasattr(self, "_gates"):
+            gates = self.gates
+        else:
+            gates.append(self)
+
+        expands = [expand for gate in gates]
+
+        nums_systems = []
+        for index, gate in enumerate(gates):
+            if gate.qasm == "?":
+                raise TypeError(f"""The `{type(gate).__name__}` gate subclass cannot be compiled.""")
+
+            # Force expand
+            if isinstance(gate, Measurement):
+                expands[index] = True
+
+            # Force no-expand
+            if isinstance(gate, Fourier):
+                if gate.composite is True:
+                    expands[index] = False
+
+            expanded = [copy.deepcopy(gate)]
+            if expands[index] is True:
+                if gate.UNIPARTITE is True or isinstance(gate, Measurement) or isinstance(gate, Fourier):
+                    expanded = [
+                        copy.deepcopy(gate) for g in range(0, len(gate.targets))
+                    ]
+                    for i, g in enumerate(expanded):
+                        expanded[i].targets = [gate.targets[i]]
+                    gates[index] = expanded
+            nums_systems.append([g.num_systems for g in expanded])
+
+        gates = flatten_list(gates)
+        num_systems_shift = [list(set(num_systems))[0] for num_systems in nums_systems]
+        num_systems_shift = [
+            sum(num_systems_shift[0:n]) for n in range(0, len(num_systems_shift))
+        ]
+        num_systems_shift = [
+            [num_systems_shift[n]] * len(nums_systems[n])
+            for n in range(0, len(num_systems_shift))
+        ]
+        num_systems_shift = flatten_list(num_systems_shift)
+
+        # Compile
+        definitions = []
+        instructions = []
+        for index, gate in enumerate(gates):
+            parameters = [
+                symbolize_expression(parameter, gate.symbols_list)
+                for parameter in gate.parameters
+            ]
+
+            for i, parameter in enumerate(parameters):
+                try:
+                    parameters_cast = np.array([parameter], dtype=dtype)[0]
+                except:
+                    pass
+                else:
+                    parameter = parameters_cast
+
+                # For now, disable parameters from being complex as none of the supported gates take such types.
+                if isinstance(parameter, complex):
+                    parameter = parameter.real
+
+                # Check parameters are complex and convert to f"{real} + {imag}im" format (with correct dtypes) as necessary.
+                # Currently unused - see above.
+                if issubclass(type(dtype), complex) or issubclass(type(parameter), complex):
+                    try:
+                        parameter_imag = parameter.imag
+                    except:
+                        parameter_complex = f"{parameter.real}"
+                    else:
+                        parameter_complex = (
+                            f"{parameter.real}"
+                            + (1 if parameter_imag != 0 else 0)
+                            * f" + {parameter_imag}im"
+                        )
+                    parameter = parameter_complex
+
+                parameters[i] = parameter
+
+            # Not needed anymore.
+            # if isinstance(gate, Unitary) and len(gate.targets) == 1:
+            #     gphase = -1 * parameters[0] / 2
+            #     gphase = str(gphase).rstrip("0") if "." in str(gphase) else str(gphase)
+            #     gphase = str(gphase) + "0" if str(gphase)[-1] == "." else str(gphase)
+
+            for i, parameter in enumerate(parameters):
+                parameter = str(parameter).rstrip("0") if "." in str(parameter) else str(parameter)
+                parameters[i] = str(parameter) + "0" if str(parameter)[-1] == "." else str(parameter)
+
+            definition = gate.definition(return_string=True)
+            if definition not in definitions:
+                definitions.append(definition)
+
+            exponent = 1 if gate.exponent is None else gate.exponent
+            exponent = symbolize_expression(exponent, gate.symbols_list)
+            exponentiate = False
+            if exponent != 1:
+                exponentiate = True
+                if dtype is not None:
+                    try:
+                        exponent_cast = np.array([exponent], dtype=dtype)[0]
+                    except:
+                        pass
+                    else:
+                        exponent = exponent_cast
+
+                # For now, disable exponent from being complex as none of the supported gates take such types.
+                if isinstance(exponent, complex):
+                    exponent = exponent.real
+
+            exponent = str(exponent).rstrip("0") if "." in str(exponent) else str(exponent)
+            exponent = str(exponent) + "0" if str(exponent)[-1] == "." else str(exponent)
+
+            coefficient = 1 if gate.coefficient is None else gate.coefficient
+            coefficient = symbolize_expression(coefficient, gate.symbols_list)
+            global_phase = False
+            if coefficient != 1:
+                coefficient = sp.arg(coefficient)
+                global_phase = True
+                try:
+                    coefficient_cast = np.array([coefficient], dtype=dtype)[0]
+                except:
+                    pass
+                else:
+                    coefficient = coefficient_cast
+
+                # For now, disable coefficient from being complex as none of the supported gates take such types.
+                if isinstance(coefficient, complex):
+                    coefficient = coefficient.real
+
+            coefficient = str(coefficient).rstrip("0") if "." in str(coefficient) else str(coefficient)
+            coefficient = str(coefficient) + "0" if str(coefficient)[-1] == "." else str(coefficient)
+
+            instructions.append(
+                (isinstance(gate, Measurement) is False) * (len(gate.controls) * "ctrl @ "
+                + len(gate.anticontrols) * "negctrl @ "
+                + gate.conjugation * "inv @ "
+                + exponentiate * f"pow({exponent}) @ ")
+                + (
+                    len(gate.targets)
+                    if gate.UNIPARTITE is True or isinstance(gate, Fourier)
+                    else 1
+                )
+                * f"{gate.qasm}"
+                + (len(parameters) >= 1 and gate.parametrized is True)
+                * f"({", ".join(parameters)})"
+                + " "
+                + ", ".join(
+                    [
+                        f"q[{n + (num_systems_shift[index] if isinstance(self, GateStack) else 0)}]"
+                        for n in gate.controls + gate.anticontrols + gate.targets
+                    ]
+                )
+                + ";"
+                + global_phase * f" gphase({coefficient});"
+            )
+            # Not needed anymore.
+            # if isinstance(gate, Unitary) and len(gate.targets) == 1:
+            #     instructions[-1] += f" gphase({gphase});"
+
+        compiled = definitions + instructions
+        compiled = [line for line in compiled if line != ""]
+        compiled = "\n".join(compiled)
+        if return_string is True:
+            return compiled
+        else:
+            print(compiled)
+
 
 class Unitary(QuantumGate):
     """A subclass for creating :math:`2`-dimensional unitary gates and storing their metadata.
@@ -1117,6 +1398,7 @@ class Unitary(QuantumGate):
     PARAMETRIZED = True
     INVOLUTORY = False
     DIM = 2
+    QASM = "U"
 
     def __init__(
         self,
@@ -1143,7 +1425,15 @@ class Unitary(QuantumGate):
         pass
 
     @property
-    def parameters(self) -> tuple[num | expr | str, num | expr | str, num | expr | str]:
+    def qasm(self) -> str:
+        return Unitary.QASM
+
+    @qasm.setter
+    def qasm(self, qasm: str):
+        pass
+
+    @property
+    def parameters(self) -> tuple[num | expr | str]:
         """The 3-tuple of parameter values."""
         return self._parameters
 
@@ -1249,6 +1539,7 @@ class Pauli(QuantumGate):
         3: sp.Matrix([[1, 0], [0, -1]]),
     }
     LABELS = {0: "I", 1: "X", 2: "Y", 3: "Z"}
+    QASM = {0: "id", 1: "x", 2: "y", 3: "z"}
 
     def __init__(self, *args, index: int, **kwargs):
         self.index = index
@@ -1266,6 +1557,14 @@ class Pauli(QuantumGate):
 
     @dim.setter
     def dim(self, dim: int):
+        pass
+
+    @property
+    def qasm(self) -> str:
+        return Pauli.QASM[self.index]
+
+    @qasm.setter
+    def qasm(self, qasm: str):
         pass
 
     @property
@@ -1402,6 +1701,7 @@ class GellMann(QuantumGate):
         7: "λ_7",
         8: "λ_8",
     }
+    QASM = "?"
 
     def __init__(self, *args, index: int, **kwargs):
         self.index = index
@@ -1419,6 +1719,14 @@ class GellMann(QuantumGate):
 
     @dim.setter
     def dim(self, dim: int):
+        pass
+
+    @property
+    def qasm(self) -> str:
+        return GellMann.QASM
+
+    @qasm.setter
+    def qasm(self, qasm: str):
         pass
 
     @property
@@ -1513,6 +1821,7 @@ class Rotation(QuantumGate):
     PARAMETRIZED = True
     INVOLUTORY = False
     DIM = 2
+    QASM = {1: "rx", 2: "ry", 3: "rz"}
 
     def __init__(
         self, *args, axis: int, angle: num | expr | str | None = None, **kwargs
@@ -1532,6 +1841,14 @@ class Rotation(QuantumGate):
 
     @dim.setter
     def dim(self, dim: int):
+        pass
+
+    @property
+    def qasm(self) -> str:
+        return Rotation.QASM[self.axis]
+
+    @qasm.setter
+    def qasm(self, qasm: str):
         pass
 
     @property
@@ -1650,6 +1967,7 @@ class Phase(QuantumGate):
     UNIPARTITE = True
     PARAMETRIZED = True
     INVOLUTORY = False
+    QASM = "p"
 
     def __init__(
         self,
@@ -1662,6 +1980,22 @@ class Phase(QuantumGate):
         super().__init__(*args, **kwargs)
         phase = 2 * sp.pi / self.dim if phase is None else phase
         self.phase = phase
+
+    @property
+    def qasm(self) -> str:
+        phase = symbolize_expression(self.phase, self.symbols_list)
+        qasm = Phase.QASM
+        if phase == sp.pi:
+            qasm = "z"
+        if phase == sp.pi / 2:
+            qasm = "s"
+        if phase == sp.pi / 4:
+            qasm = "t"
+        return qasm
+
+    @qasm.setter
+    def qasm(self, qasm: str):
+        pass
 
     @property
     def parametrized(self) -> bool:
@@ -1784,6 +2118,7 @@ class Diagonal(QuantumGate):
     UNIPARTITE = True
     PARAMETRIZED = True
     INVOLUTORY = False
+    QASM = "?"
 
     def __init__(
         self,
@@ -1798,6 +2133,14 @@ class Diagonal(QuantumGate):
         args, kwargs = default_arguments(args, kwargs, QuantumGate, [("label", "D")])
         args, kwargs = fix_arguments(args, kwargs, QuantumGate, [("spec", None)])
         super().__init__(*args, **kwargs)
+
+    @property
+    def qasm(self) -> str:
+        return Diagonal.QASM
+
+    @qasm.setter
+    def qasm(self, qasm: str):
+        pass
 
     @property
     def entries(self) -> dict[int | list[int], num | expr | str]:
@@ -1883,6 +2226,7 @@ class Swap(QuantumGate):
     UNIPARTITE = False
     PARAMETRIZED = False
     INVOLUTORY = True
+    QASM = "swap"
 
     def __init__(self, *args, **kwargs):
         args, kwargs = default_arguments(
@@ -1894,6 +2238,14 @@ class Swap(QuantumGate):
             raise ValueError(
                 """A `targets` list of exactly two (2) system indices must be provided."""
             )
+
+    @property
+    def qasm(self) -> str:
+        return Swap.QASM
+
+    @qasm.setter
+    def qasm(self, qasm: str):
+        pass
 
     def matrix(
         self,
@@ -1925,6 +2277,17 @@ class Swap(QuantumGate):
                 permuted, dim=self.dim, numerical=numerical, array=array_intermediate, dtype=dtype
             ) * bra(level, dim=self.dim, numerical=numerical, array=array_intermediate, dtype=dtype)
         return cast(matrix, numerical=numerical, array=array, dtype=dtype)
+
+    def definition(
+        self,
+        return_string: bool | None = None,
+    ) -> None | str:
+        return_string = False if return_string is None else return_string
+
+        if return_string is True:
+            return ""
+        else:
+            print("")
 
 
 SWAP = Swap
@@ -1960,6 +2323,7 @@ class Summation(QuantumGate):
     UNIPARTITE = True
     PARAMETRIZED = True
     INVOLUTORY = False
+    QASM = {"odd": "x", "even": "id"}
 
     def __init__(self, *args, shift: int | None = None, **kwargs):
         shift = 1 if shift is None else shift
@@ -1967,6 +2331,14 @@ class Summation(QuantumGate):
         args, kwargs = default_arguments(args, kwargs, QuantumGate, [("label", "Σ")])
         args, kwargs = fix_arguments(args, kwargs, QuantumGate, [("spec", None)])
         super().__init__(*args, **kwargs)
+
+    @property
+    def qasm(self) -> str:
+        return Summation.QASM["even" if self.shift % 2 == 0 else "odd"]
+
+    @qasm.setter
+    def qasm(self, qasm: str):
+        pass
 
     @property
     def shift(self) -> int:
@@ -2057,6 +2429,7 @@ class Not(Summation):
     INVOLUTORY = True
     DIM = 2
     SHIFT = 1
+    QASM = "x"
 
     def __init__(self, *args, **kwargs):
         args, kwargs = default_arguments(
@@ -2073,6 +2446,14 @@ class Not(Summation):
 
     @dim.setter
     def dim(self, dim: int):
+        pass
+
+    @property
+    def qasm(self) -> str:
+        return Not.QASM
+
+    @qasm.setter
+    def qasm(self, qasm: str):
         pass
 
     @property
@@ -2133,11 +2514,20 @@ class Hadamard(QuantumGate):
     UNIPARTITE = True
     PARAMETRIZED = False
     INVOLUTORY = False
+    QASM = "h"
 
     def __init__(self, *args, **kwargs):
         args, kwargs = default_arguments(args, kwargs, QuantumGate, [("label", "H")])
         args, kwargs = fix_arguments(args, kwargs, QuantumGate, [("spec", None)])
         super().__init__(*args, **kwargs)
+
+    @property
+    def qasm(self) -> str:
+        return Hadamard.QASM
+
+    @qasm.setter
+    def qasm(self, qasm: str):
+        pass
 
     def matrix(
         self,
@@ -2242,6 +2632,7 @@ class Fourier(QuantumGate):
     UNIPARTITE = False
     PARAMETRIZED = False
     INVOLUTORY = False
+    QASM = {False: "f", True: "F"}
 
     def __init__(
         self,
@@ -2257,6 +2648,14 @@ class Fourier(QuantumGate):
         super().__init__(*args, **kwargs)
         self.composite = composite
         self.reverse = reverse
+
+    @property
+    def qasm(self) -> str:
+        return Fourier.QASM[self.reverse]
+
+    @qasm.setter
+    def qasm(self, qasm: str):
+        pass
 
     @property
     def composite(self) -> bool:
@@ -2370,6 +2769,54 @@ class Fourier(QuantumGate):
             matrix = tensor_product(*ordered)
         return cast(matrix, numerical=numerical, array=array, dtype=dtype)
 
+    def definition(
+        self,
+        return_string: bool | None = None,
+    ) -> None | str:
+        return_string = False if return_string is None else return_string
+
+        definition = []
+        if len(self.targets) > 1 or self.composite is False:
+            definition.append(
+                "gate "
+                + len(self.targets) * f"{self.qasm}"
+                + " "
+                + ", ".join([f"q_{n}" for n in range(0, len(self.targets))])
+                + " {",
+            )
+            targets = list(range(0, len(self.targets)))
+
+            if self.reverse is True:
+                targets.reverse()
+
+            for t in targets:
+                count = len(targets) - t
+                for c in range(0, count):
+                    if c == 0:
+                        definition.append(
+                            "  "
+                            + f"{Hadamard.QASM} "
+                            + f"q_{t}"
+                            + ";"
+                        )
+                    else:
+                        definition.append(
+                            "  "
+                            + f"ctrl @ "
+                            + f"pow({float(1 / 2**c)}) @ "
+                            + f"{Phase(phase=sp.pi).qasm} "
+                            + f"q_{targets[t + c]}, "
+                            + f"q_{t};"
+                        )
+
+            definition.append("}")
+
+        definition = "\n".join(definition)
+        if return_string is True:
+            return definition
+        else:
+            print(definition)
+
 
 QFT = Fourier
 
@@ -2421,6 +2868,7 @@ class Measurement(QuantumGate):
 
     UNIPARTITE = False
     PARAMETRIZED = False
+    QASM = "measure"
 
     def __init__(
         self,
@@ -2440,6 +2888,14 @@ class Measurement(QuantumGate):
         )
         args, kwargs = fix_arguments(args, kwargs, QuantumGate, [("spec", None)])
         super().__init__(*args, **kwargs)
+
+    @property
+    def qasm(self) -> str:
+        return Measurement.QASM
+
+    @qasm.setter
+    def qasm(self, qasm: str):
+        pass
 
     @property
     def operators(self) -> list[mat | arr | QuantumObject]:
@@ -2504,6 +2960,17 @@ class Measurement(QuantumGate):
         return generate_identity(
             self.dim**self.num_systems, numerical=numerical, array=array, dtype=dtype
         )
+
+    def definition(
+        self,
+        return_string: bool | None = None,
+    ) -> None | str:
+        return_string = False if return_string is None else return_string
+
+        if return_string is True:
+            return ""
+        else:
+            print("")
 
 
 METER = Measurement
@@ -2810,6 +3277,32 @@ class GateInterleave(QuantumGate):
             gate = conjugate_transpose(gate)
 
         return cast(gate, numerical=numerical, array=array, dtype=dtype)
+
+    def definition(
+        self,
+        return_string: bool | None = None,
+        bingus: bool | None = None,
+    ) -> None | str:
+        return_string = False if return_string is None else return_string
+
+        gates = []
+        if hasattr(self, '_gates'):
+            gates = self.gates
+        else:
+            gates.append(self)
+
+        definitions = []
+        for index, gate in enumerate(gates):
+            definition = gate.definition(return_string=True)
+            if definition not in definitions:
+                definitions.append(definition)
+
+        definitions = [definition for definition in definitions if definition != ""]
+        definitions = "\n".join(definitions)
+        if return_string is True:
+            return definitions
+        else:
+            print(definitions)
 
 
 INTERLEAVE = GateInterleave
