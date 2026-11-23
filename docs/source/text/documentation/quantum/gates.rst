@@ -1613,7 +1613,7 @@ Most of the canonical gates used in standard quantum computing theory are implem
    * - :py:class:`~qhronology.quantum.gates.Hadamard`
      - :python:`HAD`
      - variable (qudits)
-     - unipartite, multipartite
+     - unipartite
    * - :py:class:`~qhronology.quantum.gates.Fourier`
      - :python:`QFT`
      - variable (qudits)
