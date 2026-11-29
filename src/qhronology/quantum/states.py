@@ -343,7 +343,7 @@ class QuantumState(QuantitiesMixin, OperationsMixin, QuantumObject):
         conjugation: bool | None = None,
         norm: bool | num | expr | str | None = None,
     ) -> None | str:
-        """Print or return a mathematical expression of the quantum state as a string.
+        """Construct a mathematical expression of the quantum state as a string.
 
         Note that this method is essentially a wrapper on the :py:meth:`~qhronology.quantum.states.QuantumState.output` method, and so includes its arguments.
 
@@ -358,6 +358,7 @@ class QuantumState(QuantitiesMixin, OperationsMixin, QuantumObject):
             Defaults to :python:`False`.
         return_string : bool
             Whether to return the mathematical expression as a string.
+            If :python:`False`, the string is printed (not returned).
             Defaults to :python:`False`.
         numerical : bool
             Whether to cast the matrix elements as floating-point values (:python:`True`) (if possible) or exact values (:python:`False`).

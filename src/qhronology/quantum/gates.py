@@ -481,7 +481,7 @@ class QuantumGate(QuantumObject):
         matrix = tensor_product(operator, *[identity] * (self.num_systems - len(self.targets)))
         permutation = self.systems
         for i, t in enumerate(self.targets):
-           permutation[i], permutation[t] = permutation[t], permutation[i]
+            permutation[i], permutation[t] = permutation[t], permutation[i]
         matrix = permute_tensor_product(matrix, permutation, self.dim)
         return cast(matrix, numerical=numerical, array=array, dtype=dtype)
 
@@ -682,7 +682,7 @@ class QuantumGate(QuantumObject):
         exponent: bool | num | expr | str | None = None,
         coefficient: bool | num | expr | str | None = None,
     ) -> None | str:
-        """Print or return a mathematical expression of the quantum gate as a string.
+        """Construct a mathematical expression of the quantum gate as a string.
 
         Note that this method is essentially a wrapper on the :py:meth:`~qhronology.quantum.gates.QuantumGate.output` method, and so includes its arguments.
 
@@ -697,6 +697,7 @@ class QuantumGate(QuantumObject):
             Defaults to :python:`False`.
         return_string : bool
             Whether to return the mathematical expression as a string.
+            If :python:`False`, the string is printed (not returned).
             Defaults to :python:`False`.
         numerical : bool
             Whether to cast the matrix elements as floating-point values (:python:`True`) (if possible) or exact values (:python:`False`).
@@ -1092,7 +1093,7 @@ class Unitary(QuantumGate):
            \\begin{bmatrix} \\cos(\\theta/2) & -\\e^{\\eye\\lambda}\\sin(\\theta/2) \\\\
            \\e^{\\eye\\phi}\\sin(\\theta/2) & \\e^{\\eye(\\phi + \\lambda)}\\cos(\\theta/2) \\end{bmatrix},
 
-    where the *parameters* (:python:`parameters`) :math:`\\theta, \\phi, \\lambda \\in \\Reals` can be interpreted as angles. Note that this form is :math:`2\\pi`-periodic in each of its three parameters, and specifies any element of :math:`\\GroupUnitary(2)` (up to a global phase).
+    where the *parameters* (:python:`parameters`) :math:`\\theta, \\phi, \\lambda \\in \\Reals` can be interpreted as angles. Note that this form, which specifies any element of :math:`\\GroupUnitary(2)` (up to a global phase), is :math:`2\\pi`-periodic in both :math:`\\phi` and :math:`\\lambda`, and :math:`4\\pi`-periodic in :math:`\\theta`.
 
     This is fundamentally a single-system gate, and so a copy is placed on each of the subsystems corresponding to the indices in the :python:`targets` property.
 
@@ -1742,7 +1743,7 @@ class Diagonal(QuantumGate):
 
     This is built upon the :py:class:`~qhronology.quantum.gates.QuantumGate` class, and so inherits all of its attributes, properties, and methods.
 
-    Diagonal gates correspond to *diagonal operators* :math:`\\Diagonal`, which, in :math:`\\Dimension` dimensions, can be represented by :math:`\\Dimension \\times \\Dimension` diagonal matrices of the form
+    Diagonal gates correspond to *diagonal operators* :math:`\\Diagonal`, which in :math:`\\Dimension` dimensions can be represented by :math:`\\Dimension \\times \\Dimension` diagonal matrices of the form
 
     .. math::
 

@@ -1251,7 +1251,7 @@ class QuantumCircuit(SymbolicsProperties):
         visible: set[str] | None = None,
         return_string: bool | None = None,
     ) -> None | str:
-        """Print or return a diagram of the quantum circuit as a multiline string.
+        """Construct a diagram of the quantum circuit as a multiline string.
 
         Arguments
         ---------
@@ -1278,6 +1278,7 @@ class QuantumCircuit(SymbolicsProperties):
             Defaults to :python:`{"inputs", "gates", "outputs"}`.
         return_string : bool
             Whether to return the assembled diagram as a multiline string.
+            If :python:`False`, the string is printed (not returned).
             Defaults to :python:`False`.
 
         Returns

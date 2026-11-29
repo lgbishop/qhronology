@@ -3113,7 +3113,7 @@ class VisualizationMixin:
         style: str | None = None,
         return_string: bool | None = None,
     ) -> None | str:
-        """Print or return a circuit diagram of the quantum object as a multiline string.
+        """Construct a circuit diagram of the quantum object as a multiline string.
 
         Arguments
         ---------
@@ -3129,6 +3129,7 @@ class VisualizationMixin:
             Defaults to :python:`"unicode"`.
         return_string : bool
             Whether to return the assembled diagram as a multiline string.
+            If :python:`False`, the string is printed (not returned).
             Defaults to :python:`False`.
 
         Returns

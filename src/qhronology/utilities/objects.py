@@ -279,7 +279,7 @@ class QuantumObject(VisualizationMixin, SymbolicsProperties):
         simplification: bool | None = None,
         conjugation: bool | None = None,
     ) -> None | str:
-        """Print or return a mathematical expression of the quantum object as a string.
+        """Construct a mathematical expression of the quantum object as a string.
 
         Note that this method is essentially a wrapper on the :py:meth:`~qhronology.utilities.objects.QuantumObject.output` method, and so includes all of its arguments.
 
@@ -294,6 +294,7 @@ class QuantumObject(VisualizationMixin, SymbolicsProperties):
             Defaults to :python:`False`.
         return_string : bool
             Whether to return the mathematical expression as a string.
+            If :python:`False`, the string is printed (not returned).
             Defaults to :python:`False`.
         numerical : bool
             Whether to cast the matrix elements as floating-point values (:python:`True`) (if possible) or exact values (:python:`False`).
