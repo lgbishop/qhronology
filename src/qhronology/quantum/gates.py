@@ -151,6 +151,8 @@ class QuantumGate(QuantumObject):
     The indices specified in :python:`targets`, :python:`controls`, and :python:`anticontrols` must be distinct.
     """
 
+    UNIPARTITE = False
+    PARAMETRIZED = False
     INVOLUTORY = False
 
     def __init__(
@@ -420,6 +422,26 @@ class QuantumGate(QuantumObject):
     @coefficient.setter
     def coefficient(self, coefficient: num | expr | str):
         self._coefficient = coefficient
+
+    @property
+    def parametrized(self) -> bool:
+        """Whether the gate is parametrized."""
+        return self.PARAMETRIZED
+
+    @parametrized.setter
+    def parametrized(self, parametrized: bool):
+        pass
+
+    @property
+    def parameters(self) -> tuple[num | expr | str]:
+        """A tuple of the gate's parameter(s)."""
+        return ()
+
+    @parameters.setter
+    def parameters(
+        self, parameters: tuple[num | expr | str]
+    ):
+        pass
 
     def matrix(
         self,
@@ -1090,6 +1112,8 @@ class Unitary(QuantumGate):
     This means that the constructor does not take :python:`dim` as an argument, nor can the associated property be set.
     """
 
+    UNIPARTITE = True
+    PARAMETRIZED = True
     INVOLUTORY = False
     DIM = 2
 
@@ -1124,7 +1148,7 @@ class Unitary(QuantumGate):
 
     @parameters.setter
     def parameters(
-        self, parameters: tuple[num | expr | str, num | expr | str, num | expr | str]
+        self, parameters: tuple[num | expr | str]
     ):
         self._parameters = parameters
 
@@ -1213,6 +1237,8 @@ class Pauli(QuantumGate):
     This means that the constructor does not take :python:`dim` as an argument, nor can the associated property be set.
     """
 
+    UNIPARTITE = True
+    PARAMETRIZED = False
     INVOLUTORY = True
     DIM = 2
     MATRICES = {
@@ -1349,6 +1375,8 @@ class GellMann(QuantumGate):
     This means that the constructor does not take :python:`dim` as an argument, nor can the associated property be set.
     """
 
+    UNIPARTITE = True
+    PARAMETRIZED = False
     INVOLUTORY = False
     DIM = 3
     MATRICES = {
@@ -1448,7 +1476,7 @@ class Rotation(QuantumGate):
                0 & \\e^{\\eye\\theta/2} \\end{bmatrix}.
        \\end{aligned}
 
-    Indexed by :math:`i` (:python:`index`), each matrix in this set is parameterized by the *rotation angle* (:python:`angle`) :math:`\\theta \\in \\Reals`.
+    Indexed by :math:`i` (:python:`index`), each matrix in this set is parametrized by the *rotation angle* (:python:`angle`) :math:`\\theta \\in \\Reals`.
 
     These are fundamentally single-system gates, and so a copy of the specified gate is placed on each of the subsystems corresponding to the indices in the :python:`targets` property.
 
@@ -1480,6 +1508,8 @@ class Rotation(QuantumGate):
     This means that the constructor does not take :python:`dim` as an argument, nor can the associated property be set.
     """
 
+    UNIPARTITE = True
+    PARAMETRIZED = True
     INVOLUTORY = False
     DIM = 2
 
@@ -1520,6 +1550,16 @@ class Rotation(QuantumGate):
     @angle.setter
     def angle(self, angle: num | expr | str):
         self._angle = angle
+
+    @property
+    def parameters(self) -> tuple[num | expr | str]:
+        return (self.angle, )
+
+    @parameters.setter
+    def parameters(
+        self, parameters: tuple[num | expr | str]
+    ):
+        pass
 
     def matrix(
         self,
@@ -1606,6 +1646,8 @@ class Phase(QuantumGate):
         Arbitrary keyword arguments, passed directly to the constructor :python:`__init__` of the superclass :py:class:`~qhronology.quantum.gates.QuantumGate`.
     """
 
+    UNIPARTITE = True
+    PARAMETRIZED = True
     INVOLUTORY = False
 
     def __init__(
@@ -1621,6 +1663,18 @@ class Phase(QuantumGate):
         self.phase = phase
 
     @property
+    def parametrized(self) -> bool:
+        parametrized = self.PARAMETRIZED
+        phase = symbolize_expression(self.phase, self.symbols_list)
+        if phase in (sp.pi, sp.pi / 2, sp.pi / 4):
+            parametrized = False
+        return parametrized
+
+    @parametrized.setter
+    def parametrized(self, parametrized: bool):
+        pass
+
+    @property
     def phase(self) -> num | expr | str:
         """The phase parameter."""
         return self._phase
@@ -1628,6 +1682,16 @@ class Phase(QuantumGate):
     @phase.setter
     def phase(self, phase: num | expr | str):
         self._phase = phase
+
+    @property
+    def parameters(self) -> tuple[num | expr | str]:
+        return (symbolize_expression(self.phase, self.symbols_list), )
+
+    @parameters.setter
+    def parameters(
+        self, parameters: tuple[num | expr | str]
+    ):
+        pass
 
     def matrix(
         self,
@@ -1705,6 +1769,8 @@ class Diagonal(QuantumGate):
     Basis elements that are unspecified in the :python:`entries` argument all have a corresponding matrix element of :python:`1`, regardless of the value of :python:`exponentiation`.
     """
 
+    UNIPARTITE = True
+    PARAMETRIZED = True
     INVOLUTORY = False
 
     def __init__(
@@ -1802,6 +1868,8 @@ class Swap(QuantumGate):
         Arbitrary keyword arguments, passed directly to the constructor :python:`__init__` of the superclass :py:class:`~qhronology.quantum.gates.QuantumGate`.
     """
 
+    UNIPARTITE = False
+    PARAMETRIZED = False
     INVOLUTORY = True
 
     def __init__(self, *args, **kwargs):
@@ -1877,6 +1945,8 @@ class Summation(QuantumGate):
         Arbitrary keyword arguments, passed directly to the constructor :python:`__init__` of the superclass :py:class:`~qhronology.quantum.gates.QuantumGate`.
     """
 
+    UNIPARTITE = True
+    PARAMETRIZED = True
     INVOLUTORY = False
 
     def __init__(self, *args, shift: int | None = None, **kwargs):
@@ -1894,6 +1964,16 @@ class Summation(QuantumGate):
     @shift.setter
     def shift(self, shift: int):
         self._shift = shift
+
+    @property
+    def parameters(self) -> tuple[num | expr | str]:
+        return (self.shift, )
+
+    @parameters.setter
+    def parameters(
+        self, parameters: tuple[num | expr | str]
+    ):
+        pass
 
     def matrix(
         self,
@@ -1960,6 +2040,8 @@ class Not(Summation):
     This means that the constructor does not take :python:`dim` as an argument, nor can the associated property be set.
     """
 
+    UNIPARTITE = True
+    PARAMETRIZED = False
     INVOLUTORY = True
     DIM = 2
     SHIFT = 1
@@ -2036,6 +2118,8 @@ class Hadamard(QuantumGate):
         Arbitrary keyword arguments, passed directly to the constructor :python:`__init__` of the superclass :py:class:`~qhronology.quantum.gates.QuantumGate`.
     """
 
+    UNIPARTITE = True
+    PARAMETRIZED = False
     INVOLUTORY = False
 
     def __init__(self, *args, **kwargs):
@@ -2143,6 +2227,8 @@ class Fourier(QuantumGate):
         Arbitrary keyword arguments, passed directly to the constructor :python:`__init__` of the superclass :py:class:`~qhronology.quantum.gates.QuantumGate`.
     """
 
+    UNIPARTITE = False
+    PARAMETRIZED = False
     INVOLUTORY = False
 
     def __init__(
@@ -2320,6 +2406,9 @@ class Measurement(QuantumGate):
     ----
     The :python:`targets` argument must be specified as a list of numerical indices of the subsystem(s) to be measured. The number of indices must match the number of systems spanned by all given operators.
     """
+
+    UNIPARTITE = False
+    PARAMETRIZED = False
 
     def __init__(
         self,
