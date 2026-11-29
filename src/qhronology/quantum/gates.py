@@ -1615,23 +1615,23 @@ class Phase(QuantumGate):
 
     This is built upon the :py:class:`~qhronology.quantum.gates.QuantumGate` class, and so inherits all of its attributes, properties, and methods.
 
-    Phase gates correspond to *phase operators* :math:`\\Phase`, which, in :math:`\\Dimension` dimensions, can be represented by :math:`\\Dimension \\times \\Dimension` diagonal matrices of the form
+    Phase gates correspond to *phase operators* :math:`\\Phase`, which in :math:`\\Dimension` dimensions can be represented by :math:`\\Dimension \\times \\Dimension` diagonal matrices of the form
 
     .. math::
 
        \\begin{aligned}
-           \\Phase(\\omega) &= \\sum\\limits_{k=0}^{\\Dimension - 1} \\omega^k \\ket{k}\\bra{k} \\\\
+           \\Phase(\\omega) &= \\sum\\limits_{k=0}^{\\Dimension - 1} \\e^{\\eye \\omega k} \\ket{k}\\bra{k} \\\\
            &=
            \\begin{bmatrix}
                1 & 0 & 0 & \\ldots & 0 \\\\
-               0 & \\omega & 0 & \\ldots & 0 \\\\
-               0 & 0 & \\omega^2 & \\ldots & 0 \\\\
+               0 & \\e^{\\eye \\omega} & 0 & \\ldots & 0 \\\\
+               0 & 0 & \\e^{2 \\eye \\omega} & \\ldots & 0 \\\\
                \\vdots & \\vdots & \\vdots & \\ddots & \\vdots \\\\
-               0 & 0 & 0 & \\ldots & \\omega^{\\Dimension - 1}
+               0 & 0 & 0 & \\ldots & \\e^{(\\Dimension - 1) \\eye \\omega}
            \\end{bmatrix}
        \\end{aligned}
 
-    where :math:`\\omega \\in \\Complexes` is the *phase* parameter (:python:`phase`).
+    where :math:`\\omega \\in \\Reals` is the *phase* parameter (:python:`phase`).
 
     This is fundamentally a single-system gate, and so a copy is placed on each of the subsystems corresponding to the indices in the :python:`targets` property.
 
@@ -1641,7 +1641,7 @@ class Phase(QuantumGate):
         Positional arguments, passed directly to the constructor :python:`__init__` of the superclass :py:class:`~qhronology.quantum.gates.QuantumGate`.
     phase : num | expr | str
         The phase parameter.
-        Defaults to the unit root given by :python:`sp.exp(2 * sp.pi * sp.I / self.dim)`.
+        Defaults to :python:`2 * sp.pi / self.dim`.
     **kwargs
         Arbitrary keyword arguments, passed directly to the constructor :python:`__init__` of the superclass :py:class:`~qhronology.quantum.gates.QuantumGate`.
     """
@@ -1659,7 +1659,7 @@ class Phase(QuantumGate):
         args, kwargs = default_arguments(args, kwargs, QuantumGate, [("label", "P")])
         args, kwargs = fix_arguments(args, kwargs, QuantumGate, [("spec", None)])
         super().__init__(*args, **kwargs)
-        phase = sp.exp(2 * sp.pi * sp.I / self.dim) if phase is None else phase
+        phase = 2 * sp.pi / self.dim if phase is None else phase
         self.phase = phase
 
     @property
@@ -1710,13 +1710,24 @@ class Phase(QuantumGate):
         identity = generate_identity(
             self.dim, numerical=numerical, array=array_intermediate, dtype=dtype
         )
-        phase = to_numerical(
-            symbolize_expression(self.phase, self.symbols_list), numerical=numerical, dtype=dtype
+        phase = symbolize_expression(self.phase, self.symbols_list)
+        exponential = to_numerical(
+            sp.exp(phase * sp.I), numerical=numerical, dtype=dtype
         )
         for k in range(0, self.dim):
-            operator = operator + phase**k * ket(
-                k, dim=self.dim, numerical=numerical, array=array_intermediate, dtype=dtype
-            ) * bra(k, dim=self.dim, numerical=numerical, array=array_intermediate, dtype=dtype)
+            operator = operator + exponential**k * ket(
+                k,
+                dim=self.dim,
+                numerical=numerical,
+                array=array_intermediate,
+                dtype=dtype,
+            ) * bra(
+                k,
+                dim=self.dim,
+                numerical=numerical,
+                array=array_intermediate,
+                dtype=dtype,
+            )
         targets_compliment = list(set(self.systems) ^ set(self.targets))
         ordered = arrange([targets_compliment, self.targets], [identity] + [operator])
         matrix = tensor_product(*ordered)

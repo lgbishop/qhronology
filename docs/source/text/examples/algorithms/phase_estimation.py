@@ -23,7 +23,7 @@ HX = GateStack(
 
 unitaries = [
     Phase(
-        phase=sp.exp(2 * sp.I * sp.pi * phase * 2**n),
+        phase=2 * sp.pi * phase * 2**n,
         targets=systems_targets,
         controls=[systems_controls[n]],
         num_systems=num_total,
