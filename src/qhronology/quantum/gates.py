@@ -444,7 +444,7 @@ class QuantumGate(QuantumObject):
 
     @property
     def parameters(self) -> tuple[num | expr | str]:
-        """A tuple of the gate's parameter(s)."""
+        """A tuple of the gate's parameters."""
         return ()
 
     @parameters.setter
@@ -1370,11 +1370,11 @@ class Unitary(QuantumGate):
 
     .. math::
 
-       \\Unitary(\\theta,\\phi,\\lambda) =
-           \\begin{bmatrix} \\cos(\\theta/2) & -\\e^{\\eye\\lambda}\\sin(\\theta/2) \\\\
-           \\e^{\\eye\\phi}\\sin(\\theta/2) & \\e^{\\eye(\\phi + \\lambda)}\\cos(\\theta/2) \\end{bmatrix},
+       \\Unitary(\\theta,\\phi,\\lambda) = \\frac{1}{2}
+           \\begin{bmatrix} 1 + \\e^{\\eye\\theta} & -\\eye\\e^{\\eye\\lambda}(1 - \\e^{\\eye\\theta}) \\\\
+           \\eye\\e^{\\eye\\phi}(1 - \\e^{\\eye\\theta}) & \\e^{\\eye(\\phi + \\lambda)}(1 + \\e^{\\eye\\theta}) \\end{bmatrix},
 
-    where the *parameters* (:python:`parameters`) :math:`\\theta, \\phi, \\lambda \\in \\Reals` can be interpreted as angles. Note that this form, which specifies any element of :math:`\\GroupUnitary(2)` (up to a global phase), is :math:`2\\pi`-periodic in both :math:`\\phi` and :math:`\\lambda`, and :math:`4\\pi`-periodic in :math:`\\theta`.
+    where the three parameters :math:`\\theta, \\phi, \\lambda \\in \\Reals` can be interpreted as *angles* (:python:`angles`). This parametrization constitutes the chosen representation for Qhronology's implementation of the unitary gate. Note that this form, which is :math:`2\\pi`-periodic in all three parameters, specifies any element of :math:`\\GroupUnitary(2)` up to a global phase (and so is in fact a general representation of :math:`\\GroupSpecialUnitary(2)`).
 
     This is fundamentally a single-system gate, and so a copy is placed on each of the subsystems corresponding to the indices in the :python:`targets` property.
 
@@ -1403,13 +1403,13 @@ class Unitary(QuantumGate):
     def __init__(
         self,
         *args,
-        parameters: (
+        angles: (
             tuple[num | expr | str, num | expr | str, num | expr | str] | None
         ) = None,
         **kwargs,
     ):
-        parameters = (0, 0, 0) if parameters is None else parameters
-        self.parameters = parameters
+        angles = (0, 0, 0) if angles is None else angles
+        self.angles = angles
         args, kwargs = default_arguments(args, kwargs, QuantumGate, [("label", "U")])
         args, kwargs = fix_arguments(
             args, kwargs, QuantumGate, [("dim", Unitary.DIM), ("spec", None)]
@@ -1433,15 +1433,29 @@ class Unitary(QuantumGate):
         pass
 
     @property
+    def angles(self) -> tuple[num | expr | str]:
+        """The 3-tuple of angles."""
+        return self._angles
+
+    @angles.setter
+    def angles(
+        self, angles: tuple[num | expr | str]
+    ):
+        self._angles = angles
+
+    @property
     def parameters(self) -> tuple[num | expr | str]:
-        """The 3-tuple of parameter values."""
-        return self._parameters
+        return (
+            symbolize_expression(self.angles[0], self.symbols_list),
+            symbolize_expression(self.angles[1], self.symbols_list),
+            symbolize_expression(self.angles[2], self.symbols_list),
+        )
 
     @parameters.setter
     def parameters(
         self, parameters: tuple[num | expr | str]
     ):
-        self._parameters = parameters
+        pass
 
     def matrix(
         self,
@@ -1457,18 +1471,18 @@ class Unitary(QuantumGate):
         operator = generate_identity(
             self.dim, numerical=numerical, array=array_intermediate, dtype=dtype
         )
-        param_theta = symbolize_expression(self.parameters[0], self.symbols_list)
-        param_phi = symbolize_expression(self.parameters[1], self.symbols_list)
-        param_lambda = symbolize_expression(self.parameters[2], self.symbols_list)
-        operator = sp.Matrix(
+        angle_theta = symbolize_expression(self.angles[0], self.symbols_list)
+        angle_phi = symbolize_expression(self.angles[1], self.symbols_list)
+        angle_lambda = symbolize_expression(self.angles[2], self.symbols_list)
+        operator = sp.Rational(1, 2) * sp.Matrix(
             [
                 [
-                    sp.cos(param_theta / 2),
-                    -sp.exp(sp.I * param_lambda) * sp.sin(param_theta / 2),
+                    1 + sp.exp(sp.I * angle_theta),
+                    -sp.I * sp.exp(sp.I * angle_lambda) * (1 - sp.exp(sp.I * angle_theta)),
                 ],
                 [
-                    sp.exp(sp.I * param_phi) * sp.sin(param_theta / 2),
-                    sp.exp(sp.I * (param_phi + param_lambda)) * sp.cos(param_theta / 2),
+                    sp.I * sp.exp(sp.I * angle_phi) * (1 - sp.exp(sp.I * angle_theta)),
+                    sp.exp(sp.I * (angle_phi + angle_lambda)) * (1 + sp.exp(sp.I * angle_theta)),
                 ],
             ]
         )
@@ -1871,7 +1885,7 @@ class Rotation(QuantumGate):
 
     @property
     def parameters(self) -> tuple[num | expr | str]:
-        return (self.angle, )
+        return (symbolize_expression(self.angle, self.symbols_list), )
 
     @parameters.setter
     def parameters(
@@ -2351,7 +2365,7 @@ class Summation(QuantumGate):
 
     @property
     def parameters(self) -> tuple[num | expr | str]:
-        return (self.shift, )
+        return (symbolize_expression(self.shift, self.symbols_list), )
 
     @parameters.setter
     def parameters(

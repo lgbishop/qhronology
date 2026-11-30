@@ -1867,11 +1867,11 @@ Please be aware that the documentation of these subclasses included hereafter co
 
    .. code:: python
 
-      >>> U = Unitary(parameters=("θ", "φ", "λ"))
+      >>> U = Unitary(angles=("θ", "φ", "λ"))
       >>> U.output()
       Matrix([
-      [         cos(θ/2),      -exp(I*λ)*sin(θ/2)],
-      [exp(I*φ)*sin(θ/2), exp(I*(λ + φ))*cos(θ/2)]])
+      [           exp(I*θ)/2 + 1/2,    -I*(1 - exp(I*θ))*exp(I*λ)/2],
+      [I*(1 - exp(I*θ))*exp(I*φ)/2, (exp(I*θ) + 1)*exp(I*(λ + φ))/2]])
       >>> U.diagram()
 
    .. raw:: latex
@@ -1905,7 +1905,7 @@ Please be aware that the documentation of these subclasses included hereafter co
 
    .. code:: python
 
-      >>> I = Unitary(parameters=(0, 0, 0), label="I")
+      >>> I = Unitary(angles=(0, 0, 0), label="I")
       >>> I.output()
       Matrix([
       [1, 0],
@@ -1947,8 +1947,12 @@ Please be aware that the documentation of these subclasses included hereafter co
 
    .. code:: python
 
-      >>> H = Unitary(parameters=(sp.pi/2, 0, sp.pi), label="H")
-      >>> H.output()
+      >>> H = Unitary(
+      ...     angles=(sp.pi/2, 0, sp.pi),
+      ...     coefficient=sp.exp(-sp.pi * sp.I / 4).rewrite(sp.sqrt),
+      ...     label="H",
+      ... )
+      >>> H.output(simplification=True)
       Matrix([
       [sqrt(2)/2,  sqrt(2)/2],
       [sqrt(2)/2, -sqrt(2)/2]])
