@@ -3044,7 +3044,7 @@ class VisualizationMixin:
         sep_list = [sep for k in self.systems]
         style_list = [style for k in self.systems]
         family = flatten_list([self.family])
-        labels = flatten_list([self.labels])
+        labels = flatten_list([self.notations])
         family = flatten_list(
             [
                 x

@@ -33,14 +33,14 @@ ItI = Phase(
     conjugation=True,
     targets=[1],
     num_systems=3,
-    label="T^†",
+    label="T",
 )
 tII = Phase(
     exponent=sp.Rational(1, 4),
     conjugation=True,
     targets=[0],
     num_systems=3,
-    label="T^†",
+    label="T",
 )
 ttT = GateInterleave(tII, ItI, IIT)
 NCH = GateInterleave(NCI, IIH)

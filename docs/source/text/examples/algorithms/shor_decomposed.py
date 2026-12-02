@@ -117,7 +117,7 @@ IQFT = Fourier(
     num_systems=num_total,
     composite=True,
     conjugation=True,
-    label="QFT^†",
+    label="QFT",
 )
 
 # Circuit

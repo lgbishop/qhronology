@@ -4,6 +4,7 @@ from qhronology.quantum.circuits import QuantumCircuit
 from qhronology.utilities.helpers import flatten_list
 
 import sympy as sp
+import copy
 
 # Input
 tau = sp.MatrixSymbol("τ", 2, 2).as_mutable()
@@ -22,16 +23,21 @@ probe_state = VectorState(
 # Gates
 CN = Not(targets=[1], controls=[0], num_systems=2)
 HI = Hadamard(targets=[0], num_systems=2)
-PI = Phase(exponent=sp.Rational(1, 2), targets=[0], num_systems=2)
+PI = Phase(
+    phase=sp.pi/2,
+    targets=[0],
+    num_systems=2,
+    conjugation=True,
+)
 VI = [[HI], [PI, HI], []]
 
 # Circuits
 evolved_probe_states = []
 for gates in VI:
     gates_pre = gates
-    gates_post = gates[::-1]
+    gates_post = copy.deepcopy(gates_pre[::-1])
     for gate in gates_post:
-        gate.conjugation = True
+        gate.conjugation = not gate.conjugation
 
     tomography = QuantumCircuit(
         inputs=[unknown_state, probe_state],
@@ -54,19 +60,11 @@ for state in evolved_probe_states:
         statistics=True,
         observable=True,
     )
-    expectation = statistics[0]
-    expectations.append(expectation)
+    expectations.append(statistics[0])
 
 # Reconstruct state via weak measurements
 # (Using the Bloch-sphere representation)
-pauli_matrices = [
-    Pauli(
-        index=i,
-        targets=[0],
-        num_systems=1,
-    ).output()
-    for i in range(0, 4)
-]
+pauli_matrices = [Pauli(index=i).output() for i in range(0, 4)]
 spec = sp.zeros(2)
 for i in range(0, 4):
     spec += expectations[i] * pauli_matrices[i]

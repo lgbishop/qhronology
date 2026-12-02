@@ -33,7 +33,6 @@ for i in range(0, encoding_depth):
                     targets=[i + encoding_depth],
                     num_systems=2 * encoding_depth,
                     conjugation=False,
-                    label="H",
                 )
             )
             IQFT.append(
@@ -41,7 +40,6 @@ for i in range(0, encoding_depth):
                     targets=[i + encoding_depth],
                     num_systems=2 * encoding_depth,
                     conjugation=True,
-                    label="H^†",
                 )
             )
         else:
@@ -63,7 +61,7 @@ for i in range(0, encoding_depth):
                     exponent=sp.Rational(1, (2**j)),
                     num_systems=2 * encoding_depth,
                     conjugation=True,
-                    label=f"{2**j}^†",
+                    label=f"{2**j}",
                     family="GATE",
                 )
             )

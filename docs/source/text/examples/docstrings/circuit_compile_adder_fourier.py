@@ -24,7 +24,7 @@ addend_state = VectorState(
 
 # Gates
 QFT = Fourier(targets=systems_sum, label=" QFT ")
-IQFT = Fourier(targets=systems_sum, conjugation=True, label="QFT^†")
+IQFT = Fourier(targets=systems_sum, conjugation=True, label="QFT")
 
 CPHASE = []
 for i in range(0, encoding_depth):

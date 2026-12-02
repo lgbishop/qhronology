@@ -25,7 +25,7 @@ Ud = QuantumGate(
     spec=unitary,
     symbols=symbols,
     substitutions=substitutions,
-    label="U^†",
+    label="U",
     conjugation=True,
 )
 

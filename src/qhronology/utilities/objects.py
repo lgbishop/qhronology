@@ -408,10 +408,16 @@ class QuantumObject(VisualizationMixin, SymbolicsProperties):
         self._label = label
 
     @property
+    def notations(self) -> list[str]:
+        """An ordered list of the object's notations corresponding to its :python:`boundaries`.
+        Used exclusively by the visualization engine."""
+        return [self.notation]
+
+    @property
     def labels(self) -> list[str]:
         """An ordered list of the object's labels corresponding to its :python:`boundaries`.
         Used exclusively by the visualization engine."""
-        return [self.notation]
+        return self.notations
 
     @property
     def notation(self) -> str:
@@ -444,6 +450,8 @@ class QuantumObject(VisualizationMixin, SymbolicsProperties):
                 if hasattr(self, "_kind"):
                     if self.kind == Kinds.PURE.value:
                         notation = "|" + self.label + "⟩⟨" + self.label + "|"
+                if self.conjugation is True:
+                    notation += "^†"
         else:
             notation = self._notation
         return notation
