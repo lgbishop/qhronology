@@ -3205,6 +3205,22 @@ class GateInterleave(QuantumGate):
     def substitutions(self, substitutions):
         pass
 
+    @property
+    def exponent(self) -> num | expr | str:
+        return 1
+
+    @exponent.setter
+    def exponent(self, exponent: num | expr | str):
+        pass
+
+    @property
+    def coefficient(self) -> num | expr | str:
+        return 1
+
+    @coefficient.setter
+    def coefficient(self, coefficient: num | expr | str):
+        pass
+
     def matrix(
         self,
         numerical: bool | None = None,
@@ -3242,37 +3258,6 @@ class GateInterleave(QuantumGate):
         dtype = self.dtype if dtype is None else dtype
 
         gate = self.matrix(numerical=numerical, array=array_intermediate, dtype=dtype)
-
-        # Exponentiate
-        if exponent is None or exponent is True:
-            exponent = self.exponent
-        if exponent != 1 and exponent is not False:
-            exponent = symbolize_expression(exponent, self.symbols_list)
-            plus = to_numerical(
-                (1 + sp.exp(sp.I * sp.pi * exponent)) / 2, numerical=numerical, dtype=dtype
-            )
-            minus = to_numerical(
-                (1 - sp.exp(sp.I * sp.pi * exponent)) / 2, numerical=numerical, dtype=dtype
-            )
-            identity = generate_identity(
-                self.dim**self.num_systems,
-                numerical=numerical,
-                array=array_intermediate,
-                dtype=dtype,
-            )
-            gate = plus * identity + minus * gate
-
-        # Coefficient
-        if coefficient is None or coefficient is True:
-            coefficient = self.coefficient
-        if coefficient is not False:
-            coefficient = symbolize_expression(coefficient, self.symbols_list)
-        else:
-            coefficient = 1
-        if coefficient != 1 and coefficient is not False:
-            coefficient = to_numerical(coefficient, numerical=numerical, dtype=dtype)
-            gate = coefficient * gate
-
         gate = symbolize_expression(gate, self.symbols_list)
 
         # Substitutions
