@@ -406,6 +406,7 @@ class QuantumObject(VisualizationMixin, SymbolicsProperties):
     @label.setter
     def label(self, label: str):
         self._label = label
+        self.notation = None
 
     @property
     def notations(self) -> list[str]:
