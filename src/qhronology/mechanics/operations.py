@@ -44,6 +44,7 @@ from qhronology.utilities.helpers import (
     symbolize_expression,
     symbolize_substitutions,
     tensor_product,
+    to_array,
     to_column,
     to_density,
     to_matrix,
@@ -342,7 +343,7 @@ def coefficient(
     matrix : mat | arr | QuantumObject
         The matrix to be scaled.
     scalar : num | expr | str
-        The value by which the state is multiplied.
+        The value by which the matrix is multiplied.
         Defaults to :python:`1`.
 
     Returns
@@ -365,6 +366,53 @@ def coefficient(
     scalar = symbolize_expression(scalar, symbols)
 
     matrix = scalar * matrix
+
+    matrix = cast(matrix, numerical=matrix_num, array=matrix_arr, dtype=datatype(matrix))
+
+    return matrix
+
+
+def power(
+    matrix: mat | arr | QuantumObject, exponent: num | expr | str | None = None
+) -> mat | arr:
+    """Raise the base :python:`matrix` to a power (:python:`exponent`).
+
+    Arguments
+    ---------
+    matrix : mat | arr | QuantumObject
+        The base matrix.
+    exponent : num | expr | str
+        The power to which the base matrix is raised.
+        Defaults to :python:`1`.
+
+    Returns
+    -------
+    mat | arr
+        The value of :python:`matrix` raised to the power :python:`exponent`.
+    """
+    exponent = 1 if exponent is None else exponent
+
+    substitutions = extract_substitutions(matrix)
+    symbols = extract_symbols(matrix)
+    matrix = extract_representation(matrix)
+
+    matrix_num = True if issubclass(datatype(matrix), floating) is True else False
+    matrix_arr = True if isinstance(matrix, arr) is True else False
+
+    matrix = symbolize_expression(matrix, symbols)
+    substitutions = symbolize_substitutions(substitutions, symbols)
+
+    exponent = symbolize_expression(exponent, symbols)
+
+    try:
+        matrix = to_matrix(matrix)
+        matrix = sp.Pow(matrix, exponent).doit()
+    except:
+        try:
+            matrix = to_array(matrix, numerical=matrix_num, dtype=datatype(matrix))
+            matrix = np.linalg.matrix_power(matrix, exponent)
+        except:
+            matrix = matrix**exponent  # Note: may do element-wise exponentiation (undesired!).
 
     matrix = cast(matrix, numerical=matrix_num, array=matrix_arr, dtype=datatype(matrix))
 
@@ -836,6 +884,18 @@ class OperationsMixin:
         """
         scalar = 1 if scalar is None else scalar
         self.current = coefficient(self, scalar=scalar)
+
+    def power(self, exponent: num | expr | str | None = None):
+        """Raise the base state to a power (:python:`exponent`).
+
+        Arguments
+        ---------
+        exponent : num | expr | str
+            The power to which the base state is raised.
+            Defaults to :python:`1`.
+        """
+        exponent = 1 if exponent is None else exponent
+        self.current = power(self, exponent=exponent)
 
     def partial_trace(
         self,

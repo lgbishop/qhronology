@@ -13,7 +13,7 @@ This module provides functions and a mixin for performing quantum operations.
 
 .. code:: python
 
-   from qhronology.mechanics.operations import densify, columnify, dagger, round, simplify, rewrite, apply, normalize, coefficient, partial_trace, measure, postselect
+   from qhronology.mechanics.operations import densify, columnify, dagger, round, simplify, rewrite, apply, normalize, coefficient, power, partial_trace, measure, postselect
    from qhronology.mechanics.operations import OperationsMixin
 
 .. raw:: latex
@@ -24,7 +24,7 @@ Functions
 ---------
 
 .. .. automodule:: qhronology.mechanics.operations
-..    :members: densify, columnify, dagger, round, simplify, apply, rewrite, normalize, coefficient, partial_trace, measure, postselect
+..    :members: densify, columnify, dagger, round, simplify, rewrite, apply, normalize, coefficient, power, partial_trace, measure, postselect
 ..    :member-order: bysource
 
 .. autofunction:: qhronology.mechanics.operations.densify
@@ -446,6 +446,70 @@ Functions
       Matrix([
       [a*exp(I*x)],
       [b*exp(I*x)]])
+
+   .. raw:: latex
+
+      \end{code}
+
+   .. raw:: latex
+
+      \end{adjustwidth}
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. raw:: latex
+
+   \vspace*{-0.25\baselineskip}
+
+.. raw:: latex
+
+   \enlargethispage{\baselineskip}
+
+.. autofunction:: qhronology.mechanics.operations.power
+
+   .. raw:: latex
+
+      \vspace*{-0.25\baselineskip}
+
+   .. raw:: latex
+
+      \begin{adjustwidth}{0.00cm}{0cm}
+
+   .. rubric:: :styleheader6:`Examples`
+
+   .. raw:: latex
+
+      \begin{code}
+
+   .. code:: python
+
+      >>> matrix = sp.Matrix([["a", "b"], ["c", "d"]])
+      >>> power(matrix, 2)
+      Matrix([
+      [a**2 + b*c,  a*b + b*d],
+      [ a*c + c*d, b*c + d**2]])
+
+   .. raw:: latex
+
+      \end{code}
+
+   .. raw:: latex
+
+      \vspace*{-0.25\baselineskip}
+
+   .. raw:: latex
+
+      \begin{code}
+
+   .. code:: python
+
+      >>> matrix = sp.Matrix([[0, 1], [1, 0]])
+      >>> power(matrix, sp.Rational(1, 2))
+      Matrix([
+      [1/2 + I/2, 1/2 - I/2],
+      [1/2 - I/2, 1/2 + I/2]])
 
    .. raw:: latex
 

@@ -1297,6 +1297,71 @@ All of these methods (except for :py:meth:`~qhronology.quantum.states.QuantumSta
 
    \enlargethispage{\baselineskip}
 
+.. automethod:: qhronology.quantum.states.QuantumState.power
+
+   .. raw:: latex
+
+      \begin{adjustwidth}{0.00cm}{0cm}
+
+   .. rubric:: :styleheader6:`Examples`
+
+   .. raw:: latex
+
+      \begin{code}
+
+   .. code:: python
+
+      >>> mixed_state = QuantumState(
+      ...     spec=[("a", [0]), ("b", [1])],
+      ...     kind="mixed",
+      ...     substitutions=[("a + b", 1)],
+      ... )
+      >>> mixed_state.print()
+      ρ = a|0⟩⟨0| + b|1⟩⟨1|
+      >>> mixed_state.power(2)
+      >>> mixed_state.notation += "^2"
+      >>> mixed_state.print()
+      ρ^2 = a**2|0⟩⟨0| + b**2|1⟩⟨1|
+
+   .. raw:: latex
+
+      \end{code}
+
+   .. raw:: latex
+
+      \begin{code}
+
+   .. code:: python
+
+      >>> pure_state = QuantumState(
+      ...     spec=[("a", [0]), ("b", [1])],
+      ...     form="matrix",
+      ...     kind="pure",
+      ...     substitutions=[("a*conjugate(a) + b*conjugate(b)", 1)],
+      ... )
+      >>> pure_state.print()
+      |ψ⟩⟨ψ| = a*conjugate(a)|0⟩⟨0| + a*conjugate(b)|0⟩⟨1| + b*conjugate(a)|1⟩⟨0| + b*conjugate(b)|1⟩⟨1|
+      >>> pure_state.power(2)
+      >>> pure_state.notation += "^2"
+      >>> pure_state.print(simplification=True)
+      |ψ⟩⟨ψ|^2 = a*conjugate(a)|0⟩⟨0| + a*conjugate(b)|0⟩⟨1| + b*conjugate(a)|1⟩⟨0| + b*conjugate(b)|1⟩⟨1|
+
+   .. raw:: latex
+
+      \end{code}
+
+   .. raw:: latex
+
+      \end{adjustwidth}
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. raw:: latex
+
+   \enlargethispage{\baselineskip}
+
 .. automethod:: qhronology.quantum.states.QuantumState.partial_trace
 
    .. raw:: latex
