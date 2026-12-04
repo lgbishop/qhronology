@@ -747,6 +747,208 @@ Read-only properties
 
    \hrulefillthick
 
+.. _`sec:docs_gates_overloads`:
+
+Overloaded operators
+--------------------
+
+Note that the infix operators corresponding to each of the following methods are also supported.
+
+.. automethod:: qhronology.quantum.gates.QuantumGate.eq
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. automethod:: qhronology.quantum.gates.QuantumGate.ne
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. automethod:: qhronology.quantum.gates.QuantumGate.contains
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. automethod:: qhronology.quantum.gates.QuantumGate.getitem
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. automethod:: qhronology.quantum.gates.QuantumGate.and_
+
+   .. raw:: latex
+
+      \begin{adjustwidth}{0.00cm}{0cm}
+
+   .. rubric:: :styleheader6:`Examples`
+
+   .. raw:: latex
+
+      \begin{code}
+
+   .. code:: python
+
+      >>> X = Pauli(index=1)
+      >>> Y = Pauli(index=2)
+      >>> Z = Pauli(index=3)
+      >>> XYZ = X & Y & Z
+      >>> XYZ.print()
+      X⊗Y⊗Z = -I|0,0,0⟩⟨1,1,0| + I|0,0,1⟩⟨1,1,1| + I|0,1,0⟩⟨1,0,0| + -I|0,1,1⟩⟨1,0,1| + -I|1,0,0⟩⟨0,1,0| + I|1,0,1⟩⟨0,1,1| + I|1,1,0⟩⟨0,0,0| + -I|1,1,1⟩⟨0,0,1|
+
+   .. raw:: latex
+
+      \end{code}
+
+   .. raw:: latex
+
+      \end{adjustwidth}
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. automethod:: qhronology.quantum.gates.QuantumGate.mul
+
+   .. raw:: latex
+
+      \begin{adjustwidth}{0.00cm}{0cm}
+
+   .. rubric:: :styleheader6:`Examples`
+
+   .. raw:: latex
+
+      \begin{code}
+
+   .. code:: python
+
+      >>> H = Unitary(angles=(sp.pi/2, 0, sp.pi), label="H")
+      >>> H *= sp.exp(-sp.I * sp.pi / 4).rewrite(sp.sqrt)
+      >>> H.print(simplification=True)
+      H = sqrt(2)/2|0⟩⟨0| + sqrt(2)/2|0⟩⟨1| + sqrt(2)/2|1⟩⟨0| + -sqrt(2)/2|1⟩⟨1|
+
+   .. raw:: latex
+
+      \end{code}
+
+   .. raw:: latex
+
+      \end{adjustwidth}
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. automethod:: qhronology.quantum.gates.QuantumGate.matmul
+
+   .. raw:: latex
+
+      \begin{adjustwidth}{0.00cm}{0cm}
+
+   .. rubric:: :styleheader6:`Examples`
+
+   .. raw:: latex
+
+      \begin{code}
+
+   .. code:: python
+
+      >>> XII = Pauli(index=1, targets=[0], num_systems=3)
+      >>> IYI = Pauli(index=2, targets=[1], num_systems=3)
+      >>> IIZ = Pauli(index=3, targets=[2], num_systems=3)
+      >>> XYZ = XII @ IYI @ IIZ
+      >>> XYZ.print()
+      X⊗Y⊗Z = -I|0,0,0⟩⟨1,1,0| + I|0,0,1⟩⟨1,1,1| + I|0,1,0⟩⟨1,0,0| + -I|0,1,1⟩⟨1,0,1| + -I|1,0,0⟩⟨0,1,0| + I|1,0,1⟩⟨0,1,1| + I|1,1,0⟩⟨0,0,0| + -I|1,1,1⟩⟨0,0,1|
+
+   .. raw:: latex
+
+      \end{code}
+
+   .. raw:: latex
+
+      \end{adjustwidth}
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. automethod:: qhronology.quantum.gates.QuantumGate.or_
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. automethod:: qhronology.quantum.gates.QuantumGate.pow
+
+   .. raw:: latex
+
+      \begin{adjustwidth}{0.00cm}{0cm}
+
+   .. rubric:: :styleheader6:`Examples`
+
+   .. raw:: latex
+
+      \begin{code}
+
+   .. code:: python
+
+      >>> RNOT = Not()
+      >>> RNOT **= sp.Rational(1, 2)
+      >>> RNOT.print()
+      X = (1/2 + I/2)|0⟩⟨0| + (1/2 - I/2)|0⟩⟨1| + (1/2 - I/2)|1⟩⟨0| + (1/2 + I/2)|1⟩⟨1|
+
+   .. raw:: latex
+
+      \end{code}
+
+   .. raw:: latex
+
+      \end{adjustwidth}
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. automethod:: qhronology.quantum.gates.QuantumGate.truediv
+
+   .. raw:: latex
+
+      \begin{adjustwidth}{0.00cm}{0cm}
+
+   .. rubric:: :styleheader6:`Examples`
+
+   .. raw:: latex
+
+      \begin{code}
+
+   .. code:: python
+
+      >>> R_z = Phase(phase="θ", label="R_z")
+      >>> R_z /= "exp(I*θ/2)"
+      >>> R_z.print()
+      R_z = exp(-I*θ/2)|0⟩⟨0| + exp(I*θ/2)|1⟩⟨1|
+
+   .. raw:: latex
+
+      \end{code}
+
+   .. raw:: latex
+
+      \end{adjustwidth}
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. automethod:: qhronology.quantum.gates.QuantumGate.xor_
+
+.. raw:: latex
+
+   \hrulefillthick
+
 .. _`sec:docs_gates_methods`:
 
 Methods

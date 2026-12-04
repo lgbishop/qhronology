@@ -694,6 +694,343 @@ Read-only properties
 
    \hrulefillthick
 
+.. _`sec:docs_states_overloads`:
+
+Overloaded operators
+--------------------
+
+Note that the infix operators corresponding to each of the following methods are also supported.
+
+.. automethod:: qhronology.quantum.states.QuantumState.eq
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. automethod:: qhronology.quantum.states.QuantumState.ne
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. automethod:: qhronology.quantum.states.QuantumState.contains
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. automethod:: qhronology.quantum.states.QuantumState.getitem
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. automethod:: qhronology.quantum.states.QuantumState.add
+
+   .. raw:: latex
+
+      \begin{adjustwidth}{0.00cm}{0cm}
+
+   .. rubric:: :styleheader6:`Examples`
+
+   .. raw:: latex
+
+      \begin{code}
+
+   .. code:: python
+
+      >>> zero = VectorState(spec=[(1, [0])], label="0")
+      >>> one = VectorState(spec=[(1, [1])], label="1")
+      >>> plus_state = zero + one
+      >>> plus_state.norm = 1
+      >>> plus_state.label = "+"
+      >>> plus_state.print()
+      |+⟩ = sqrt(2)/2|0⟩ + sqrt(2)/2|1⟩
+
+   .. raw:: latex
+
+      \end{code}
+
+   .. raw:: latex
+
+      \begin{code}
+
+   .. code:: python
+
+      >>> I = MatrixState(spec=[["1/2", 0], [0, "1/2"]], label="I/2")
+      >>> X = MatrixState(spec=[[0, "a"], ["a", 0]], label="aX")
+      >>> Y = MatrixState(spec=[[0, "-I*b"], ["I*b", 0]], label="bY")
+      >>> Z = MatrixState(spec=[["c", 0], [0, "-c"]], label="cZ")
+      >>> general_state = I + X + Y + Z
+      >>> general_state.print()
+      I/2 + aX + bY + cZ = (c + 1/2)|0⟩⟨0| + (a - I*b)|0⟩⟨1| + (a + I*b)|1⟩⟨0| + (1/2 - c)|1⟩⟨1|
+
+   .. raw:: latex
+
+      \end{code}
+
+   .. raw:: latex
+
+      \begin{code}
+
+   .. code:: python
+
+      >>> plus = VectorState(spec=[(1, [0]), (1, [1])], norm=1, label="+")
+      >>> Z = MatrixState(spec=[["ε/2", 0], [0, "-ε/2"]], label="εZ/2")
+      >>> approximation_state = plus + Z
+      >>> approximation_state.print()
+      |+⟩⟨+| + εZ/2 = (ε/2 + 1/2)|0⟩⟨0| + 1/2|0⟩⟨1| + 1/2|1⟩⟨0| + (1/2 - ε/2)|1⟩⟨1|
+
+   .. raw:: latex
+
+      \end{code}
+
+   .. raw:: latex
+
+      \end{adjustwidth}
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. automethod:: qhronology.quantum.states.QuantumState.and_
+
+   .. raw:: latex
+
+      \begin{adjustwidth}{0.00cm}{0cm}
+
+   .. rubric:: :styleheader6:`Examples`
+
+   .. raw:: latex
+
+      \begin{code}
+
+   .. code:: python
+
+      >>> A = VectorState(spec=[("u", [0]), ("v", [1])], label="A")
+      >>> B = VectorState(spec=[("w", [0]), ("x", [1])], label="B")
+      >>> AB = A & B
+      >>> AB.print()
+      |A⟩ ⊗ |B⟩ = u*w|0,0⟩ + u*x|0,1⟩ + v*w|1,0⟩ + v*x|1,1⟩
+
+   .. raw:: latex
+
+      \end{code}
+
+   .. raw:: latex
+
+      \begin{code}
+
+   .. code:: python
+
+      >>> mixed = MixedState(spec=[("ρ_00", [0]), ("ρ_11", [1])], label="ρ")
+      >>> vector = VectorState(spec=[("ψ_0", [0]), ("ψ_1", [1])], label="ψ")
+      >>> mixed_vector = mixed & vector
+      >>> mixed_vector.print()
+      ρ ⊗ |ψ⟩⟨ψ| = ρ_00*ψ_0*conjugate(ψ_0)|0,0⟩⟨0,0| + ρ_00*ψ_0*conjugate(ψ_1)|0,0⟩⟨0,1| + ρ_00*ψ_1*conjugate(ψ_0)|0,1⟩⟨0,0| + ρ_00*ψ_1*conjugate(ψ_1)|0,1⟩⟨0,1| + ρ_11*ψ_0*conjugate(ψ_0)|1,0⟩⟨1,0| + ρ_11*ψ_0*conjugate(ψ_1)|1,0⟩⟨1,1| + ρ_11*ψ_1*conjugate(ψ_0)|1,1⟩⟨1,0| + ρ_11*ψ_1*conjugate(ψ_1)|1,1⟩⟨1,1|
+
+   .. raw:: latex
+
+      \end{code}
+
+   .. raw:: latex
+
+      \end{adjustwidth}
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. automethod:: qhronology.quantum.states.QuantumState.mul
+
+   .. raw:: latex
+
+      \begin{adjustwidth}{0.00cm}{0cm}
+
+   .. rubric:: :styleheader6:`Examples`
+
+   .. raw:: latex
+
+      \begin{code}
+
+   .. code:: python
+
+      >>> mixed_state = MixedState(spec=[(1, [0]), (1, [1])], label="I")
+      >>> mixed_state *= sp.Rational(1, 2)
+      >>> mixed_state.print()
+      I = 1/2|0⟩⟨0| + 1/2|1⟩⟨1|
+
+   .. raw:: latex
+
+      \end{code}
+
+   .. raw:: latex
+
+      \end{adjustwidth}
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. automethod:: qhronology.quantum.states.QuantumState.matmul
+
+   .. raw:: latex
+
+      \begin{adjustwidth}{0.00cm}{0cm}
+
+   .. rubric:: :styleheader6:`Examples`
+
+   .. raw:: latex
+
+      \begin{code}
+
+   .. code:: python
+
+      >>> rho = MixedState(spec=sp.MatrixSymbol("ρ", 2, 2).as_mutable(), label="ρ")
+      >>> tau = MixedState(spec=sp.MatrixSymbol("τ", 2, 2).as_mutable(), label="τ")
+      >>> product_state = rho @ tau
+      >>> product_state.print()
+      ρ @ τ = (ρ[0, 0]*τ[0, 0] + ρ[0, 1]*τ[1, 0])|0⟩⟨0| + (ρ[0, 0]*τ[0, 1] + ρ[0, 1]*τ[1, 1])|0⟩⟨1| + (ρ[1, 0]*τ[0, 0] + ρ[1, 1]*τ[1, 0])|1⟩⟨0| + (ρ[1, 0]*τ[0, 1] + ρ[1, 1]*τ[1, 1])|1⟩⟨1|
+
+   .. raw:: latex
+
+      \end{code}
+
+   .. raw:: latex
+
+      \begin{code}
+
+   .. code:: python
+
+      >>> mixed_state = MixedState(spec=[(1, [0]), (1, [1])], label="I")
+      >>> vector_state = VectorState(spec=[["a"], ["b"]])
+      >>> product_state = mixed_state @ vector_state
+      >>> product_state.print()
+      I @ |ψ⟩ = a|0⟩ + b|1⟩
+
+   .. raw:: latex
+
+      \end{code}
+
+   .. raw:: latex
+
+      \end{adjustwidth}
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. automethod:: qhronology.quantum.states.QuantumState.or_
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. automethod:: qhronology.quantum.states.QuantumState.pow
+
+   .. raw:: latex
+
+      \begin{adjustwidth}{0.00cm}{0cm}
+
+   .. rubric:: :styleheader6:`Examples`
+
+   .. raw:: latex
+
+      \begin{code}
+
+   .. code:: python
+
+      >>> pure_state = PureState(
+      ...     spec=sp.MatrixSymbol("ρ", 2, 2).as_mutable(),
+      ...     notation="ρ^2"
+      ... )
+      >>> pure_state **= 2
+      >>> pure_state.print(simplification=True)
+      ρ^2 = (ρ[0, 0]**2 + ρ[0, 1]*ρ[1, 0])|0⟩⟨0| + (ρ[0, 0] + ρ[1, 1])*ρ[0, 1]|0⟩⟨1| + (ρ[0, 0] + ρ[1, 1])*ρ[1, 0]|1⟩⟨0| + (ρ[0, 1]*ρ[1, 0] + ρ[1, 1]**2)|1⟩⟨1|
+
+   .. raw:: latex
+
+      \end{code}
+
+   .. raw:: latex
+
+      \end{adjustwidth}
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. automethod:: qhronology.quantum.states.QuantumState.sub
+
+   .. raw:: latex
+
+      \begin{adjustwidth}{0.00cm}{0cm}
+
+   .. rubric:: :styleheader6:`Examples`
+
+   .. raw:: latex
+
+      \begin{code}
+
+   .. code:: python
+
+      >>> zero = VectorState(spec=[(1, [0])], label="0")
+      >>> one = VectorState(spec=[(1, [1])], label="1")
+      >>> minus_state = zero - one
+      >>> minus_state.norm = 1
+      >>> minus_state.label = "-"
+      >>> minus_state.print()
+      |-⟩ = sqrt(2)/2|0⟩ + -sqrt(2)/2|1⟩
+
+   .. raw:: latex
+
+      \end{code}
+
+   .. raw:: latex
+
+      \end{adjustwidth}
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. automethod:: qhronology.quantum.states.QuantumState.truediv
+
+   .. raw:: latex
+
+      \begin{adjustwidth}{0.00cm}{0cm}
+
+   .. rubric:: :styleheader6:`Examples`
+
+   .. raw:: latex
+
+      \begin{code}
+
+   .. code:: python
+
+      >>> vector_state = VectorState(spec=[(1, [0]), (1, [1])])
+      >>> vector_state /= sp.sqrt(2)
+      >>> vector_state.print()
+      |ψ⟩ = sqrt(2)/2|0⟩ + sqrt(2)/2|1⟩
+
+   .. raw:: latex
+
+      \end{code}
+
+   .. raw:: latex
+
+      \end{adjustwidth}
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. automethod:: qhronology.quantum.states.QuantumState.xor_
+
+.. raw:: latex
+
+   \hrulefillthick
+
 .. _`sec:docs_states_methods`:
 
 Methods

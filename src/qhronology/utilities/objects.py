@@ -164,185 +164,6 @@ class QuantumObject(VisualizationMixin, SymbolicsProperties):
     def current(self, current: mat | arr):
         self._current = current
 
-    def matrix(
-        self,
-        numerical: bool | None = None,
-        array: bool | None = None,
-        dtype: type[num] | None = None,
-    ) -> mat | arr:
-        """Compute the unprocessed matrix representation of the object.
-
-        Arguments
-        ---------
-        numerical : bool
-            Whether to cast the matrix elements as floating-point values (:python:`True`) (if possible) or exact values (:python:`False`).
-            Defaults to the value of :python:`self.numerical`.
-        array : bool
-            Whether to cast the matrix as a NumPy array (:python:`True`) or SymPy matrix (:python:`False`).
-            Defaults to the value of :python:`self.array`.
-        dtype : type[num]
-            The data type to which the values in the matrix's array representation are cast.
-            Only applies when :python:`numerical` and :python:`array` are both :python:`True`.
-            Defaults to the value of :python:`self.dtype`.
-
-        Returns
-        -------
-        mat | arr
-            The unprocessed matrix representation of the object.
-        """
-        numerical = self.numerical if numerical is None else numerical
-        array = self.array if array is None else array
-        dtype = self.dtype if dtype is None else dtype
-        return quantum_object(
-            spec=self.spec,
-            form=self.form,
-            kind=self.kind,
-            dim=self.dim,
-            numerical=numerical,
-            array=array,
-            dtype=dtype,
-        )
-
-    def output(
-        self,
-        numerical: bool | None = None,
-        array: bool | None = None,
-        dtype: type[num] | None = None,
-        substitutions: list[tuple[num | expr | str, num | expr | str]] | None = None,
-        simplification: bool | None = None,
-        conjugation: bool | None = None,
-    ) -> mat | arr:
-        """Compute the processed matrix representation of the object.
-
-        Arguments
-        ---------
-        numerical : bool
-            Whether to cast the matrix elements as floating-point values (:python:`True`) (if possible) or exact values (:python:`False`).
-            Defaults to the value of :python:`self.numerical`.
-        array : bool
-            Whether to cast the matrix as a NumPy array (:python:`True`) or SymPy matrix (:python:`False`).
-            Defaults to the value of :python:`self.array`.
-        dtype : type[num]
-            The data type to which the values in the matrix's array representation are cast.
-            Only applies when :python:`numerical` and :python:`array` are both :python:`True`.
-            Defaults to the value of :python:`self.dtype`.
-        substitutions : list[tuple[num | expr | str, num | expr | str]]
-            Algebraic substitutions to be applied to the state.
-            Defaults to the value of :python:`self.substitutions`.
-        simplification : bool
-            Whether to perform mathematical simplification on the object.
-            If :python:`False`, does not simplify.
-            Defaults to the value of :python:`self.simplification`.
-        conjugation : bool
-            Whether to perform Hermitian conjugation on the object.
-            If :python:`False`, does not conjugate.
-            Defaults to the value of :python:`self.conjugation`.
-
-        Returns
-        -------
-        mat | arr
-            The processed matrix representation of the object.
-        """
-        numerical = self.numerical if numerical is None else numerical
-        array = self.array if array is None else array
-        array_intermediate = True if numerical is True else False
-        dtype = self.dtype if dtype is None else dtype
-
-        output = self.matrix(numerical=numerical, array=array_intermediate, dtype=dtype)
-        output = symbolize_expression(output, self.symbols_list)
-
-        # Substitutions
-        substitutions = self.substitutions if substitutions is None else substitutions
-        substitutions = symbolize_substitutions(substitutions, self.symbols_list)
-        output = apply_substitutions(output, substitutions)
-
-        # Simplification
-        simplification = self.simplification if simplification is None else simplification
-        if simplification is True:
-            output = recursively_simplify(output, substitutions)
-
-        # Conjugation
-        conjugation = self.conjugation if conjugation is None else conjugation
-        if conjugation is True:
-            output = conjugate_transpose(output)
-
-        return cast(output, numerical=numerical, array=array, dtype=dtype)
-
-    def print(
-        self,
-        delimiter: str | None = None,
-        product: bool | None = None,
-        return_string: bool | None = None,
-        numerical: bool | None = None,
-        dtype: type[num] | None = None,
-        substitutions: list[tuple[num | expr | str, num | expr | str]] | None = None,
-        simplification: bool | None = None,
-        conjugation: bool | None = None,
-    ) -> None | str:
-        """Construct a mathematical expression of the quantum object as a string.
-
-        Note that this method is essentially a wrapper on the :py:meth:`~qhronology.utilities.objects.QuantumObject.output` method, and so includes all of its arguments.
-
-        Arguments
-        ---------
-        delimiter : str
-            A string containing the character(s) with which to delimit (i.e., separate) the values in the ket and/or bra terms in the mathematical expression.
-            Defaults to :python:`","`.
-        product : bool
-            Whether to represent the mathematical expression using tensor products.
-            Only applies if the object is a multipartite composition.
-            Defaults to :python:`False`.
-        return_string : bool
-            Whether to return the mathematical expression as a string.
-            If :python:`False`, the string is printed (not returned).
-            Defaults to :python:`False`.
-        numerical : bool
-            Whether to cast the matrix elements as floating-point values (:python:`True`) (if possible) or exact values (:python:`False`).
-            Defaults to the value of :python:`self.numerical`.
-        dtype : type[num]
-            The data type to which the values of the mathematical expression are cast.
-            Only applies when :python:`numerical` is :python:`True`.
-            Defaults to the value of :python:`self.dtype`.
-        substitutions : list[tuple[num | expr | str, num | expr | str]]
-            Algebraic substitutions to be applied to the object.
-            Defaults to the value of :python:`self.substitutions`.
-        simplification : bool
-            Whether to perform mathematical simplification on the object.
-            If :python:`False`, does not simplify.
-            Defaults to the value of :python:`self.simplification`.
-        conjugation : bool
-            Whether to perform Hermitian conjugation on the object.
-            If :python:`False`, does not conjugate.
-            Defaults to the value of :python:`self.conjugation`.
-
-        Returns
-        -------
-        None
-            Returned if :python:`return_string` is :python:`False`.
-        str
-            The constructed mathematical expression. Returned if :python:`return_string` is :python:`True`.
-        """
-        expression = (
-            str(self.notation)
-            + " = "
-            + stringify(
-                self.output(
-                    numerical=numerical,
-                    dtype=dtype,
-                    substitutions=substitutions,
-                    simplification=simplification,
-                    conjugation=conjugation,
-                ),
-                dim=self.dim,
-                delimiter=delimiter,
-                product=product,
-            )
-        )
-        if return_string is True:
-            return expression
-        else:
-            print(expression)
-
     @property
     def form(self) -> str:
         """The form of the object.
@@ -563,3 +384,220 @@ class QuantumObject(VisualizationMixin, SymbolicsProperties):
     @debug.setter
     def debug(self, debug: bool):
         self._debug = debug
+
+    def eq(self, other: QuantumObject) -> bool:  # A == B
+        """Test for equality between the object (:python:`A`) and :python:`other` (:python:`B`).
+        This is achieved by performing an element-wise comparison of their matrix representations.
+        Corresponds to the statement :python:`A == B`.
+        """
+        return self.output() == other.output()
+
+    def __eq__(self, other: QuantumObject) -> bool:
+        return self.eq(other)
+
+    def ne(self, other: QuantumObject) -> bool:  # A != B
+        """Test for inequality between the object (:python:`A`) and :python:`other` (:python:`B`).
+        This is achieved by performing an element-wise comparison of their matrix representations.
+        Corresponds to the statement :python:`A != B`.
+        """
+        return self.output() != other.output()
+
+    def __ne__(self, other: QuantumObject) -> bool:
+        return self.ne(other)
+
+    def contains(self, item) -> QuantumObject:  # B in A
+        """Test if the element :python:`item` (:python:`B`) is in the matrix representation of the object (:python:`A`).
+        Corresponds to the statement :python:`B in A`.
+        """
+        return item in self.output()
+
+    def __contains__(self, item) -> QuantumObject:
+        return self.contains(other)
+
+    def getitem(self, index: int) -> QuantumObject:  # A[B]
+        """Return the element in the matrix representation of the object (:python:`A`) located at the index :python:`index` (:python:`B`).
+        Corresponds to the list access :python:`A[B]`.
+        """
+        return self.output()[index]
+
+    def __getitem__(self, index: int) -> QuantumObject:
+        return self.getitem(index)
+
+    def matrix(
+        self,
+        numerical: bool | None = None,
+        array: bool | None = None,
+        dtype: type[num] | None = None,
+    ) -> mat | arr:
+        """Compute the unprocessed matrix representation of the object.
+
+        Arguments
+        ---------
+        numerical : bool
+            Whether to cast the matrix elements as floating-point values (:python:`True`) (if possible) or exact values (:python:`False`).
+            Defaults to the value of :python:`self.numerical`.
+        array : bool
+            Whether to cast the matrix as a NumPy array (:python:`True`) or SymPy matrix (:python:`False`).
+            Defaults to the value of :python:`self.array`.
+        dtype : type[num]
+            The data type to which the values in the matrix's array representation are cast.
+            Only applies when :python:`numerical` and :python:`array` are both :python:`True`.
+            Defaults to the value of :python:`self.dtype`.
+
+        Returns
+        -------
+        mat | arr
+            The unprocessed matrix representation of the object.
+        """
+        numerical = self.numerical if numerical is None else numerical
+        array = self.array if array is None else array
+        dtype = self.dtype if dtype is None else dtype
+        return quantum_object(
+            spec=self.spec,
+            form=self.form,
+            kind=self.kind,
+            dim=self.dim,
+            numerical=numerical,
+            array=array,
+            dtype=dtype,
+        )
+
+    def output(
+        self,
+        numerical: bool | None = None,
+        array: bool | None = None,
+        dtype: type[num] | None = None,
+        substitutions: list[tuple[num | expr | str, num | expr | str]] | None = None,
+        simplification: bool | None = None,
+        conjugation: bool | None = None,
+    ) -> mat | arr:
+        """Compute the processed matrix representation of the object.
+
+        Arguments
+        ---------
+        numerical : bool
+            Whether to cast the matrix elements as floating-point values (:python:`True`) (if possible) or exact values (:python:`False`).
+            Defaults to the value of :python:`self.numerical`.
+        array : bool
+            Whether to cast the matrix as a NumPy array (:python:`True`) or SymPy matrix (:python:`False`).
+            Defaults to the value of :python:`self.array`.
+        dtype : type[num]
+            The data type to which the values in the matrix's array representation are cast.
+            Only applies when :python:`numerical` and :python:`array` are both :python:`True`.
+            Defaults to the value of :python:`self.dtype`.
+        substitutions : list[tuple[num | expr | str, num | expr | str]]
+            Algebraic substitutions to be applied to the state.
+            Defaults to the value of :python:`self.substitutions`.
+        simplification : bool
+            Whether to perform mathematical simplification on the object.
+            If :python:`False`, does not simplify.
+            Defaults to the value of :python:`self.simplification`.
+        conjugation : bool
+            Whether to perform Hermitian conjugation on the object.
+            If :python:`False`, does not conjugate.
+            Defaults to the value of :python:`self.conjugation`.
+
+        Returns
+        -------
+        mat | arr
+            The processed matrix representation of the object.
+        """
+        numerical = self.numerical if numerical is None else numerical
+        array = self.array if array is None else array
+        array_intermediate = True if numerical is True else False
+        dtype = self.dtype if dtype is None else dtype
+
+        output = self.matrix(numerical=numerical, array=array_intermediate, dtype=dtype)
+        output = symbolize_expression(output, self.symbols_list)
+
+        # Substitutions
+        substitutions = self.substitutions if substitutions is None else substitutions
+        substitutions = symbolize_substitutions(substitutions, self.symbols_list)
+        output = apply_substitutions(output, substitutions)
+
+        # Simplification
+        simplification = self.simplification if simplification is None else simplification
+        if simplification is True:
+            output = recursively_simplify(output, substitutions)
+
+        # Conjugation
+        conjugation = self.conjugation if conjugation is None else conjugation
+        if conjugation is True:
+            output = conjugate_transpose(output)
+
+        return cast(output, numerical=numerical, array=array, dtype=dtype)
+
+    def print(
+        self,
+        delimiter: str | None = None,
+        product: bool | None = None,
+        return_string: bool | None = None,
+        numerical: bool | None = None,
+        dtype: type[num] | None = None,
+        substitutions: list[tuple[num | expr | str, num | expr | str]] | None = None,
+        simplification: bool | None = None,
+        conjugation: bool | None = None,
+    ) -> None | str:
+        """Construct a mathematical expression of the quantum object as a string.
+
+        Note that this method is essentially a wrapper on the :py:meth:`~qhronology.utilities.objects.QuantumObject.output` method, and so includes all of its arguments.
+
+        Arguments
+        ---------
+        delimiter : str
+            A string containing the character(s) with which to delimit (i.e., separate) the values in the ket and/or bra terms in the mathematical expression.
+            Defaults to :python:`","`.
+        product : bool
+            Whether to represent the mathematical expression using tensor products.
+            Only applies if the object is a multipartite composition.
+            Defaults to :python:`False`.
+        return_string : bool
+            Whether to return the mathematical expression as a string.
+            If :python:`False`, the string is printed (not returned).
+            Defaults to :python:`False`.
+        numerical : bool
+            Whether to cast the matrix elements as floating-point values (:python:`True`) (if possible) or exact values (:python:`False`).
+            Defaults to the value of :python:`self.numerical`.
+        dtype : type[num]
+            The data type to which the values of the mathematical expression are cast.
+            Only applies when :python:`numerical` is :python:`True`.
+            Defaults to the value of :python:`self.dtype`.
+        substitutions : list[tuple[num | expr | str, num | expr | str]]
+            Algebraic substitutions to be applied to the object.
+            Defaults to the value of :python:`self.substitutions`.
+        simplification : bool
+            Whether to perform mathematical simplification on the object.
+            If :python:`False`, does not simplify.
+            Defaults to the value of :python:`self.simplification`.
+        conjugation : bool
+            Whether to perform Hermitian conjugation on the object.
+            If :python:`False`, does not conjugate.
+            Defaults to the value of :python:`self.conjugation`.
+
+        Returns
+        -------
+        None
+            Returned if :python:`return_string` is :python:`False`.
+        str
+            The constructed mathematical expression. Returned if :python:`return_string` is :python:`True`.
+        """
+        expression = (
+            str(self.notation)
+            + " = "
+            + stringify(
+                self.output(
+                    numerical=numerical,
+                    dtype=dtype,
+                    substitutions=substitutions,
+                    simplification=simplification,
+                    conjugation=conjugation,
+                ),
+                dim=self.dim,
+                delimiter=delimiter,
+                product=product,
+            )
+        )
+        if return_string is True:
+            return expression
+        else:
+            print(expression)

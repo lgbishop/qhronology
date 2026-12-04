@@ -453,6 +453,84 @@ class QuantumGate(QuantumObject):
     ):
         pass
 
+    def and_(self, other: QuantumGate) -> QuantumGate:  # A & B
+        """Compose the gate (:math:`A`) with :python:`other` (:math:`B`) in a :py:class:`~qhronology.quantum.gates.GateStack` instance.
+        Corresponds to the operation :python:`A & B`.
+        This method is equivalent to both :py:meth:`~qhronology.quantum.gates.QuantumGate.or_` and :py:meth:`~qhronology.quantum.gates.QuantumGate.xor_` and their respective operations.
+        """
+        A = copy.deepcopy(self)
+        B = copy.deepcopy(other)
+        return GateStack(A, B)
+
+    def __and__(self, other: QuantumGate) -> QuantumGate:
+        return self.and_(other)
+
+    def mul(self, other: QuantumGate | num | expr | str) -> QuantumGate:  # A * B
+        """If :python:`other` (:math:`B`) is a scalar, multiply the gate (:math:`A`) by its value. If :python:`other` (:math:`B`) is a gate, compose the gate (:math:`A`) with it in a :py:class:`~qhronology.quantum.gates.GateInterleave` instance.
+        Corresponds to the operation :python:`A * B`.
+        """
+        A = copy.deepcopy(self)
+        if isinstance(other, QuantumGate):
+            B = copy.deepcopy(other)
+            return GateInterleave(A, B)
+        else:
+            A.coefficient *= symbolize_expression(other, A.symbols_list)
+            return A
+
+    def __mul__(self, other: QuantumGate | num | expr | str) -> QuantumGate:
+        return self.mul(other)
+
+    def matmul(self, other: QuantumGate) -> QuantumGate:  # A @ B
+        """Compose the gate (:math:`A`) with :python:`other` (:math:`B`) in a :py:class:`~qhronology.quantum.gates.GateInterleave` instance.
+        Corresponds to the operation :python:`A @ B`.
+        """
+        return self.mul(other)
+
+    def __matmul__(self, other: QuantumGate) -> QuantumGate:
+        return self.matmul(other)
+
+    def or_(self, other: QuantumGate) -> QuantumGate:  # A | B
+        """Compose the gate (:math:`A`) with :python:`other` (:math:`B`) in a :py:class:`~qhronology.quantum.gates.GateStack` instance.
+        Corresponds to the operation :python:`A | B`.
+        This method is equivalent to both :py:meth:`~qhronology.quantum.gates.QuantumGate.and_` and :py:meth:`~qhronology.quantum.gates.QuantumGate.xor_` and their respective operations. See :py:meth:`~qhronology.quantum.gates.QuantumGate.and_` for usage examples.
+        """
+        return self.and_(other)
+
+    def __or__(self, other: QuantumGate) -> QuantumGate:
+        return self.or_(other)
+
+    def pow(self, power: num | expr | str) -> QuantumGate:  # A ** B
+        """Compute the exponentiation (:math:`A^B`) of the gate (:math:`A`) by raising it to the value of :python:`power` (:math:`B`).
+        Corresponds to the operation :python:`A ** B`.
+        """
+        A = copy.deepcopy(self)
+        A.exponent *= symbolize_expression(power, A.symbols_list)
+        return A
+
+    def __pow__(self, power: num | expr | str) -> QuantumGate:
+        return self.pow(power)
+
+    def truediv(self, divisor: num | expr | str) -> QuantumGate:  # A / B
+        """Compute the division (:math:`A / B`) of the gate (:math:`A`) by the scalar :python:`divisor` (:math:`B`).
+        Corresponds to the operation :python:`A / B`.
+        """
+        A = copy.deepcopy(self)
+        A.coefficient /= symbolize_expression(divisor, A.symbols_list)
+        return A
+
+    def __truediv__(self, divisor: num | expr | str) -> QuantumGate:
+        return self.truediv(divisor)
+
+    def xor_(self, other: QuantumGate) -> QuantumGate:  # A ^ B
+        """Compose the gate (:math:`A`) with :python:`other` (:math:`B`) in a :py:class:`~qhronology.quantum.gates.GateStack` instance.
+        Corresponds to the operation :python:`A ^ B`.
+        This method is equivalent to both :py:meth:`~qhronology.quantum.gates.QuantumGate.and_` and :py:meth:`~qhronology.quantum.gates.QuantumGate.or_` and their respective operations. See :py:meth:`~qhronology.quantum.gates.QuantumGate.and_` for usage examples.
+        """
+        return self.and_(other)
+
+    def __xor__(self, other: QuantumGate) -> QuantumGate:
+        return self.xor_(other)
+
     def matrix(
         self,
         numerical: bool | None = None,
@@ -574,11 +652,14 @@ class QuantumGate(QuantumObject):
             else:
                 exponent = to_numerical(exponent, numerical=numerical, dtype=dtype)
                 try:
-                    gate = gate**exponent
+                    np.linalg.matrix_power(gate, exponent)
                 except:
-                    gate = to_matrix(gate)
-                    gate = gate**exponent
-                    gate = cast(gate, numerical=numerical, array=array_intermediate, dtype=dtype)
+                    try:
+                        gate = sp.Pow(gate, exponent).doit()
+                    except:
+                        gate = gate**exponent  # Note: may do element-wise exponentiation (undesired!).
+
+            gate = cast(gate, numerical=numerical, array=array_intermediate, dtype=dtype)
 
         # Coefficient
         if coefficient is None or coefficient is True:
@@ -3024,7 +3105,7 @@ class GateInterleave(QuantumGate):
         Defaults to :python:`numpy.complex128`.
     label : str
         The unformatted string used to represent the gate in mathematical expressions.
-        Defaults to :python:`"⊗".join([gate.label for gate in gates])`.
+        Defaults to :python:`"⊗".join([gate.notation for gate in gates])`.
     notation : str
         The formatted string used to represent the gate in mathematical expressions.
         When not :python:`None`, overrides the value passed to :python:`label`.
@@ -3056,10 +3137,19 @@ class GateInterleave(QuantumGate):
         label: str | None = None,
         notation: str | None = None,
     ):
-        self.gates = [copy.deepcopy(gate) for gate in gates]
+        gates_list = []
+        for gate in gates:
+            if hasattr(gate, "_gates"):
+                for g in gate.gates:
+                    gates_list.append(copy.deepcopy(g))
+            else:
+                gates_list.append(copy.deepcopy(gate))
+
+        self.gates = flatten_list(gates_list)
+        
         merge = False if merge is None else merge
         self.merge = merge
-        label = "⊗".join([gate.label for gate in gates]) if label is None else label
+        label = "⊗".join([gate.label if gate._notation is None else gate.notation for gate in gates]) if label is None else label
         num_systems = max([gate.num_systems for gate in gates]) if num_systems is None else num_systems
 
         super().__init__(
@@ -3343,7 +3433,7 @@ class GateStack(GateInterleave):
         Defaults to :python:`numpy.complex128`.
     label : str
         The unformatted string used to represent the gate in mathematical expressions.
-        Defaults to :python:`"⊗".join([gate.label for gate in gates])`.
+        Defaults to :python:`"⊗".join([gate.notation for gate in gates])`.
     notation : str
         The formatted string used to represent the gate in mathematical expressions.
         When not :python:`None`, overrides the value passed to :python:`label`.
