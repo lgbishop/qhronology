@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.3.0](https://github.com/lgbishop/qhronology/tree/1.3.0) (2026-12-07)
+
+[Full Changelog](https://github.com/lgbishop/qhronology/compare/1.2.1...1.3.0)
+
+### Package:
+
+- Add the `parameters` and `parametrized` properties to `QuantumGate` and its subclasses. ([2e4ff4b](https://github.com/lgbishop/qhronology/commit/2e4ff4b9b73ffc00b20f5dff2a033b853e304d9c))
+- Change the definition of the `phase` argument of the `Phase` gate. ([01e188a](https://github.com/lgbishop/qhronology/commit/01e188afec338585799483f4b768be7e55bd00ae))
+- Add the ability to compile gates and circuits to OpenQASM. ([4825de5](https://github.com/lgbishop/qhronology/commit/4825de543954bd627f8f66af1fe45f1ce3ef6fa2))
+- Change matrix definition of `Unitary` gate and its `parameters` to `angles`. ([3ee28d3](https://github.com/lgbishop/qhronology/commit/3ee28d34f22a1dea84c53d5b5a2e14be412d65d4))
+- Make conjugate objects automatically append a dagger superscript to their labels where appropriate. ([001a9bc](https://github.com/lgbishop/qhronology/commit/001a9bc4d8f3c69caedd9217e77f3a59a21bf522))
+- Disable the ability to exponentiate and scale gate compositions. ([cb0dbec](https://github.com/lgbishop/qhronology/commit/cb0dbec6655de086fa19b27f399e9d5ba833227b))
+- Make setting an object's `label` property unset its `notation` property. ([84b2655](https://github.com/lgbishop/qhronology/commit/84b265516e2204d5e59abb90b75c8e09b22c001e))
+- Add a `power` operation and corresponding method to `QuantumState`. ([5d344a0](https://github.com/lgbishop/qhronology/commit/5d344a0ae98433d548495b311c0ede4a923cfbce))
+- Add operator overloadings for `QuantumState` and `QuantumGate`. ([6f2d742](https://github.com/lgbishop/qhronology/commit/6f2d74285b26291397df127e5074625806a0d989))
+
+### Documentation:
+
+- Update email address. ([d49e76af](https://github.com/lgbishop/qhronology/commit/d49e76af303d5713df643d5cb6e6c11e04fb379e))
+
 ## [1.2.1](https://github.com/lgbishop/qhronology/tree/1.2.1) (2026-11-18)
 
 [Full Changelog](https://github.com/lgbishop/qhronology/compare/1.2.0...1.2.1)
