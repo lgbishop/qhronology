@@ -652,7 +652,7 @@ class QuantumGate(QuantumObject):
             else:
                 exponent = to_numerical(exponent, numerical=numerical, dtype=dtype)
                 try:
-                    np.linalg.matrix_power(gate, exponent)
+                    gate = np.linalg.matrix_power(gate, exponent)
                 except:
                     try:
                         gate = sp.Pow(gate, exponent).doit()

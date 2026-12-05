@@ -599,7 +599,7 @@ Main class
 
 .. raw:: latex
 
-   \enlargethispage{-\baselineskip}
+   \newpage
 
 .. _`sec:docs_gates_properties`:
 
@@ -747,10 +747,14 @@ Read-only properties
 
    \hrulefillthick
 
-.. _`sec:docs_gates_overloads`:
+.. raw:: latex
 
-Overloaded operators
---------------------
+   \newpage
+
+.. _`sec:docs_gates_overloadings`:
+
+Operator overloadings
+---------------------
 
 Note that the infix operators corresponding to each of the following methods are also supported.
 
@@ -777,6 +781,10 @@ Note that the infix operators corresponding to each of the following methods are
 .. raw:: latex
 
    \hrulefillthick
+
+.. raw:: latex
+
+   \enlargethispage{0.25\baselineskip}
 
 .. automethod:: qhronology.quantum.gates.QuantumGate.and_
 
@@ -875,6 +883,10 @@ Note that the infix operators corresponding to each of the following methods are
 
    \hrulefillthick
 
+.. raw:: latex
+
+   \newpage
+
 .. automethod:: qhronology.quantum.gates.QuantumGate.or_
 
 .. raw:: latex
@@ -964,16 +976,6 @@ Methods
 
 .. raw:: latex
 
-   \enlargethispage{2\baselineskip}
-
-.. raw:: latex
-
-   \newpage
-   \null
-   \vspace*{-2.25\baselineskip}
-
-.. raw:: latex
-
    \hrulefillthick
 
 .. automethod:: qhronology.quantum.gates.QuantumGate.print
@@ -1038,6 +1040,10 @@ Methods
    .. raw:: latex
 
       \end{adjustwidth}
+
+.. raw:: latex
+
+   \vspace*{-0.35\baselineskip}
 
 .. raw:: latex
 
@@ -1858,7 +1864,15 @@ Methods
 
 .. raw:: latex
 
+   \vspace*{-0.35\baselineskip}
+
+.. raw:: latex
+
    \hrulefillthick
+
+.. raw:: latex
+
+   \enlargethispage{1.5\baselineskip}
 
 .. automethod:: qhronology.quantum.gates.QuantumGate.compile
 
@@ -1960,6 +1974,10 @@ Methods
 
    \hrulefillthick
 
+.. raw:: latex
+
+   \newpage
+
 .. _`sec:docs_gates_subclasses`:
 
 Subclasses
@@ -2046,13 +2064,21 @@ Most of the canonical gates used in standard quantum computing theory are implem
      - variable (qudits)
      - multipartite
 
-For the classes of fixed dimensionality, their constructors do not take :python:`dim` as an argument, nor can the associated property be set. For the classes describing unipartite gates, more than one system can still be targeted, in which case the gate's elementary matrix will simply be duplicated onto each system. Note that the :py:class:`~qhronology.quantum.gates.Swap` class can only describe bipartite gates, and so is not multipartite for any general number of systems. Also note that gates of the :py:class:`~qhronology.quantum.gates.Measurement` class can act on systems of any dimension but do not themselves possess a dimensionality.
+.. raw:: latex
 
-Please be aware that the documentation of these subclasses included hereafter consists only properties and methods that are either new or modified from the base class :py:class:`~qhronology.quantum.gates.QuantumGate`.
+   \enlargethispage{\baselineskip}
+
+.. raw:: latex
+
+   \vspace*{-0.5\baselineskip}
 
 .. note::
 
    In all of these subclasses, the :python:`spec` property should not be set.
+
+For the classes of fixed dimensionality, their constructors do not take :python:`dim` as an argument, nor can the associated property be set. For the classes describing unipartite gates, more than one system can still be targeted, in which case the gate's elementary matrix will simply be duplicated onto each system. Note that the :py:class:`~qhronology.quantum.gates.Swap` class can only describe bipartite gates, and so is not multipartite for any general number of systems. Also note that gates of the :py:class:`~qhronology.quantum.gates.Measurement` class can act on systems of any dimension but do not themselves possess a dimensionality.
+
+Please be aware that the documentation of these subclasses included hereafter consists only properties and methods that are either new or modified from the base class :py:class:`~qhronology.quantum.gates.QuantumGate`.
 
 .. autoclass:: qhronology.quantum.gates.Unitary
    :show-inheritance:
@@ -2481,6 +2507,10 @@ Please be aware that the documentation of these subclasses included hereafter co
 
    .. raw:: latex
 
+      \vspace*{-0.25\baselineskip}
+
+   .. raw:: latex
+
       \begin{code}
 
    .. code:: python
@@ -2531,6 +2561,10 @@ Please be aware that the documentation of these subclasses included hereafter co
 
    .. raw:: latex
 
+      \vspace*{-0.25\baselineskip}
+
+   .. raw:: latex
+
       \hrulefillthick
 
    .. autoproperty:: qhronology.quantum.gates.Pauli.index
@@ -2542,7 +2576,7 @@ Please be aware that the documentation of these subclasses included hereafter co
 
 .. raw:: latex
 
-   \enlargethispage{-3\baselineskip}
+   \enlargethispage{\baselineskip}
 
 .. autoclass:: qhronology.quantum.gates.GellMann
    :show-inheritance:
@@ -2651,7 +2685,9 @@ Please be aware that the documentation of these subclasses included hereafter co
 
    .. raw:: latex
 
-      \vspace*{-0.85\baselineskip}
+      \newpage
+      \null
+      \vspace*{-2.35\baselineskip}
 
    .. raw:: latex
 
@@ -2745,10 +2781,6 @@ Please be aware that the documentation of these subclasses included hereafter co
 
    .. raw:: latex
 
-      \enlargethispage{\baselineskip}
-
-   .. raw:: latex
-
       \begin{code}
 
    .. code:: python
@@ -2791,6 +2823,10 @@ Please be aware that the documentation of these subclasses included hereafter co
 
    .. raw:: latex
 
+      \vspace*{-0.25\baselineskip}
+
+   .. raw:: latex
+
       \hrulefillthick
 
    .. autoproperty:: qhronology.quantum.gates.Rotation.axis
@@ -2806,6 +2842,10 @@ Please be aware that the documentation of these subclasses included hereafter co
 .. raw:: latex
 
    \hrulefillthick
+
+.. raw:: latex
+
+   \enlargethispage{\baselineskip}
 
 .. autoclass:: qhronology.quantum.gates.Phase
    :show-inheritance:
@@ -2853,6 +2893,10 @@ Please be aware that the documentation of these subclasses included hereafter co
    .. raw:: latex
 
       \end{code}
+
+   .. raw:: latex
+
+      \newpage
 
    .. raw:: latex
 

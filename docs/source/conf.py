@@ -712,7 +712,7 @@ Read the full license here:
 \usepackage{tocloft}
 
 \addto\captionsenglish{
-    \enlargethispage{\baselineskip}
+    \enlargethispage{0\baselineskip}
     \renewcommand{\contentsname}
     {\vspace{-2cm}\huge\sffamily{Contents}\newline\hrulefillverythick\vspace{-1.35cm}} % ToC will show "CONTENTS" instead of "Content"
 }
@@ -733,7 +733,7 @@ Read the full license here:
 \renewcommand{\cftparapagefont}{\fontsize{9}{11}\sffamily\bfseries}
 
 \renewcommand{\cftbeforepartskip}{1.5em}
-\renewcommand{\cftbeforesecskip}{0.05em}
+\renewcommand{\cftbeforesecskip}{0.15em}
 \renewcommand{\cftchapafterpnum}{\vskip0.10em}
 \renewcommand{\cftsecafterpnum}{\vskip-0.10em}
 % \renewcommand{\cftbeforesubsecskip}{0.35em}

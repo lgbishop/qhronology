@@ -65,9 +65,14 @@ In the absence of physical CTCs on which to perform experiments, one of the more
    \null
    \vspace*{-2.35\baselineskip}
 
-Born out of the desire for a way to programmatically compute the states of the CR and CV systems according to the foremost quantum prescriptions of antichronological time travel, :inlinelatex:`\linebreak` :inlinelatex:`\hspace{-0.35em}\emph{` `Qhronology <https://qhronology.org>`_ :inlinelatex:`}\hspace{-0.5em}` :cite:p:`bishop_qhronology-software_2025` was created as a unified computational environment for defining, simulating, and analyzing quantum information processes that incorporate CTCs. Notably, the package can be used to calculate quantum resolutions to any given temporal paradox, thereby enabling users to explore foundational questions regarding the quantum mechanics of time travel. By providing a unique approach to describing general quantum objects (such as states and gates), Qhronology can also operate as a complete quantum circuit simulator, of which a prominent component is its engine for the visualization of quantum circuit diagrams. Its main features include:
+Born out of the desire for a way to programmatically compute the states of the CR and CV systems according to the foremost quantum prescriptions of antichronological time travel, :inlinelatex:`\linebreak` :inlinelatex:`\hspace{-0.35em}\emph{` `Qhronology <https://qhronology.org>`_ :inlinelatex:`}\hspace{-0.5em}` :cite:p:`bishop_qhronology-software_2025` was created as a unified computational environment for defining, simulating, and analyzing quantum processes that incorporate CTCs. Notably, the package can be used to calculate quantum resolutions to any given temporal paradox, thereby enabling users to explore foundational questions regarding the quantum mechanics of time travel. By providing a unique approach to describing general quantum objects (such as states and gates), Qhronology can also operate as a complete quantum circuit simulator, of which a prominent component is its engine for the visualization of quantum circuit diagrams. Its main features include:
 
 - Calculation of the states of the CR and CV quantum systems according to quantum-mechanical prescriptions of closed timelike curves
+
+  .. raw:: latex
+
+     \setlength{\itemsep}{0cm}
+     \setlength{\parskip}{0.19cm}
 
   - Deutsch's model (D-CTCs)
   - Postselected teleportation (P-CTCs)
@@ -77,13 +82,17 @@ Born out of the desire for a way to programmatically compute the states of the C
   - Symbolic calculations involving any number of variables and parameters
   - Numerical (classical) replication of quantum experiments
 
+- Execution of programs on physical quantum hardware
+
+  - Compilation of compatible quantum circuits to `OpenQASM <https://openqasm.com>`_ :cite:p:`cross_openqasm_2022`
+
 - Visualization of quantum circuit diagrams
 
   - Text-based semigraphical diagrams constructed from fixed-width typefaces
 
 The primary purpose of Qhronology is to facilitate the study of quantum models of antichronological time travel and quantum algorithms of quantum computing in both educational and research capacities. As part of this, the project aims to make the expression of quantum states, gates, circuits, and models of CTCs near-limitlessly possible within a framework that is syntactically simple yet computationally powerful. Qhronology therefore provides a sufficiently complete and self-contained set of tools with the intention that needing to use external packages and libraries to perform transformations on its quantum constructs should not (usually) be necessary. Its underlying mathematical system accomplishes this using the standard :math:`\Dimension`-dimensional matrix mechanics of discrete-variable quantum theory in a general :math:`\Complexes^\Dimension`-representation.
 
-Qhronology is written entirely in the `Python <https://www.python.org>`_ programming language. Being high-level, dynamically type-checked, and interpreted (at least within the context of its CPython reference implementation), Python is well-suited for building an accessible framework that emphasizes interactivity and scriptability. Additionally, like any popular language, it has both an extensive standard library and a plethora of powerful community packages available to it. Qhronology is built around features from two such packages: the eminent `SymPy <https://sympy.org>`_ and `NumPy <https://numpy.org>`_ projects. In particular, the package greatly leverages the symbolic and linear algebra capabilities of the former, and so aims to have a deep compatibility with SymPy and its matrix objects. It is therefore hoped that users who possess experience with these projects find Qhronology's interface to be intuitive.
+Qhronology is written entirely in the `Python <https://www.python.org>`_ programming language. Being high-level, dynamically type-checked, and interpreted (at least within the context of its CPython reference implementation), Python is well-suited for building an accessible framework that emphasizes interactivity and scriptability. Additionally, it has both an extensive standard library and a plethora of powerful packages available to it, with Qhronology being built around two such packages: the eminent `SymPy <https://sympy.org>`_ and `NumPy <https://numpy.org>`_ projects. In particular, the package greatly leverages the symbolic and linear algebra capabilities of the former, and so aims to have a deep compatibility with SymPy and its matrix objects. It is therefore hoped that users who possess experience with these projects find Qhronology's interface to be intuitive.
 
 .. note::
 
@@ -96,14 +105,14 @@ Qhronology is written entirely in the `Python <https://www.python.org>`_ program
 Features
 ========
 
-Quantum computing simulations
------------------------------
+Quantum circuit simulation and compilation
+------------------------------------------
 
 .. .. raw:: latex
 
 ..    \begin{tabular}{M{0.5\textwidth}  C{0.5\textwidth}}
 
-Designed to provide a powerful set of features with a simple and intuitive syntax, Qhronology facilitates the simulation of quantum computation, information processing, and algebraic calculations.
+Designed to provide a powerful set of features with a simple and intuitive syntax, Qhronology facilitates the simulation of quantum computation, information processing, and algebraic calculations. Compatible quantum circuits can also be compiled to OpenQASM, enabling their execution on real quantum hardware.
 
 .. .. raw:: latex
 
@@ -140,7 +149,7 @@ Designed to provide a powerful set of features with a simple and intuitive synta
 
    \vspace*{0.15em}
 
-Quantum resolutions to antichronological time-travel paradoxes
+Quantum resolutions of antichronological time-travel paradoxes
 --------------------------------------------------------------
 
 .. .. raw:: latex
@@ -808,7 +817,6 @@ Possible future work
 - Package:
 
   - Write proper (formal) unit tests.
-  - Permit more intuitive usage (i.e., summation and multiplication) of quantum objects via operator overloading.
   - Tighter integration with SymPy's :python:`pprint()` functionality for enhanced state and gate printing.
   - Implement T-CTCs (the *transition-probabilities* quantum model of time travel).
   - Add the ability for circuit visualizations to target *Quantikz* LaTeX output.
@@ -820,7 +828,6 @@ Possible future work
   - Add the ability for circuits to be optimized (to reduced gate depth).
   - Add the ability to use custom styles in the circuit diagram visualization.
   - Make the labelling/notation functionality more robust and extensible.
-  - Investigate the addition of an ability to compile simple Qhronology programs to OpenQASM.
 
 - Documentation:
 

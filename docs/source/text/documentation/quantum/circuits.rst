@@ -579,11 +579,11 @@ Methods
 
    \hrulefillthick
 
+.. raw:: latex
+
+   \enlargethispage{\baselineskip}
+
 .. automethod:: qhronology.quantum.circuits.QuantumCircuit.diagram
-
-   .. raw:: latex
-
-      \enlargethispage{\baselineskip}
 
    .. raw:: latex
 
@@ -1118,6 +1118,10 @@ Methods
 
 .. raw:: latex
 
+   \vspace{0.5\baselineskip}
+
+.. raw:: latex
+
    \hrulefillthick
 
 .. raw:: latex
@@ -1274,7 +1278,15 @@ Methods
 
 .. raw:: latex
 
+   \vspace{0.5\baselineskip}
+
+.. raw:: latex
+
    \hrulefillthick
+
+.. raw:: latex
+
+   \newpage
 
 .. automethod:: qhronology.quantum.circuits.QuantumCircuit.compile
 
@@ -1283,6 +1295,10 @@ Methods
 .. raw:: latex
 
    \begin{adjustwidth}{2.5em}{0cm}
+
+.. raw:: latex
+
+   \enlargethispage{-2\baselineskip}
 
 .. rubric:: :styleheader6:`Examples`
 
@@ -1342,6 +1358,14 @@ Methods
 .. raw:: latex
 
    \end{codetitled}
+
+.. raw:: latex
+
+   \newpage
+
+.. raw:: latex
+
+   \enlargethispage{-\baselineskip}
 
 .. raw:: latex
 

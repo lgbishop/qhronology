@@ -686,12 +686,6 @@ Functions
 
    \hrulefillthick
 
-.. raw:: latex
-
-   \newpage
-   \null
-   \vspace*{-2\baselineskip}
-
 .. autofunction:: qhronology.mechanics.operations.postselect
 
    .. raw:: latex

@@ -694,10 +694,10 @@ Read-only properties
 
    \hrulefillthick
 
-.. _`sec:docs_states_overloads`:
+.. _`sec:docs_states_overloadings`:
 
-Overloaded operators
---------------------
+Operator overloadings
+---------------------
 
 Note that the infix operators corresponding to each of the following methods are also supported.
 
@@ -793,6 +793,10 @@ Note that the infix operators corresponding to each of the following methods are
 
    \hrulefillthick
 
+.. raw:: latex
+
+   \newpage
+
 .. automethod:: qhronology.quantum.states.QuantumState.and_
 
    .. raw:: latex
@@ -886,8 +890,14 @@ Note that the infix operators corresponding to each of the following methods are
 
    .. code:: python
 
-      >>> rho = MixedState(spec=sp.MatrixSymbol("ρ", 2, 2).as_mutable(), label="ρ")
-      >>> tau = MixedState(spec=sp.MatrixSymbol("τ", 2, 2).as_mutable(), label="τ")
+      >>> rho = MixedState(
+      ...     spec=sp.MatrixSymbol("ρ", 2, 2).as_mutable(),
+      ...     label="ρ",
+      ... )
+      >>> tau = MixedState(
+      ...     spec=sp.MatrixSymbol("τ", 2, 2).as_mutable(),
+      ...     label="τ",
+      ... )
       >>> product_state = rho @ tau
       >>> product_state.print()
       ρ @ τ = (ρ[0, 0]*τ[0, 0] + ρ[0, 1]*τ[1, 0])|0⟩⟨0| + (ρ[0, 0]*τ[0, 1] + ρ[0, 1]*τ[1, 1])|0⟩⟨1| + (ρ[1, 0]*τ[0, 0] + ρ[1, 1]*τ[1, 0])|1⟩⟨0| + (ρ[1, 0]*τ[0, 1] + ρ[1, 1]*τ[1, 1])|1⟩⟨1|
@@ -1042,6 +1052,10 @@ Methods
 
    \hrulefillthick
 
+.. raw:: latex
+
+   \enlargethispage{-2\baselineskip}
+
 .. automethod:: qhronology.quantum.states.QuantumState.output
 
 .. raw:: latex
@@ -1130,7 +1144,7 @@ Methods
 
    .. raw:: latex
 
-      \enlargethispage{-3\baselineskip}
+      \enlargethispage{\baselineskip}
 
    .. raw:: latex
 
@@ -1384,10 +1398,6 @@ All of these methods (except for :py:meth:`~qhronology.quantum.states.QuantumSta
 
    .. raw:: latex
 
-      \vspace*{-0.35\baselineskip}
-
-   .. raw:: latex
-
       \begin{adjustwidth}{0.00cm}{0cm}
 
    .. rubric:: :styleheader6:`Examples`
@@ -1423,15 +1433,7 @@ All of these methods (except for :py:meth:`~qhronology.quantum.states.QuantumSta
 
 .. raw:: latex
 
-   \vspace*{-0.35\baselineskip}
-
-.. raw:: latex
-
    \hrulefillthick
-
-.. raw:: latex
-
-   \enlargethispage{\baselineskip}
 
 .. automethod:: qhronology.quantum.states.QuantumState.rewrite
 
@@ -1469,10 +1471,6 @@ All of these methods (except for :py:meth:`~qhronology.quantum.states.QuantumSta
 .. raw:: latex
 
    \hrulefillthick
-
-.. raw:: latex
-
-   \enlargethispage{\baselineskip}
 
 .. automethod:: qhronology.quantum.states.QuantumState.apply
 
@@ -1513,6 +1511,10 @@ All of these methods (except for :py:meth:`~qhronology.quantum.states.QuantumSta
 .. raw:: latex
 
    \hrulefillthick
+
+.. raw:: latex
+
+   \enlargethispage{-\baselineskip}
 
 .. automethod:: qhronology.quantum.states.QuantumState.normalize
 
@@ -1629,10 +1631,6 @@ All of these methods (except for :py:meth:`~qhronology.quantum.states.QuantumSta
 .. raw:: latex
 
    \hrulefillthick
-
-.. raw:: latex
-
-   \enlargethispage{\baselineskip}
 
 .. automethod:: qhronology.quantum.states.QuantumState.power
 
@@ -1774,7 +1772,7 @@ All of these methods (except for :py:meth:`~qhronology.quantum.states.QuantumSta
 
    .. raw:: latex
 
-      \enlargethispage{-2\baselineskip}
+      \enlargethispage{\baselineskip}
 
    .. raw:: latex
 
@@ -1826,10 +1824,6 @@ All of these methods (except for :py:meth:`~qhronology.quantum.states.QuantumSta
 
    .. raw:: latex
 
-      \enlargethispage{\baselineskip}
-
-   .. raw:: latex
-
       \begin{code}
 
    .. code:: python
@@ -1864,6 +1858,12 @@ All of these methods (except for :py:meth:`~qhronology.quantum.states.QuantumSta
    .. raw:: latex
 
       \end{adjustwidth}
+
+.. raw:: latex
+
+   \newpage
+   \null
+   \vspace*{-2.25\baselineskip}
 
 .. raw:: latex
 
@@ -1940,10 +1940,6 @@ All of these methods (except for :py:meth:`~qhronology.quantum.states.QuantumSta
 .. raw:: latex
 
    \hrulefillthick
-
-.. raw:: latex
-
-   \enlargethispage{\baselineskip}
 
 .. _`sec:docs_states_quantities`:
 
@@ -2062,10 +2058,6 @@ All of these methods are inherited from :py:class:`~qhronology.mechanics.quantit
    \hrulefillthick
 
 .. automethod:: qhronology.quantum.states.QuantumState.distance
-
-   .. raw:: latex
-
-      \enlargethispage{-3\baselineskip}
 
    .. raw:: latex
 
@@ -2275,6 +2267,10 @@ All of these methods are inherited from :py:class:`~qhronology.mechanics.quantit
 
    .. raw:: latex
 
+      \enlargethispage{-\baselineskip}
+
+   .. raw:: latex
+
       \begin{adjustwidth}{0.00cm}{0cm}
 
    .. rubric:: :styleheader6:`Examples`
@@ -2346,10 +2342,6 @@ All of these methods are inherited from :py:class:`~qhronology.mechanics.quantit
 .. raw:: latex
 
    \hrulefillthick
-
-.. raw:: latex
-
-   \enlargethispage{\baselineskip}
 
 .. automethod:: qhronology.quantum.states.QuantumState.mutual
 
@@ -2593,10 +2585,6 @@ Subclasses
 .. raw:: latex
 
    \hrulefillthick
-
-.. raw:: latex
-
-   \newpage
 
 .. autoclass:: qhronology.quantum.states.MixedState
 
