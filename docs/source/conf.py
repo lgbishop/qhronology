@@ -72,7 +72,6 @@ exclude_patterns = [
     # "figures/**",
     "**.pdf",
     "fonts**",
-    "**es5",
 ]
 
 templates_path = ["_templates"]
@@ -215,11 +214,25 @@ nitpick_ignore = [
 # }
 
 # Relative to _static.
-mathjax_path = "./js/MathJax/es5/tex-chtml.js"
-# mathjax_path = "./js/MathJax/tex-mml-chtml.js"
+mathjax_path = "./js/MathJax/mathjax/tex-chtml.js"
+# mathjax_path = "./js/MathJax/mathjax/tex-svg.js"
+# mathjax_path = "./js/MathJax/mathjax/tex-mml-chtml.js"
 
 sys.path.append(os.path.relpath("./preamble/"))
-from macros_mathjax import mathjax3_config
+from macros_mathjax import mathjax_config as mathjax4_config
+
+mathjax4_config |= {
+  "output": {
+    # "font": 'mathjax-newcm',
+    # "font": 'mathjax-modern',
+    "font": 'mathjax-tex',
+  },
+  "loader": {
+    "paths": {
+      "fonts": '[mathjax]/../fonts',
+    }
+  }
+}
 
 latex_engine = "xelatex"
 latex_additional_files = ["./preamble/header.tex.txt", "./preamble/macros.tex.txt"]

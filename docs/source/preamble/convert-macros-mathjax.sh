@@ -6,7 +6,7 @@ FILE_OUTPUT="macros_mathjax.py"
 cp -rf "$FILE_INPUT" "macros.tex.txt"
 
 # Start the MathJax configuration
-echo "mathjax3_config = {" > "$FILE_OUTPUT"
+echo "mathjax_config = {" > "$FILE_OUTPUT"
 echo "  \"tex\": {" >> "$FILE_OUTPUT"
 echo "    \"macros\": {" >> "$FILE_OUTPUT"
 

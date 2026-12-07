@@ -1,4 +1,4 @@
-mathjax3_config = {
+mathjax_config = {
   "tex": {
     "macros": {
       "ten": ["{\\times10^{#1}}", 1],
