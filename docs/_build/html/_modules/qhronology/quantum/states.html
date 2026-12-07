@@ -33,14 +33,14 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=c3b1ed24" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=354f6104" />
     <link rel="stylesheet" type="text/css" href="../../../_static/fonts/ClearSans/ClearSans.css?v=e1805805" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/fonts/DejaVuSansMono/DejaVuSansMono.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/fonts/DejaVuSansMono/DejaVuSansMono.css?v=714ff0e1" />
     <link rel="stylesheet" type="text/css" href="../../../_static/fonts/JuliaMono/JuliaMono.css?v=b40e2e5a" />
     <link rel="stylesheet" type="text/css" href="../../../_static/fonts/Roboto/Roboto.css?v=628a0b80" />
     <link rel="stylesheet" type="text/css" href="../../../_static/fonts/SourceCodePro/SourceCodePro.css?v=3b579ac4" />
     <link rel="stylesheet" type="text/css" href="../../../_static/fonts/Cousine/Cousine.css?v=4fc0dafb" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/fonts/MonaspaceNeon/MonaspaceNeon.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/fonts/MonaspaceNeon/MonaspaceNeon.css?v=f3f142bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/fonts/SourceSans3/SourceSans3.css?v=b08c5bd9" />
   
   <!-- So that users can add custom icons -->
@@ -49,7 +49,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
 
-    <script src="../../../_static/documentation_options.js?v=ca842793"></script>
+    <script src="../../../_static/documentation_options.js?v=1f29e9d3"></script>
     <script src="../../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -67,8 +67,8 @@
     <link rel="search" title="Search" href="../../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.2.1" />
-    <meta name="docbuild:last-update" content="Nov 19, 2026"/>
+  <meta name="docsearch:version" content="1.3.0" />
+    <meta name="docbuild:last-update" content="Dec 07, 2026"/>
   </head>
   
   
@@ -466,7 +466,7 @@
                   
   <h1>Source code for qhronology.quantum.states</h1><div class="highlight"><pre>
 <span></span><span class="c1"># Project: Qhronology (https://github.com/lgbishop/qhronology)</span>
-<span class="c1"># Author: lgbishop &lt;lgbishop@protonmail.com&gt;</span>
+<span class="c1"># Author: lgbishop &lt;lgbishop@qhronology.org&gt;</span>
 <span class="c1"># Copyright: Lachlan G. Bishop 2025</span>
 <span class="c1"># License: AGPLv3 (non-commercial use), proprietary (commercial use)</span>
 <span class="c1"># For more details, see the README in the project repository:</span>
@@ -481,12 +481,24 @@
 <span class="c1"># https://peps.python.org/pep-0649/</span>
 <span class="c1"># https://peps.python.org/pep-0749/</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">qhronology.mechanics.matrices</span><span class="w"> </span><span class="kn">import</span> <span class="n">quantum_object</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">qhronology.mechanics.operations</span><span class="w"> </span><span class="kn">import</span> <span class="n">OperationsMixin</span><span class="p">,</span> <span class="n">normalize</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">qhronology.mechanics.quantities</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuantitiesMixin</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">qhronology.utilities.classification</span><span class="w"> </span><span class="kn">import</span> <span class="n">Forms</span><span class="p">,</span> <span class="n">Kinds</span><span class="p">,</span> <span class="n">arr</span><span class="p">,</span> <span class="n">expr</span><span class="p">,</span> <span class="n">mat</span><span class="p">,</span> <span class="n">num</span><span class="p">,</span> <span class="n">sym</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">qhronology.utilities.classification</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">Forms</span><span class="p">,</span>
+    <span class="n">Kinds</span><span class="p">,</span>
+    <span class="n">arr</span><span class="p">,</span>
+    <span class="n">count_columns</span><span class="p">,</span>
+    <span class="n">count_rows</span><span class="p">,</span>
+    <span class="n">expr</span><span class="p">,</span>
+    <span class="n">mat</span><span class="p">,</span>
+    <span class="n">matrix_form</span><span class="p">,</span>
+    <span class="n">num</span><span class="p">,</span>
+    <span class="n">sym</span><span class="p">,</span>
+<span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">qhronology.utilities.diagrams</span><span class="w"> </span><span class="kn">import</span> <span class="n">Families</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">qhronology.utilities.helpers</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">apply_substitutions</span><span class="p">,</span>
@@ -496,8 +508,9 @@
     <span class="n">fix_arguments</span><span class="p">,</span>
     <span class="n">recursively_simplify</span><span class="p">,</span>
     <span class="n">stringify</span><span class="p">,</span>
-    <span class="n">symbolize_substitutions</span><span class="p">,</span>
     <span class="n">symbolize_expression</span><span class="p">,</span>
+    <span class="n">symbolize_substitutions</span><span class="p">,</span>
+    <span class="n">tensor_product</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">qhronology.utilities.objects</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuantumObject</span>
 
@@ -693,6 +706,271 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">num_systems</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">num_systems</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
         <span class="k">pass</span>
 
+<div class="viewcode-block" id="QuantumState.add">
+<a class="viewcode-back" href="../../../text/documentation/quantum/states.html#qhronology.quantum.states.QuantumState.add">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">QuantumState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuantumState</span><span class="p">:</span>  <span class="c1"># A + B</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Compute the addition (:math:`A + B`) of the state (:math:`A`) and :python:`other` (:math:`B`).</span>
+<span class="sd">        Equivalent to the operation :python:`A + B`.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">A</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="n">B</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+        <span class="n">kind</span> <span class="o">=</span> <span class="n">Kinds</span><span class="o">.</span><span class="n">MIXED</span><span class="o">.</span><span class="n">value</span>
+        <span class="k">if</span> <span class="n">A</span><span class="o">.</span><span class="n">form</span> <span class="o">!=</span> <span class="n">B</span><span class="o">.</span><span class="n">form</span><span class="p">:</span>
+            <span class="n">A</span><span class="o">.</span><span class="n">densify</span><span class="p">()</span>
+            <span class="n">B</span><span class="o">.</span><span class="n">densify</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">A</span><span class="o">.</span><span class="n">form</span> <span class="o">==</span> <span class="n">Forms</span><span class="o">.</span><span class="n">VECTOR</span><span class="o">.</span><span class="n">value</span><span class="p">:</span>
+                <span class="n">kind</span> <span class="o">=</span> <span class="n">Kinds</span><span class="o">.</span><span class="n">PURE</span><span class="o">.</span><span class="n">value</span>
+        <span class="k">if</span> <span class="n">A</span><span class="o">.</span><span class="n">dim</span> <span class="o">!=</span> <span class="n">B</span><span class="o">.</span><span class="n">dim</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;&quot;&quot;Cannot add states of differing dimensionality.&quot;&quot;&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">QuantumState</span><span class="p">(</span>
+            <span class="n">spec</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">output</span><span class="p">()</span> <span class="o">+</span> <span class="n">B</span><span class="o">.</span><span class="n">output</span><span class="p">(),</span>
+            <span class="n">form</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">form</span><span class="p">,</span>
+            <span class="n">kind</span><span class="o">=</span><span class="n">kind</span><span class="p">,</span>
+            <span class="n">dim</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">dim</span><span class="p">,</span>
+            <span class="n">numerical</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">numerical</span> <span class="o">|</span> <span class="n">B</span><span class="o">.</span><span class="n">numerical</span><span class="p">,</span>
+            <span class="n">array</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">array</span> <span class="o">|</span> <span class="n">B</span><span class="o">.</span><span class="n">array</span><span class="p">,</span>
+            <span class="n">dtype</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">dtype</span> <span class="k">if</span> <span class="n">A</span><span class="o">.</span><span class="n">dtype</span> <span class="o">==</span> <span class="n">B</span><span class="o">.</span><span class="n">dtype</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">symbols</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">symbols</span> <span class="o">|</span> <span class="n">B</span><span class="o">.</span><span class="n">symbols</span><span class="p">,</span>
+            <span class="n">substitutions</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">substitutions</span> <span class="o">+</span> <span class="n">B</span><span class="o">.</span><span class="n">substitutions</span><span class="p">,</span>
+            <span class="n">simplification</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">simplification</span> <span class="o">|</span> <span class="n">B</span><span class="o">.</span><span class="n">simplification</span><span class="p">,</span>
+            <span class="n">conjugation</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="n">norm</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="n">label</span><span class="o">=</span><span class="p">(</span>
+                <span class="n">A</span><span class="o">.</span><span class="n">label</span>
+                <span class="k">if</span> <span class="n">A</span><span class="o">.</span><span class="n">label</span> <span class="o">==</span> <span class="n">B</span><span class="o">.</span><span class="n">label</span>
+                <span class="k">else</span> <span class="n">A</span><span class="o">.</span><span class="n">label</span>
+                <span class="o">+</span> <span class="p">(</span><span class="kc">True</span> <span class="k">if</span> <span class="n">A</span><span class="o">.</span><span class="n">label</span> <span class="o">!=</span> <span class="s2">&quot;&quot;</span> <span class="ow">and</span> <span class="n">B</span><span class="o">.</span><span class="n">label</span> <span class="o">!=</span> <span class="s2">&quot;&quot;</span> <span class="k">else</span> <span class="kc">False</span><span class="p">)</span> <span class="o">*</span> <span class="s2">&quot; + &quot;</span>
+                <span class="o">+</span> <span class="n">B</span><span class="o">.</span><span class="n">label</span>
+            <span class="p">),</span>
+            <span class="n">notation</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">notation</span> <span class="o">+</span> <span class="s2">&quot; + &quot;</span> <span class="o">+</span> <span class="n">B</span><span class="o">.</span><span class="n">notation</span><span class="p">,</span>
+            <span class="n">family</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+            <span class="n">debug</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">debug</span> <span class="o">|</span> <span class="n">B</span><span class="o">.</span><span class="n">debug</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__add__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">QuantumState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuantumState</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+
+<div class="viewcode-block" id="QuantumState.and_">
+<a class="viewcode-back" href="../../../text/documentation/quantum/states.html#qhronology.quantum.states.QuantumState.and_">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">and_</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">QuantumState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuantumState</span><span class="p">:</span>  <span class="c1"># A &amp; B</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Compute the tensor product (:math:`A \\otimes B`) of the state (:math:`A`) with :python:`other` (:math:`B`).</span>
+<span class="sd">        Corresponds to the operation :python:`A &amp; B`.</span>
+<span class="sd">        This method is equivalent to both :py:meth:`~qhronology.quantum.states.QuantumState.or_` and :py:meth:`~qhronology.quantum.states.QuantumState.xor_` and their respective operations.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">A</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="n">B</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">A</span><span class="o">.</span><span class="n">form</span> <span class="o">!=</span> <span class="n">B</span><span class="o">.</span><span class="n">form</span><span class="p">:</span>
+            <span class="n">A</span><span class="o">.</span><span class="n">densify</span><span class="p">()</span>
+            <span class="n">B</span><span class="o">.</span><span class="n">densify</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">A</span><span class="o">.</span><span class="n">dim</span> <span class="o">!=</span> <span class="n">B</span><span class="o">.</span><span class="n">dim</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+<span class="w">                </span><span class="sd">&quot;&quot;&quot;Cannot compute the tensor product of states of differing dimensionality.&quot;&quot;&quot;</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="n">QuantumState</span><span class="p">(</span>
+            <span class="n">spec</span><span class="o">=</span><span class="n">tensor_product</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">output</span><span class="p">(),</span> <span class="n">B</span><span class="o">.</span><span class="n">output</span><span class="p">()),</span>
+            <span class="n">form</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">form</span><span class="p">,</span>
+            <span class="n">kind</span><span class="o">=</span><span class="p">(</span>
+                <span class="n">Kinds</span><span class="o">.</span><span class="n">PURE</span><span class="o">.</span><span class="n">value</span>
+                <span class="k">if</span> <span class="n">A</span><span class="o">.</span><span class="n">kind</span> <span class="ow">is</span> <span class="n">Kinds</span><span class="o">.</span><span class="n">PURE</span><span class="o">.</span><span class="n">value</span> <span class="ow">and</span> <span class="n">A</span><span class="o">.</span><span class="n">kind</span> <span class="ow">is</span> <span class="n">Kinds</span><span class="o">.</span><span class="n">PURE</span><span class="o">.</span><span class="n">value</span>
+                <span class="k">else</span> <span class="n">Kinds</span><span class="o">.</span><span class="n">MIXED</span><span class="o">.</span><span class="n">value</span>
+            <span class="p">),</span>
+            <span class="n">dim</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">dim</span><span class="p">,</span>
+            <span class="n">numerical</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">numerical</span> <span class="o">|</span> <span class="n">B</span><span class="o">.</span><span class="n">numerical</span><span class="p">,</span>
+            <span class="n">array</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">array</span> <span class="o">|</span> <span class="n">B</span><span class="o">.</span><span class="n">array</span><span class="p">,</span>
+            <span class="n">dtype</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">dtype</span> <span class="k">if</span> <span class="n">A</span><span class="o">.</span><span class="n">dtype</span> <span class="o">==</span> <span class="n">B</span><span class="o">.</span><span class="n">dtype</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">symbols</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">symbols</span> <span class="o">|</span> <span class="n">B</span><span class="o">.</span><span class="n">symbols</span><span class="p">,</span>
+            <span class="n">substitutions</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">substitutions</span> <span class="o">+</span> <span class="n">B</span><span class="o">.</span><span class="n">substitutions</span><span class="p">,</span>
+            <span class="n">simplification</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">simplification</span> <span class="o">|</span> <span class="n">B</span><span class="o">.</span><span class="n">simplification</span><span class="p">,</span>
+            <span class="n">conjugation</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="n">norm</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="n">label</span><span class="o">=</span><span class="p">(</span>
+                <span class="n">A</span><span class="o">.</span><span class="n">label</span>
+                <span class="k">if</span> <span class="n">A</span><span class="o">.</span><span class="n">label</span> <span class="o">==</span> <span class="n">B</span><span class="o">.</span><span class="n">label</span>
+                <span class="k">else</span> <span class="n">A</span><span class="o">.</span><span class="n">label</span>
+                <span class="o">+</span> <span class="p">(</span><span class="kc">True</span> <span class="k">if</span> <span class="n">A</span><span class="o">.</span><span class="n">label</span> <span class="o">!=</span> <span class="s2">&quot;&quot;</span> <span class="ow">and</span> <span class="n">B</span><span class="o">.</span><span class="n">label</span> <span class="o">!=</span> <span class="s2">&quot;&quot;</span> <span class="k">else</span> <span class="kc">False</span><span class="p">)</span> <span class="o">*</span> <span class="s2">&quot; ⊗ &quot;</span>
+                <span class="o">+</span> <span class="n">B</span><span class="o">.</span><span class="n">label</span>
+            <span class="p">),</span>
+            <span class="n">notation</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">notation</span> <span class="o">+</span> <span class="s2">&quot; ⊗ &quot;</span> <span class="o">+</span> <span class="n">B</span><span class="o">.</span><span class="n">notation</span><span class="p">,</span>
+            <span class="n">family</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+            <span class="n">debug</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">debug</span> <span class="o">|</span> <span class="n">B</span><span class="o">.</span><span class="n">debug</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__and__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">QuantumState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuantumState</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">and_</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+
+<div class="viewcode-block" id="QuantumState.mul">
+<a class="viewcode-back" href="../../../text/documentation/quantum/states.html#qhronology.quantum.states.QuantumState.mul">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">mul</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">QuantumObject</span> <span class="o">|</span> <span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuantumState</span><span class="p">:</span>  <span class="c1"># A * B</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Compute the multiplication (:math:`A \\times B`) of the state (:math:`A`) with :python:`other` (:math:`B`).</span>
+<span class="sd">        Corresponds to the operation :python:`A * B`.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">A</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">QuantumObject</span><span class="p">):</span>
+            <span class="n">B</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">A</span><span class="o">.</span><span class="n">dim</span> <span class="o">!=</span> <span class="n">B</span><span class="o">.</span><span class="n">dim</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+<span class="w">                    </span><span class="sd">&quot;&quot;&quot;Cannot perform the matrix product of states of differing dimensionality.&quot;&quot;&quot;</span>
+                <span class="p">)</span>
+            <span class="k">if</span> <span class="n">A</span><span class="o">.</span><span class="n">num_systems</span> <span class="o">!=</span> <span class="n">B</span><span class="o">.</span><span class="n">num_systems</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+<span class="w">                    </span><span class="sd">&quot;&quot;&quot;Cannot multiply states of differing compositionality.&quot;&quot;&quot;</span>
+                <span class="p">)</span>
+            <span class="k">if</span> <span class="n">count_columns</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">output</span><span class="p">())</span> <span class="o">!=</span> <span class="n">count_rows</span><span class="p">(</span><span class="n">B</span><span class="o">.</span><span class="n">output</span><span class="p">()):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+<span class="w">                    </span><span class="sd">&quot;&quot;&quot;Cannot multiply states where the number of columns of the first does equal the number of rows of the second.&quot;&quot;&quot;</span>
+                <span class="p">)</span>
+            <span class="n">product</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">output</span><span class="p">()</span> <span class="o">@</span> <span class="n">B</span><span class="o">.</span><span class="n">output</span><span class="p">()</span>
+            <span class="k">return</span> <span class="n">QuantumState</span><span class="p">(</span>
+                <span class="n">spec</span><span class="o">=</span><span class="n">product</span><span class="p">,</span>
+                <span class="n">form</span><span class="o">=</span><span class="n">matrix_form</span><span class="p">(</span><span class="n">product</span><span class="p">),</span>
+                <span class="n">kind</span><span class="o">=</span><span class="p">(</span>
+                    <span class="n">Kinds</span><span class="o">.</span><span class="n">PURE</span><span class="o">.</span><span class="n">value</span>
+                    <span class="k">if</span> <span class="n">matrix_form</span><span class="p">(</span><span class="n">product</span><span class="p">)</span> <span class="ow">is</span> <span class="n">Forms</span><span class="o">.</span><span class="n">VECTOR</span><span class="o">.</span><span class="n">value</span>
+                    <span class="k">else</span> <span class="n">Kinds</span><span class="o">.</span><span class="n">MIXED</span><span class="o">.</span><span class="n">value</span>
+                <span class="p">),</span>
+                <span class="n">dim</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">dim</span><span class="p">,</span>
+                <span class="n">numerical</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">numerical</span> <span class="o">|</span> <span class="n">B</span><span class="o">.</span><span class="n">numerical</span><span class="p">,</span>
+                <span class="n">array</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">array</span> <span class="o">|</span> <span class="n">B</span><span class="o">.</span><span class="n">array</span><span class="p">,</span>
+                <span class="n">dtype</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">dtype</span> <span class="k">if</span> <span class="n">A</span><span class="o">.</span><span class="n">dtype</span> <span class="o">==</span> <span class="n">B</span><span class="o">.</span><span class="n">dtype</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+                <span class="n">symbols</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">symbols</span> <span class="o">|</span> <span class="n">B</span><span class="o">.</span><span class="n">symbols</span><span class="p">,</span>
+                <span class="n">substitutions</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">substitutions</span> <span class="o">+</span> <span class="n">B</span><span class="o">.</span><span class="n">substitutions</span><span class="p">,</span>
+                <span class="n">simplification</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">simplification</span> <span class="o">|</span> <span class="n">B</span><span class="o">.</span><span class="n">simplification</span><span class="p">,</span>
+                <span class="n">conjugation</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                <span class="n">norm</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                <span class="n">label</span><span class="o">=</span><span class="p">(</span>
+                    <span class="n">A</span><span class="o">.</span><span class="n">label</span>
+                    <span class="k">if</span> <span class="n">A</span><span class="o">.</span><span class="n">label</span> <span class="o">==</span> <span class="n">B</span><span class="o">.</span><span class="n">label</span>
+                    <span class="k">else</span> <span class="n">A</span><span class="o">.</span><span class="n">label</span>
+                    <span class="o">+</span> <span class="p">(</span><span class="kc">True</span> <span class="k">if</span> <span class="n">A</span><span class="o">.</span><span class="n">label</span> <span class="o">!=</span> <span class="s2">&quot;&quot;</span> <span class="ow">and</span> <span class="n">B</span><span class="o">.</span><span class="n">label</span> <span class="o">!=</span> <span class="s2">&quot;&quot;</span> <span class="k">else</span> <span class="kc">False</span><span class="p">)</span> <span class="o">*</span> <span class="s2">&quot; @ &quot;</span>
+                    <span class="o">+</span> <span class="n">B</span><span class="o">.</span><span class="n">label</span>
+                <span class="p">),</span>
+                <span class="n">notation</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">notation</span> <span class="o">+</span> <span class="s2">&quot; @ &quot;</span> <span class="o">+</span> <span class="n">B</span><span class="o">.</span><span class="n">notation</span><span class="p">,</span>
+                <span class="n">family</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                <span class="n">debug</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">debug</span> <span class="o">|</span> <span class="n">B</span><span class="o">.</span><span class="n">debug</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">A</span><span class="o">.</span><span class="n">coefficient</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">A</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__mul__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">QuantumState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuantumState</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">mul</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+
+<div class="viewcode-block" id="QuantumState.matmul">
+<a class="viewcode-back" href="../../../text/documentation/quantum/states.html#qhronology.quantum.states.QuantumState.matmul">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">matmul</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">QuantumObject</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuantumState</span><span class="p">:</span>  <span class="c1"># A @ B</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Compute the matrix multiplication (:math:`A \\times B`) of the state (:math:`A`) with :python:`other` (:math:`B`).</span>
+<span class="sd">        Corresponds to the operation :python:`A @ B`.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">mul</span><span class="p">(</span><span class="n">other</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__matmul__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">QuantumState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuantumState</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+
+<div class="viewcode-block" id="QuantumState.or_">
+<a class="viewcode-back" href="../../../text/documentation/quantum/states.html#qhronology.quantum.states.QuantumState.or_">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">or_</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">QuantumState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuantumState</span><span class="p">:</span>  <span class="c1"># A | B</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Compute the tensor product (:math:`A \\otimes B`) of the state (:math:`A`) with :python:`other` (:math:`B`).</span>
+<span class="sd">        Corresponds to the operation :python:`A | B`.</span>
+<span class="sd">        This method is equivalent to both :py:meth:`~qhronology.quantum.states.QuantumState.and_` and :py:meth:`~qhronology.quantum.states.QuantumState.xor_` and their respective operations. See :py:meth:`~qhronology.quantum.states.QuantumState.and_` for usage examples.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">and_</span><span class="p">(</span><span class="n">other</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__or__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">QuantumState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuantumState</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">or_</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+
+<div class="viewcode-block" id="QuantumState.pow">
+<a class="viewcode-back" href="../../../text/documentation/quantum/states.html#qhronology.quantum.states.QuantumState.pow">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">pow</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">power</span><span class="p">:</span> <span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuantumState</span><span class="p">:</span>  <span class="c1"># A ** B</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Compute the exponentiation (:math:`A^B`) of the state (:math:`A`) by raising it to the value of :python:`power` (:math:`B`).</span>
+<span class="sd">        Equivalent to the operation :python:`A ** B`.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">A</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="n">A</span><span class="o">.</span><span class="n">power</span><span class="p">(</span><span class="n">power</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">A</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__pow__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">power</span><span class="p">:</span> <span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuantumState</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">pow</span><span class="p">(</span><span class="n">power</span><span class="p">)</span>
+
+<div class="viewcode-block" id="QuantumState.sub">
+<a class="viewcode-back" href="../../../text/documentation/quantum/states.html#qhronology.quantum.states.QuantumState.sub">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sub</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">QuantumState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuantumState</span><span class="p">:</span>  <span class="c1"># A - B</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Compute the subtraction (:math:`A - B`) of :python:`other` (:math:`B`) from the state (:math:`A`).</span>
+<span class="sd">        Corresponds to the operation :python:`A - B`.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">A</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="n">B</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+        <span class="n">kind</span> <span class="o">=</span> <span class="n">Kinds</span><span class="o">.</span><span class="n">MIXED</span><span class="o">.</span><span class="n">value</span>
+        <span class="k">if</span> <span class="n">A</span><span class="o">.</span><span class="n">form</span> <span class="o">!=</span> <span class="n">B</span><span class="o">.</span><span class="n">form</span><span class="p">:</span>
+            <span class="n">A</span><span class="o">.</span><span class="n">densify</span><span class="p">()</span>
+            <span class="n">B</span><span class="o">.</span><span class="n">densify</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">A</span><span class="o">.</span><span class="n">form</span> <span class="o">==</span> <span class="n">Forms</span><span class="o">.</span><span class="n">VECTOR</span><span class="o">.</span><span class="n">value</span><span class="p">:</span>
+                <span class="n">kind</span> <span class="o">=</span> <span class="n">Kinds</span><span class="o">.</span><span class="n">PURE</span><span class="o">.</span><span class="n">value</span>
+        <span class="k">if</span> <span class="n">A</span><span class="o">.</span><span class="n">dim</span> <span class="o">!=</span> <span class="n">B</span><span class="o">.</span><span class="n">dim</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;&quot;&quot;Cannot subtract states of differing dimensionality.&quot;&quot;&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">QuantumState</span><span class="p">(</span>
+            <span class="n">spec</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">output</span><span class="p">()</span> <span class="o">-</span> <span class="n">B</span><span class="o">.</span><span class="n">output</span><span class="p">(),</span>
+            <span class="n">form</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">form</span><span class="p">,</span>
+            <span class="n">kind</span><span class="o">=</span><span class="n">kind</span><span class="p">,</span>
+            <span class="n">dim</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">dim</span><span class="p">,</span>
+            <span class="n">numerical</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">numerical</span> <span class="o">|</span> <span class="n">B</span><span class="o">.</span><span class="n">numerical</span><span class="p">,</span>
+            <span class="n">array</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">array</span> <span class="o">|</span> <span class="n">B</span><span class="o">.</span><span class="n">array</span><span class="p">,</span>
+            <span class="n">dtype</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">dtype</span> <span class="k">if</span> <span class="n">A</span><span class="o">.</span><span class="n">dtype</span> <span class="o">==</span> <span class="n">B</span><span class="o">.</span><span class="n">dtype</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">symbols</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">symbols</span> <span class="o">|</span> <span class="n">B</span><span class="o">.</span><span class="n">symbols</span><span class="p">,</span>
+            <span class="n">substitutions</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">substitutions</span> <span class="o">+</span> <span class="n">B</span><span class="o">.</span><span class="n">substitutions</span><span class="p">,</span>
+            <span class="n">simplification</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">simplification</span> <span class="o">|</span> <span class="n">B</span><span class="o">.</span><span class="n">simplification</span><span class="p">,</span>
+            <span class="n">conjugation</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="n">norm</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="n">label</span><span class="o">=</span><span class="p">(</span>
+                <span class="n">A</span><span class="o">.</span><span class="n">label</span>
+                <span class="k">if</span> <span class="n">A</span><span class="o">.</span><span class="n">label</span> <span class="o">==</span> <span class="n">B</span><span class="o">.</span><span class="n">label</span>
+                <span class="k">else</span> <span class="n">A</span><span class="o">.</span><span class="n">label</span>
+                <span class="o">+</span> <span class="p">(</span><span class="kc">True</span> <span class="k">if</span> <span class="n">A</span><span class="o">.</span><span class="n">label</span> <span class="o">!=</span> <span class="s2">&quot;&quot;</span> <span class="ow">and</span> <span class="n">B</span><span class="o">.</span><span class="n">label</span> <span class="o">!=</span> <span class="s2">&quot;&quot;</span> <span class="k">else</span> <span class="kc">False</span><span class="p">)</span> <span class="o">*</span> <span class="s2">&quot; - &quot;</span>
+                <span class="o">+</span> <span class="n">B</span><span class="o">.</span><span class="n">label</span>
+            <span class="p">),</span>
+            <span class="n">notation</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">notation</span> <span class="o">+</span> <span class="s2">&quot; - &quot;</span> <span class="o">+</span> <span class="n">B</span><span class="o">.</span><span class="n">notation</span><span class="p">,</span>
+            <span class="n">family</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+            <span class="n">debug</span><span class="o">=</span><span class="n">A</span><span class="o">.</span><span class="n">debug</span> <span class="o">|</span> <span class="n">B</span><span class="o">.</span><span class="n">debug</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__sub__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">QuantumState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuantumState</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+
+<div class="viewcode-block" id="QuantumState.truediv">
+<a class="viewcode-back" href="../../../text/documentation/quantum/states.html#qhronology.quantum.states.QuantumState.truediv">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">truediv</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">divisor</span><span class="p">:</span> <span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuantumState</span><span class="p">:</span>  <span class="c1"># A / B</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Compute the division (:math:`A / B`) of the state (:math:`A`) by the scalar :python:`divisor` (:math:`B`).</span>
+<span class="sd">        Corresponds to the operation :python:`A / B`.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">A</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="n">A</span><span class="o">.</span><span class="n">coefficient</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="n">symbolize_expression</span><span class="p">(</span><span class="n">divisor</span><span class="p">,</span> <span class="n">A</span><span class="o">.</span><span class="n">symbols_list</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">A</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__truediv__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">divisor</span><span class="p">:</span> <span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuantumState</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">truediv</span><span class="p">(</span><span class="n">divisor</span><span class="p">)</span>
+
+<div class="viewcode-block" id="QuantumState.xor_">
+<a class="viewcode-back" href="../../../text/documentation/quantum/states.html#qhronology.quantum.states.QuantumState.xor_">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">xor_</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">QuantumState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuantumState</span><span class="p">:</span>  <span class="c1"># A ^ B</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Compute the tensor product (:math:`A \\otimes B`) of the state (:math:`A`) with :python:`other` (:math:`B`).</span>
+<span class="sd">        Corresponds to the operation :python:`A ^ B`.</span>
+<span class="sd">        This method is equivalent to both :py:meth:`~qhronology.quantum.states.QuantumState.and_` and :py:meth:`~qhronology.quantum.states.QuantumState.or_` and their respective operations. See :py:meth:`~qhronology.quantum.states.QuantumState.and_` for usage examples.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">and_</span><span class="p">(</span><span class="n">other</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__xor__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">QuantumState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuantumState</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">xor_</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+
 <div class="viewcode-block" id="QuantumState.matrix">
 <a class="viewcode-back" href="../../../text/documentation/quantum/states.html#qhronology.quantum.states.QuantumState.matrix">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">matrix</span><span class="p">(</span>
@@ -820,7 +1098,7 @@
         <span class="n">conjugation</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">norm</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span> <span class="o">|</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Print or return a mathematical expression of the quantum state as a string.</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Construct a mathematical expression of the quantum state as a string.</span>
 
 <span class="sd">        Note that this method is essentially a wrapper on the :py:meth:`~qhronology.quantum.states.QuantumState.output` method, and so includes its arguments.</span>
 
@@ -835,6 +1113,7 @@
 <span class="sd">            Defaults to :python:`False`.</span>
 <span class="sd">        return_string : bool</span>
 <span class="sd">            Whether to return the mathematical expression as a string.</span>
+<span class="sd">            If :python:`False`, the string is printed (not returned).</span>
 <span class="sd">            Defaults to :python:`False`.</span>
 <span class="sd">        numerical : bool</span>
 <span class="sd">            Whether to cast the matrix elements as floating-point values (:python:`True`) (if possible) or exact values (:python:`False`).</span>

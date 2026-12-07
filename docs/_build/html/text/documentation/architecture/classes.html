@@ -34,14 +34,14 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=c3b1ed24" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=354f6104" />
     <link rel="stylesheet" type="text/css" href="../../../_static/fonts/ClearSans/ClearSans.css?v=e1805805" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/fonts/DejaVuSansMono/DejaVuSansMono.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/fonts/DejaVuSansMono/DejaVuSansMono.css?v=714ff0e1" />
     <link rel="stylesheet" type="text/css" href="../../../_static/fonts/JuliaMono/JuliaMono.css?v=b40e2e5a" />
     <link rel="stylesheet" type="text/css" href="../../../_static/fonts/Roboto/Roboto.css?v=628a0b80" />
     <link rel="stylesheet" type="text/css" href="../../../_static/fonts/SourceCodePro/SourceCodePro.css?v=3b579ac4" />
     <link rel="stylesheet" type="text/css" href="../../../_static/fonts/Cousine/Cousine.css?v=4fc0dafb" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/fonts/MonaspaceNeon/MonaspaceNeon.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/fonts/MonaspaceNeon/MonaspaceNeon.css?v=f3f142bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/fonts/SourceSans3/SourceSans3.css?v=b08c5bd9" />
   
   <!-- So that users can add custom icons -->
@@ -50,7 +50,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
 
-    <script src="../../../_static/documentation_options.js?v=ca842793"></script>
+    <script src="../../../_static/documentation_options.js?v=1f29e9d3"></script>
     <script src="../../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -70,8 +70,8 @@
     <link rel="prev" title="Package structure" href="structure.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.2.1" />
-    <meta name="docbuild:last-update" content="Nov 19, 2026"/>
+  <meta name="docsearch:version" content="1.3.0" />
+    <meta name="docbuild:last-update" content="Dec 07, 2026"/>
   </head>
   
   
@@ -524,7 +524,7 @@
 <section id="circuit-composition">
 <span id="sec-docs-architecture-composition"></span><h2>Circuit composition<a class="headerlink" href="#circuit-composition" title="Link to this heading">#</a></h2>
 <p>Having gained an appreciation for Qhronology’s implementation of quantum states and gates, we now turn our attention to that of quantum circuits. In standard quantum theory, a circuit can be thought of as being essentially an assembly of states and gates that corresponds to a mathematical description of some specific quantum-mechanical process. This ontology is reflected in Qhronology’s circuit construction—facilitated by the <code class="code highlight python docutils literal highlight-python"><span class="n">QuantumCircuit</span></code> class—whereby circuit instances are created by passing <code class="code highlight python docutils literal highlight-python"><span class="n">QuantumState</span></code> and <code class="code highlight python docutils literal highlight-python"><span class="n">QuantumGate</span></code> objects to the appropriate arguments in the class constructor (or, alternatively, to the appropriate properties post-instantiation). In a pragmatic (albeit reductive) sense, <code class="code highlight python docutils literal highlight-python"><span class="n">QuantumCircuit</span></code> objects are merely containers for their various elementary components (while also possessing other necessary functionality). Of all the class’s abilities, the most defining is the computation of the output state (of the circuit assembled from its state and gate components), which may be returned as a SymPy matrix, a NumPy array, or a <code class="code highlight python docutils literal highlight-python"><span class="n">QuantumState</span></code> instance.</p>
-<p>Building upon <code class="code highlight python docutils literal highlight-python"><span class="n">QuantumCircuit</span></code>, Qhronology’s <code class="code highlight python docutils literal highlight-python"><span class="n">QuantumCTC</span></code> class provides the core scaffolding by which quantum circuits that possess CTCs are described. As far as the programmatic specification of such circuits is concerned, the main practical difference between them and their CTC-free counterparts is that the quantum systems of the former are not exclusively chronology-respecting—those which comprise the CTC subsystem are, by definition, chronology-violating. Qhronology recognizes this sentiment, and accordingly <code class="code highlight python docutils literal highlight-python"><span class="n">QuantumCTC</span></code> extends the <code class="code highlight python docutils literal highlight-python"><span class="n">QuantumCircuit</span></code> class only by the addition of the <code class="code highlight python docutils literal highlight-python"><span class="n">systems_respecting</span></code> and <code class="code highlight python docutils literal highlight-python"><span class="n">systems_violating</span></code> constructor arguments (along with homonymous class properties).</p>
+<p>Building upon <code class="code highlight python docutils literal highlight-python"><span class="n">QuantumCircuit</span></code>, Qhronology’s <code class="code highlight python docutils literal highlight-python"><span class="n">QuantumCTC</span></code> class provides the core scaffolding by which quantum circuits that possess CTCs are described. As far as the programmatic specification of such circuits is concerned, the main practical difference between them and their CTC-free counterparts is that the quantum systems of the former are not exclusively chronology-respecting—those which comprise the CTC subsystem are, by definition, chronology-violating. Qhronology recognizes this sentiment, and accordingly <code class="code highlight python docutils literal highlight-python"><span class="n">QuantumCTC</span></code> extends the <code class="code highlight python docutils literal highlight-python"><span class="n">QuantumCircuit</span></code> class only by the addition of the <code class="code highlight python docutils literal highlight-python"><span class="n">systems_violating</span></code> constructor argument (and its homonymous class property).</p>
 <p>Instances of the <code class="code highlight python docutils literal highlight-python"><span class="n">QuantumCTC</span></code> class, constructed in much the same way as <code class="code highlight python docutils literal highlight-python"><span class="n">QuantumCircuit</span></code> instances (e.g., the passing of states and gates to the class constructor’s relevant arguments), provide descriptions of specific interactions (defined by the given gates) between the CR and CV subsystems (with input state given on the former). By itself however, the <code class="code highlight python docutils literal highlight-python"><span class="n">QuantumCTC</span></code> class is unable to compute the output states on these subsystems, as this can only be accomplished within the context of a particular quantum prescription. Such models can be implemented simply as subclasses of <code class="code highlight python docutils literal highlight-python"><span class="n">QuantumCTC</span></code>, wherein the appropriate machinery is granted to the class methods which require it. Indeed, Qhronology provides the two foremost prescriptions, D-CTCs and P-CTCs, as the <code class="code highlight python docutils literal highlight-python"><span class="n">QuantumDCTC</span></code> and <code class="code highlight python docutils literal highlight-python"><span class="n">QuantumPCTC</span></code> classes, respectively. It is these subclasses which provide the capabilities for calculating the specific predictions of their associated quantum prescription of antichronological time travel.</p>
 </section>
 <section id="modularity-and-design-patterns">

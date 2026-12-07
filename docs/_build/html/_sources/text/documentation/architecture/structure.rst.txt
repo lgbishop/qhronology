@@ -127,7 +127,7 @@ The :python:`mechanics` subpackage contains Qhronology's core logic for creating
 
 .. raw:: latex
 
-   \vspace*{-0.65\baselineskip}
+   \vspace*{-0.85\baselineskip}
 
 .. list-table:: Overview of Qhronology's :python:`mechanics` subpackage.
    :widths: 14 28 18
@@ -167,6 +167,7 @@ The :python:`mechanics` subpackage contains Qhronology's core logic for creating
        | :py:func:`~qhronology.mechanics.operations.apply`
        | :py:func:`~qhronology.mechanics.operations.normalize`
        | :py:func:`~qhronology.mechanics.operations.coefficient`
+       | :py:func:`~qhronology.mechanics.operations.power`
        | :py:func:`~qhronology.mechanics.operations.partial_trace`
        | :py:func:`~qhronology.mechanics.operations.measure`
        | :py:func:`~qhronology.mechanics.operations.postselect`

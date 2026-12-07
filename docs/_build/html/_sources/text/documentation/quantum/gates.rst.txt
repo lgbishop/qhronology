@@ -599,7 +599,7 @@ Main class
 
 .. raw:: latex
 
-   \enlargethispage{-\baselineskip}
+   \newpage
 
 .. _`sec:docs_gates_properties`:
 
@@ -729,6 +729,238 @@ Read-only properties
 
    \hrulefillthick
 
+.. autoproperty:: qhronology.quantum.gates.QuantumGate.qasm
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. autoproperty:: qhronology.quantum.gates.QuantumGate.parametrized
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. autoproperty:: qhronology.quantum.gates.QuantumGate.parameters
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. raw:: latex
+
+   \newpage
+
+.. _`sec:docs_gates_overloadings`:
+
+Operator overloadings
+---------------------
+
+Note that the infix operators corresponding to each of the following methods are also supported.
+
+.. automethod:: qhronology.quantum.gates.QuantumGate.eq
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. automethod:: qhronology.quantum.gates.QuantumGate.ne
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. automethod:: qhronology.quantum.gates.QuantumGate.contains
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. automethod:: qhronology.quantum.gates.QuantumGate.getitem
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. raw:: latex
+
+   \enlargethispage{0.25\baselineskip}
+
+.. automethod:: qhronology.quantum.gates.QuantumGate.and_
+
+   .. raw:: latex
+
+      \begin{adjustwidth}{0.00cm}{0cm}
+
+   .. rubric:: :styleheader6:`Examples`
+
+   .. raw:: latex
+
+      \begin{code}
+
+   .. code:: python
+
+      >>> X = Pauli(index=1)
+      >>> Y = Pauli(index=2)
+      >>> Z = Pauli(index=3)
+      >>> XYZ = X & Y & Z
+      >>> XYZ.print()
+      X⊗Y⊗Z = -I|0,0,0⟩⟨1,1,0| + I|0,0,1⟩⟨1,1,1| + I|0,1,0⟩⟨1,0,0| + -I|0,1,1⟩⟨1,0,1| + -I|1,0,0⟩⟨0,1,0| + I|1,0,1⟩⟨0,1,1| + I|1,1,0⟩⟨0,0,0| + -I|1,1,1⟩⟨0,0,1|
+
+   .. raw:: latex
+
+      \end{code}
+
+   .. raw:: latex
+
+      \end{adjustwidth}
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. automethod:: qhronology.quantum.gates.QuantumGate.mul
+
+   .. raw:: latex
+
+      \begin{adjustwidth}{0.00cm}{0cm}
+
+   .. rubric:: :styleheader6:`Examples`
+
+   .. raw:: latex
+
+      \begin{code}
+
+   .. code:: python
+
+      >>> H = Unitary(angles=(sp.pi/2, 0, sp.pi), label="H")
+      >>> H *= sp.exp(-sp.I * sp.pi / 4).rewrite(sp.sqrt)
+      >>> H.print(simplification=True)
+      H = sqrt(2)/2|0⟩⟨0| + sqrt(2)/2|0⟩⟨1| + sqrt(2)/2|1⟩⟨0| + -sqrt(2)/2|1⟩⟨1|
+
+   .. raw:: latex
+
+      \end{code}
+
+   .. raw:: latex
+
+      \end{adjustwidth}
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. automethod:: qhronology.quantum.gates.QuantumGate.matmul
+
+   .. raw:: latex
+
+      \begin{adjustwidth}{0.00cm}{0cm}
+
+   .. rubric:: :styleheader6:`Examples`
+
+   .. raw:: latex
+
+      \begin{code}
+
+   .. code:: python
+
+      >>> XII = Pauli(index=1, targets=[0], num_systems=3)
+      >>> IYI = Pauli(index=2, targets=[1], num_systems=3)
+      >>> IIZ = Pauli(index=3, targets=[2], num_systems=3)
+      >>> XYZ = XII @ IYI @ IIZ
+      >>> XYZ.print()
+      X⊗Y⊗Z = -I|0,0,0⟩⟨1,1,0| + I|0,0,1⟩⟨1,1,1| + I|0,1,0⟩⟨1,0,0| + -I|0,1,1⟩⟨1,0,1| + -I|1,0,0⟩⟨0,1,0| + I|1,0,1⟩⟨0,1,1| + I|1,1,0⟩⟨0,0,0| + -I|1,1,1⟩⟨0,0,1|
+
+   .. raw:: latex
+
+      \end{code}
+
+   .. raw:: latex
+
+      \end{adjustwidth}
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. raw:: latex
+
+   \newpage
+
+.. automethod:: qhronology.quantum.gates.QuantumGate.or_
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. automethod:: qhronology.quantum.gates.QuantumGate.pow
+
+   .. raw:: latex
+
+      \begin{adjustwidth}{0.00cm}{0cm}
+
+   .. rubric:: :styleheader6:`Examples`
+
+   .. raw:: latex
+
+      \begin{code}
+
+   .. code:: python
+
+      >>> RNOT = Not()
+      >>> RNOT **= sp.Rational(1, 2)
+      >>> RNOT.print()
+      X = (1/2 + I/2)|0⟩⟨0| + (1/2 - I/2)|0⟩⟨1| + (1/2 - I/2)|1⟩⟨0| + (1/2 + I/2)|1⟩⟨1|
+
+   .. raw:: latex
+
+      \end{code}
+
+   .. raw:: latex
+
+      \end{adjustwidth}
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. automethod:: qhronology.quantum.gates.QuantumGate.truediv
+
+   .. raw:: latex
+
+      \begin{adjustwidth}{0.00cm}{0cm}
+
+   .. rubric:: :styleheader6:`Examples`
+
+   .. raw:: latex
+
+      \begin{code}
+
+   .. code:: python
+
+      >>> R_z = Phase(phase="θ", label="R_z")
+      >>> R_z /= "exp(I*θ/2)"
+      >>> R_z.print()
+      R_z = exp(-I*θ/2)|0⟩⟨0| + exp(I*θ/2)|1⟩⟨1|
+
+   .. raw:: latex
+
+      \end{code}
+
+   .. raw:: latex
+
+      \end{adjustwidth}
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. automethod:: qhronology.quantum.gates.QuantumGate.xor_
+
+.. raw:: latex
+
+   \hrulefillthick
+
 .. _`sec:docs_gates_methods`:
 
 Methods
@@ -741,16 +973,6 @@ Methods
    \hrulefillthick
 
 .. automethod:: qhronology.quantum.gates.QuantumGate.output
-
-.. raw:: latex
-
-   \enlargethispage{2\baselineskip}
-
-.. raw:: latex
-
-   \newpage
-   \null
-   \vspace*{-2.25\baselineskip}
 
 .. raw:: latex
 
@@ -818,6 +1040,10 @@ Methods
    .. raw:: latex
 
       \end{adjustwidth}
+
+.. raw:: latex
+
+   \vspace*{-0.35\baselineskip}
 
 .. raw:: latex
 
@@ -1537,6 +1763,221 @@ Methods
 
    \hrulefillthick
 
+.. automethod:: qhronology.quantum.gates.QuantumGate.definition
+
+   .. raw:: latex
+
+      \begin{adjustwidth}{0.00cm}{0cm}
+
+   .. rubric:: :styleheader6:`Examples`
+
+   .. raw:: latex
+
+      \begin{code}
+
+   .. code:: python
+
+      >>> Not(targets=[0, 1]).definition()
+      gate xx q_0, q_1 {
+        x q_0;
+        x q_1;
+      }
+
+   .. raw:: latex
+
+      \end{code}
+
+   .. raw:: latex
+
+      \begin{code}
+
+   .. code:: python
+
+      >>> Rotation(
+      ...     axis=3,
+      ...     angle="π / 2",
+      ...     targets=[1, 2],
+      ...     controls=[0],
+      ... ).definition()
+      gate rzrz(p_0) q_0, q_1 {
+        rz(p_0) q_0;
+        rz(p_0) q_1;
+      }
+
+   .. raw:: latex
+
+      \end{code}
+
+   .. raw:: latex
+
+      \begin{code}
+
+   .. code:: python
+
+      >>> GateInterleave(
+      ...     Hadamard(targets=[0, 2], controls=[1]),
+      ...     Hadamard(targets=[4, 5], anticontrols=[3]),
+      ... ).definition()
+      gate hh q_0, q_1 {
+        h q_0;
+        h q_1;
+      }
+
+   .. raw:: latex
+
+      \end{code}
+
+   .. raw:: latex
+
+      \begin{code}
+
+   .. code:: python
+
+      >>> GateStack(
+      ...     Phase(phase=sp.pi, targets=[0, 1]),
+      ...     Phase(phase=sp.pi / 2, targets=[0, 1, 2]),
+      ...     Phase(phase=sp.pi / 4, targets=[0, 1, 2, 3]),
+      ... ).definition()
+      gate zz q_0, q_1 {
+        z q_0;
+        z q_1;
+      }
+      gate sss q_0, q_1, q_2 {
+        s q_0;
+        s q_1;
+        s q_2;
+      }
+      gate tttt q_0, q_1, q_2, q_3 {
+        t q_0;
+        t q_1;
+        t q_2;
+        t q_3;
+      }
+
+   .. raw:: latex
+
+      \end{code}
+
+   .. raw:: latex
+
+      \end{adjustwidth}
+
+.. raw:: latex
+
+   \vspace*{-0.35\baselineskip}
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. raw:: latex
+
+   \enlargethispage{1.5\baselineskip}
+
+.. automethod:: qhronology.quantum.gates.QuantumGate.compile
+
+   .. raw:: latex
+
+      \begin{adjustwidth}{0.00cm}{0cm}
+
+   .. rubric:: :styleheader6:`Examples`
+
+   .. raw:: latex
+
+      \begin{code}
+
+   .. code:: python
+
+      >>> Swap(targets=[1, 2], controls=[0], exponent=1 / 2).compile()
+      ctrl @ pow(0.5) @ swap q[0], q[1], q[2];
+
+   .. raw:: latex
+
+      \end{code}
+
+   .. raw:: latex
+
+      \begin{code}
+
+   .. code:: python
+
+      >>> Fourier(
+      ...     targets=[1, 2, 3],
+      ...     controls=[0],
+      ...     anticontrols=[4],
+      ...     conjugation=True,
+      ... ).compile()
+      gate fff q_0, q_1, q_2 {
+        h q_0;
+        ctrl @ pow(0.5) @ z q_1, q_0;
+        ctrl @ pow(0.25) @ z q_2, q_0;
+        h q_1;
+        ctrl @ pow(0.5) @ z q_2, q_1;
+        h q_2;
+      }
+      ctrl @ negctrl @ inv @ fff q[0], q[4], q[1], q[2], q[3];
+
+   .. raw:: latex
+
+      \end{code}
+
+   .. raw:: latex
+
+      \begin{code}
+
+   .. code:: python
+
+      >>> GateStack(
+      ...     Phase(phase=sp.pi / 3, targets=[0, 1], conjugation=True),
+      ...     Hadamard(targets=[0, 1], controls=[2]),
+      ... ).compile(expand=True)
+      inv @ p(pi/3) q[0];
+      inv @ p(pi/3) q[1];
+      ctrl @ h q[4], q[2];
+      ctrl @ h q[4], q[3];
+
+   .. raw:: latex
+
+      \end{code}
+
+   .. raw:: latex
+
+      \begin{code}
+
+   .. code:: python
+
+      >>> GateStack(
+      ...     Fourier(targets=[0, 1], composite=False),
+      ...     Fourier(targets=[0, 1], reverse=True),
+      ... ).compile(expand=True)
+      gate f q_0 {
+        h q_0;
+      }
+      gate FF q_0, q_1 {
+        h q_1;
+        h q_0;
+        ctrl @ pow(0.5) @ z q_0, q_0;
+      }
+      f q[0];
+      f q[1];
+      FF q[2], q[3];
+
+   .. raw:: latex
+
+      \end{code}
+
+   .. raw:: latex
+
+      \end{adjustwidth}
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. raw:: latex
+
+   \newpage
+
 .. _`sec:docs_gates_subclasses`:
 
 Subclasses
@@ -1613,7 +2054,7 @@ Most of the canonical gates used in standard quantum computing theory are implem
    * - :py:class:`~qhronology.quantum.gates.Hadamard`
      - :python:`HAD`
      - variable (qudits)
-     - unipartite, multipartite
+     - unipartite
    * - :py:class:`~qhronology.quantum.gates.Fourier`
      - :python:`QFT`
      - variable (qudits)
@@ -1623,13 +2064,21 @@ Most of the canonical gates used in standard quantum computing theory are implem
      - variable (qudits)
      - multipartite
 
-For the classes of fixed dimensionality, their constructors do not take :python:`dim` as an argument, nor can the associated property be set. For the classes describing unipartite gates, more than one system can still be targeted, in which case the gate's elementary matrix will simply be duplicated onto each system. Note that the :py:class:`~qhronology.quantum.gates.Swap` class can only describe bipartite gates, and so is not multipartite for any general number of systems. Also note that gates of the :py:class:`~qhronology.quantum.gates.Measurement` class can act on systems of any dimension but do not themselves possess a dimensionality.
+.. raw:: latex
 
-Please be aware that the documentation of these subclasses included hereafter consists only properties and methods that are either new or modified from the base class :py:class:`~qhronology.quantum.gates.QuantumGate`.
+   \enlargethispage{\baselineskip}
+
+.. raw:: latex
+
+   \vspace*{-0.5\baselineskip}
 
 .. note::
 
    In all of these subclasses, the :python:`spec` property should not be set.
+
+For the classes of fixed dimensionality, their constructors do not take :python:`dim` as an argument, nor can the associated property be set. For the classes describing unipartite gates, more than one system can still be targeted, in which case the gate's elementary matrix will simply be duplicated onto each system. Note that the :py:class:`~qhronology.quantum.gates.Swap` class can only describe bipartite gates, and so is not multipartite for any general number of systems. Also note that gates of the :py:class:`~qhronology.quantum.gates.Measurement` class can act on systems of any dimension but do not themselves possess a dimensionality.
+
+Please be aware that the documentation of these subclasses included hereafter consists only properties and methods that are either new or modified from the base class :py:class:`~qhronology.quantum.gates.QuantumGate`.
 
 .. autoclass:: qhronology.quantum.gates.Unitary
    :show-inheritance:
@@ -1646,11 +2095,11 @@ Please be aware that the documentation of these subclasses included hereafter co
 
    .. code:: python
 
-      >>> U = Unitary(parameters=("θ", "φ", "λ"))
+      >>> U = Unitary(angles=("θ", "φ", "λ"))
       >>> U.output()
       Matrix([
-      [         cos(θ/2),      -exp(I*λ)*sin(θ/2)],
-      [exp(I*φ)*sin(θ/2), exp(I*(λ + φ))*cos(θ/2)]])
+      [           exp(I*θ)/2 + 1/2,    -I*(1 - exp(I*θ))*exp(I*λ)/2],
+      [I*(1 - exp(I*θ))*exp(I*φ)/2, (exp(I*θ) + 1)*exp(I*(λ + φ))/2]])
       >>> U.diagram()
 
    .. raw:: latex
@@ -1684,7 +2133,7 @@ Please be aware that the documentation of these subclasses included hereafter co
 
    .. code:: python
 
-      >>> I = Unitary(parameters=(0, 0, 0), label="I")
+      >>> I = Unitary(angles=(0, 0, 0), label="I")
       >>> I.output()
       Matrix([
       [1, 0],
@@ -1726,8 +2175,12 @@ Please be aware that the documentation of these subclasses included hereafter co
 
    .. code:: python
 
-      >>> H = Unitary(parameters=(sp.pi/2, 0, sp.pi), label="H")
-      >>> H.output()
+      >>> H = Unitary(
+      ...     angles=(sp.pi/2, 0, sp.pi),
+      ...     coefficient=sp.exp(-sp.pi * sp.I / 4).rewrite(sp.sqrt),
+      ...     label="H",
+      ... )
+      >>> H.output(simplification=True)
       Matrix([
       [sqrt(2)/2,  sqrt(2)/2],
       [sqrt(2)/2, -sqrt(2)/2]])
@@ -2054,6 +2507,10 @@ Please be aware that the documentation of these subclasses included hereafter co
 
    .. raw:: latex
 
+      \vspace*{-0.25\baselineskip}
+
+   .. raw:: latex
+
       \begin{code}
 
    .. code:: python
@@ -2104,6 +2561,10 @@ Please be aware that the documentation of these subclasses included hereafter co
 
    .. raw:: latex
 
+      \vspace*{-0.25\baselineskip}
+
+   .. raw:: latex
+
       \hrulefillthick
 
    .. autoproperty:: qhronology.quantum.gates.Pauli.index
@@ -2115,7 +2576,7 @@ Please be aware that the documentation of these subclasses included hereafter co
 
 .. raw:: latex
 
-   \enlargethispage{-3\baselineskip}
+   \enlargethispage{\baselineskip}
 
 .. autoclass:: qhronology.quantum.gates.GellMann
    :show-inheritance:
@@ -2224,7 +2685,9 @@ Please be aware that the documentation of these subclasses included hereafter co
 
    .. raw:: latex
 
-      \vspace*{-0.85\baselineskip}
+      \newpage
+      \null
+      \vspace*{-2.35\baselineskip}
 
    .. raw:: latex
 
@@ -2318,10 +2781,6 @@ Please be aware that the documentation of these subclasses included hereafter co
 
    .. raw:: latex
 
-      \enlargethispage{\baselineskip}
-
-   .. raw:: latex
-
       \begin{code}
 
    .. code:: python
@@ -2364,6 +2823,10 @@ Please be aware that the documentation of these subclasses included hereafter co
 
    .. raw:: latex
 
+      \vspace*{-0.25\baselineskip}
+
+   .. raw:: latex
+
       \hrulefillthick
 
    .. autoproperty:: qhronology.quantum.gates.Rotation.axis
@@ -2379,6 +2842,10 @@ Please be aware that the documentation of these subclasses included hereafter co
 .. raw:: latex
 
    \hrulefillthick
+
+.. raw:: latex
+
+   \enlargethispage{\baselineskip}
 
 .. autoclass:: qhronology.quantum.gates.Phase
    :show-inheritance:
@@ -2426,6 +2893,10 @@ Please be aware that the documentation of these subclasses included hereafter co
    .. raw:: latex
 
       \end{code}
+
+   .. raw:: latex
+
+      \newpage
 
    .. raw:: latex
 
@@ -2563,9 +3034,9 @@ Please be aware that the documentation of these subclasses included hereafter co
       >>> W = Phase(phase="w", dim=3, label="W")
       >>> W.output()
       Matrix([
-      [1, 0,    0],
-      [0, w,    0],
-      [0, 0, w**2]])
+      [1,        0,          0],
+      [0, exp(I*w),          0],
+      [0,        0, exp(2*I*w)]])
       >>> W.diagram()
 
    .. raw:: latex

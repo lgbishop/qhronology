@@ -35,7 +35,7 @@ mv -f ./pyodide-temp/packaging-*.metadata ./pyodide
 rm -rf ./pyodide-temp
 
 # QHRONOLOGY_VERSION_NUMBER
-# curl -OL https://github.com/lgbishop/qhronology/releases/download/1.2.1/qhronology-1.2.1-py3-none-any.whl
+# curl -OL https://github.com/lgbishop/qhronology/releases/download/1.3.0/qhronology-1.3.0-py3-none-any.whl
 mv -f qhronology-*.whl ./pyodide
 
 # rm -rf pyodide-*.tar.bz2

@@ -33,14 +33,14 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=c3b1ed24" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=354f6104" />
     <link rel="stylesheet" type="text/css" href="../../../_static/fonts/ClearSans/ClearSans.css?v=e1805805" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/fonts/DejaVuSansMono/DejaVuSansMono.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/fonts/DejaVuSansMono/DejaVuSansMono.css?v=714ff0e1" />
     <link rel="stylesheet" type="text/css" href="../../../_static/fonts/JuliaMono/JuliaMono.css?v=b40e2e5a" />
     <link rel="stylesheet" type="text/css" href="../../../_static/fonts/Roboto/Roboto.css?v=628a0b80" />
     <link rel="stylesheet" type="text/css" href="../../../_static/fonts/SourceCodePro/SourceCodePro.css?v=3b579ac4" />
     <link rel="stylesheet" type="text/css" href="../../../_static/fonts/Cousine/Cousine.css?v=4fc0dafb" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/fonts/MonaspaceNeon/MonaspaceNeon.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/fonts/MonaspaceNeon/MonaspaceNeon.css?v=f3f142bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/fonts/SourceSans3/SourceSans3.css?v=b08c5bd9" />
   
   <!-- So that users can add custom icons -->
@@ -49,7 +49,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
 
-    <script src="../../../_static/documentation_options.js?v=ca842793"></script>
+    <script src="../../../_static/documentation_options.js?v=1f29e9d3"></script>
     <script src="../../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -67,8 +67,8 @@
     <link rel="search" title="Search" href="../../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.2.1" />
-    <meta name="docbuild:last-update" content="Nov 19, 2026"/>
+  <meta name="docsearch:version" content="1.3.0" />
+    <meta name="docbuild:last-update" content="Dec 07, 2026"/>
   </head>
   
   
@@ -466,7 +466,7 @@
                   
   <h1>Source code for qhronology.quantum.gates</h1><div class="highlight"><pre>
 <span></span><span class="c1"># Project: Qhronology (https://github.com/lgbishop/qhronology)</span>
-<span class="c1"># Author: lgbishop &lt;lgbishop@protonmail.com&gt;</span>
+<span class="c1"># Author: lgbishop &lt;lgbishop@qhronology.org&gt;</span>
 <span class="c1"># Copyright: Lachlan G. Bishop 2025</span>
 <span class="c1"># License: AGPLv3 (non-commercial use), proprietary (commercial use)</span>
 <span class="c1"># For more details, see the README in the project repository:</span>
@@ -620,7 +620,10 @@
 <span class="sd">    The indices specified in :python:`targets`, :python:`controls`, and :python:`anticontrols` must be distinct.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
+    <span class="n">UNIPARTITE</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">PARAMETRIZED</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="n">INVOLUTORY</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">QASM</span> <span class="o">=</span> <span class="s2">&quot;?&quot;</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -890,6 +893,134 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">coefficient</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">coefficient</span><span class="p">:</span> <span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_coefficient</span> <span class="o">=</span> <span class="n">coefficient</span>
 
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">qasm</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;The string representation of the gate in its OpenQASM definition.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">QuantumGate</span><span class="o">.</span><span class="n">QASM</span>
+
+    <span class="nd">@qasm</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">qasm</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">qasm</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="k">pass</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parametrized</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Whether the gate is parametrized.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">PARAMETRIZED</span>
+
+    <span class="nd">@parametrized</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parametrized</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parametrized</span><span class="p">:</span> <span class="nb">bool</span><span class="p">):</span>
+        <span class="k">pass</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parameters</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;A tuple of the gate&#39;s parameters.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="p">()</span>
+
+    <span class="nd">@parameters</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parameters</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">parameters</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">]</span>
+    <span class="p">):</span>
+        <span class="k">pass</span>
+
+<div class="viewcode-block" id="QuantumGate.and_">
+<a class="viewcode-back" href="../../../text/documentation/quantum/gates.html#qhronology.quantum.gates.QuantumGate.and_">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">and_</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">QuantumGate</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuantumGate</span><span class="p">:</span>  <span class="c1"># A &amp; B</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Compose the gate (:math:`A`) with :python:`other` (:math:`B`) in a :py:class:`~qhronology.quantum.gates.GateStack` instance.</span>
+<span class="sd">        Corresponds to the operation :python:`A &amp; B`.</span>
+<span class="sd">        This method is equivalent to both :py:meth:`~qhronology.quantum.gates.QuantumGate.or_` and :py:meth:`~qhronology.quantum.gates.QuantumGate.xor_` and their respective operations.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">A</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="n">B</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">GateStack</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__and__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">QuantumGate</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuantumGate</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">and_</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+
+<div class="viewcode-block" id="QuantumGate.mul">
+<a class="viewcode-back" href="../../../text/documentation/quantum/gates.html#qhronology.quantum.gates.QuantumGate.mul">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">mul</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">QuantumGate</span> <span class="o">|</span> <span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuantumGate</span><span class="p">:</span>  <span class="c1"># A * B</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;If :python:`other` (:math:`B`) is a scalar, multiply the gate (:math:`A`) by its value. If :python:`other` (:math:`B`) is a gate, compose the gate (:math:`A`) with it in a :py:class:`~qhronology.quantum.gates.GateInterleave` instance.</span>
+<span class="sd">        Corresponds to the operation :python:`A * B`.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">A</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">QuantumGate</span><span class="p">):</span>
+            <span class="n">B</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">GateInterleave</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">A</span><span class="o">.</span><span class="n">coefficient</span> <span class="o">*=</span> <span class="n">symbolize_expression</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">A</span><span class="o">.</span><span class="n">symbols_list</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">A</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__mul__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">QuantumGate</span> <span class="o">|</span> <span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuantumGate</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">mul</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+
+<div class="viewcode-block" id="QuantumGate.matmul">
+<a class="viewcode-back" href="../../../text/documentation/quantum/gates.html#qhronology.quantum.gates.QuantumGate.matmul">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">matmul</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">QuantumGate</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuantumGate</span><span class="p">:</span>  <span class="c1"># A @ B</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Compose the gate (:math:`A`) with :python:`other` (:math:`B`) in a :py:class:`~qhronology.quantum.gates.GateInterleave` instance.</span>
+<span class="sd">        Corresponds to the operation :python:`A @ B`.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">mul</span><span class="p">(</span><span class="n">other</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__matmul__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">QuantumGate</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuantumGate</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+
+<div class="viewcode-block" id="QuantumGate.or_">
+<a class="viewcode-back" href="../../../text/documentation/quantum/gates.html#qhronology.quantum.gates.QuantumGate.or_">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">or_</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">QuantumGate</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuantumGate</span><span class="p">:</span>  <span class="c1"># A | B</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Compose the gate (:math:`A`) with :python:`other` (:math:`B`) in a :py:class:`~qhronology.quantum.gates.GateStack` instance.</span>
+<span class="sd">        Corresponds to the operation :python:`A | B`.</span>
+<span class="sd">        This method is equivalent to both :py:meth:`~qhronology.quantum.gates.QuantumGate.and_` and :py:meth:`~qhronology.quantum.gates.QuantumGate.xor_` and their respective operations. See :py:meth:`~qhronology.quantum.gates.QuantumGate.and_` for usage examples.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">and_</span><span class="p">(</span><span class="n">other</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__or__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">QuantumGate</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuantumGate</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">or_</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+
+<div class="viewcode-block" id="QuantumGate.pow">
+<a class="viewcode-back" href="../../../text/documentation/quantum/gates.html#qhronology.quantum.gates.QuantumGate.pow">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">pow</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">power</span><span class="p">:</span> <span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuantumGate</span><span class="p">:</span>  <span class="c1"># A ** B</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Compute the exponentiation (:math:`A^B`) of the gate (:math:`A`) by raising it to the value of :python:`power` (:math:`B`).</span>
+<span class="sd">        Corresponds to the operation :python:`A ** B`.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">A</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="n">A</span><span class="o">.</span><span class="n">exponent</span> <span class="o">*=</span> <span class="n">symbolize_expression</span><span class="p">(</span><span class="n">power</span><span class="p">,</span> <span class="n">A</span><span class="o">.</span><span class="n">symbols_list</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">A</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__pow__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">power</span><span class="p">:</span> <span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuantumGate</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">pow</span><span class="p">(</span><span class="n">power</span><span class="p">)</span>
+
+<div class="viewcode-block" id="QuantumGate.truediv">
+<a class="viewcode-back" href="../../../text/documentation/quantum/gates.html#qhronology.quantum.gates.QuantumGate.truediv">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">truediv</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">divisor</span><span class="p">:</span> <span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuantumGate</span><span class="p">:</span>  <span class="c1"># A / B</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Compute the division (:math:`A / B`) of the gate (:math:`A`) by the scalar :python:`divisor` (:math:`B`).</span>
+<span class="sd">        Corresponds to the operation :python:`A / B`.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">A</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="n">A</span><span class="o">.</span><span class="n">coefficient</span> <span class="o">/=</span> <span class="n">symbolize_expression</span><span class="p">(</span><span class="n">divisor</span><span class="p">,</span> <span class="n">A</span><span class="o">.</span><span class="n">symbols_list</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">A</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__truediv__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">divisor</span><span class="p">:</span> <span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuantumGate</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">truediv</span><span class="p">(</span><span class="n">divisor</span><span class="p">)</span>
+
+<div class="viewcode-block" id="QuantumGate.xor_">
+<a class="viewcode-back" href="../../../text/documentation/quantum/gates.html#qhronology.quantum.gates.QuantumGate.xor_">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">xor_</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">QuantumGate</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuantumGate</span><span class="p">:</span>  <span class="c1"># A ^ B</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Compose the gate (:math:`A`) with :python:`other` (:math:`B`) in a :py:class:`~qhronology.quantum.gates.GateStack` instance.</span>
+<span class="sd">        Corresponds to the operation :python:`A ^ B`.</span>
+<span class="sd">        This method is equivalent to both :py:meth:`~qhronology.quantum.gates.QuantumGate.and_` and :py:meth:`~qhronology.quantum.gates.QuantumGate.or_` and their respective operations. See :py:meth:`~qhronology.quantum.gates.QuantumGate.and_` for usage examples.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">and_</span><span class="p">(</span><span class="n">other</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__xor__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">QuantumGate</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QuantumGate</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">xor_</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+
 <div class="viewcode-block" id="QuantumGate.matrix">
 <a class="viewcode-back" href="../../../text/documentation/quantum/gates.html#qhronology.quantum.gates.QuantumGate.matrix">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">matrix</span><span class="p">(</span>
@@ -930,7 +1061,7 @@
         <span class="n">matrix</span> <span class="o">=</span> <span class="n">tensor_product</span><span class="p">(</span><span class="n">operator</span><span class="p">,</span> <span class="o">*</span><span class="p">[</span><span class="n">identity</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">num_systems</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">targets</span><span class="p">)))</span>
         <span class="n">permutation</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">systems</span>
         <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">targets</span><span class="p">):</span>
-           <span class="n">permutation</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">permutation</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="n">permutation</span><span class="p">[</span><span class="n">t</span><span class="p">],</span> <span class="n">permutation</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+            <span class="n">permutation</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">permutation</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="n">permutation</span><span class="p">[</span><span class="n">t</span><span class="p">],</span> <span class="n">permutation</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
         <span class="n">matrix</span> <span class="o">=</span> <span class="n">permute_tensor_product</span><span class="p">(</span><span class="n">matrix</span><span class="p">,</span> <span class="n">permutation</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">cast</span><span class="p">(</span><span class="n">matrix</span><span class="p">,</span> <span class="n">numerical</span><span class="o">=</span><span class="n">numerical</span><span class="p">,</span> <span class="n">array</span><span class="o">=</span><span class="n">array</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span></div>
 
@@ -1016,11 +1147,14 @@
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">exponent</span> <span class="o">=</span> <span class="n">to_numerical</span><span class="p">(</span><span class="n">exponent</span><span class="p">,</span> <span class="n">numerical</span><span class="o">=</span><span class="n">numerical</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
                 <span class="k">try</span><span class="p">:</span>
-                    <span class="n">gate</span> <span class="o">=</span> <span class="n">gate</span><span class="o">**</span><span class="n">exponent</span>
+                    <span class="n">gate</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">matrix_power</span><span class="p">(</span><span class="n">gate</span><span class="p">,</span> <span class="n">exponent</span><span class="p">)</span>
                 <span class="k">except</span><span class="p">:</span>
-                    <span class="n">gate</span> <span class="o">=</span> <span class="n">to_matrix</span><span class="p">(</span><span class="n">gate</span><span class="p">)</span>
-                    <span class="n">gate</span> <span class="o">=</span> <span class="n">gate</span><span class="o">**</span><span class="n">exponent</span>
-                    <span class="n">gate</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="n">gate</span><span class="p">,</span> <span class="n">numerical</span><span class="o">=</span><span class="n">numerical</span><span class="p">,</span> <span class="n">array</span><span class="o">=</span><span class="n">array_intermediate</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+                    <span class="k">try</span><span class="p">:</span>
+                        <span class="n">gate</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Pow</span><span class="p">(</span><span class="n">gate</span><span class="p">,</span> <span class="n">exponent</span><span class="p">)</span><span class="o">.</span><span class="n">doit</span><span class="p">()</span>
+                    <span class="k">except</span><span class="p">:</span>
+                        <span class="n">gate</span> <span class="o">=</span> <span class="n">gate</span><span class="o">**</span><span class="n">exponent</span>  <span class="c1"># Note: may do element-wise exponentiation (undesired!).</span>
+
+            <span class="n">gate</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="n">gate</span><span class="p">,</span> <span class="n">numerical</span><span class="o">=</span><span class="n">numerical</span><span class="p">,</span> <span class="n">array</span><span class="o">=</span><span class="n">array_intermediate</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
 
         <span class="c1"># Coefficient</span>
         <span class="k">if</span> <span class="n">coefficient</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">coefficient</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
@@ -1137,7 +1271,7 @@
         <span class="n">exponent</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">coefficient</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span> <span class="o">|</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Print or return a mathematical expression of the quantum gate as a string.</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Construct a mathematical expression of the quantum gate as a string.</span>
 
 <span class="sd">        Note that this method is essentially a wrapper on the :py:meth:`~qhronology.quantum.gates.QuantumGate.output` method, and so includes its arguments.</span>
 
@@ -1152,6 +1286,7 @@
 <span class="sd">            Defaults to :python:`False`.</span>
 <span class="sd">        return_string : bool</span>
 <span class="sd">            Whether to return the mathematical expression as a string.</span>
+<span class="sd">            If :python:`False`, the string is printed (not returned).</span>
 <span class="sd">            Defaults to :python:`False`.</span>
 <span class="sd">        numerical : bool</span>
 <span class="sd">            Whether to cast the matrix elements as floating-point values (:python:`True`) (if possible) or exact values (:python:`False`).</span>
@@ -1525,6 +1660,283 @@
         <span class="c1"># print(f&quot;Total number of decompositions attempted: {counter}&quot;)</span>
         <span class="c1"># print(f&quot;Total number of decompositions found: {len(found_sequences)}&quot;)</span>
         <span class="k">return</span> <span class="n">found_sequences</span></div>
+
+
+<div class="viewcode-block" id="QuantumGate.definition">
+<a class="viewcode-back" href="../../../text/documentation/quantum/gates.html#qhronology.quantum.gates.QuantumGate.definition">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">definition</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">return_string</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span> <span class="o">|</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Construct the gate&#39;s OpenQASM definition.</span>
+
+<span class="sd">        Does nothing when the definition is already in the OpenQASM standard library (``stdgates.inc``).</span>
+
+<span class="sd">        Individual gates in :py:class:`~qhronology.quantum.gates.GateInterleave` and :py:class:`~qhronology.quantum.gates.GateStack` compositions are treated as being distinct, in which case multiple definitions appear sequentially.</span>
+
+<span class="sd">        Arguments</span>
+<span class="sd">        ---------</span>
+<span class="sd">        return_string : bool</span>
+<span class="sd">            Whether to return the definition as a multiline string.</span>
+<span class="sd">            If :python:`False`, the string is printed (not returned).</span>
+<span class="sd">            Defaults to :python:`False`.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        None</span>
+<span class="sd">            Returned if :python:`return_string` is :python:`False`.</span>
+<span class="sd">        str</span>
+<span class="sd">            The gate&#39;s OpenQASM definition. Returned if :python:`return_string` is :python:`True`.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">return_string</span> <span class="o">=</span> <span class="kc">False</span> <span class="k">if</span> <span class="n">return_string</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">return_string</span>
+
+        <span class="n">num_parameters</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="p">)</span>
+        <span class="n">definition</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">targets</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">definition</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="s2">&quot;gate &quot;</span>
+                <span class="o">+</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">targets</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">UNIPARTITE</span> <span class="ow">is</span> <span class="kc">True</span> <span class="k">else</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">qasm</span><span class="si">}</span><span class="s2">&quot;</span>
+                <span class="o">+</span> <span class="p">(</span><span class="n">num_parameters</span> <span class="o">&gt;=</span> <span class="mi">1</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">parametrized</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">)</span>
+                <span class="o">*</span> <span class="sa">f</span><span class="s2">&quot;(</span><span class="si">{</span><span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;p_</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">num_parameters</span><span class="p">))</span><span class="si">}</span><span class="s2">)&quot;</span>
+                <span class="o">+</span> <span class="s2">&quot; &quot;</span>
+                <span class="o">+</span> <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="sa">f</span><span class="s2">&quot;q_</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">targets</span><span class="p">))])</span>
+                <span class="o">+</span> <span class="s2">&quot; {&quot;</span><span class="p">,</span>
+            <span class="p">)</span>
+
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">UNIPARTITE</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+                <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">targets</span><span class="p">)):</span>
+                    <span class="n">definition</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                        <span class="s2">&quot;  &quot;</span>
+                        <span class="o">+</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">qasm</span><span class="si">}</span><span class="s2">&quot;</span>
+                        <span class="o">+</span> <span class="p">(</span><span class="n">num_parameters</span> <span class="o">&gt;=</span> <span class="mi">1</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">parametrized</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">)</span>
+                        <span class="o">*</span> <span class="sa">f</span><span class="s2">&quot;(</span><span class="si">{</span><span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;p_</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">num_parameters</span><span class="p">))</span><span class="si">}</span><span class="s2">)&quot;</span>
+                        <span class="o">+</span> <span class="s2">&quot; &quot;</span>
+                        <span class="o">+</span> <span class="sa">f</span><span class="s2">&quot;q_</span><span class="si">{</span><span class="n">t</span><span class="si">}</span><span class="s2">&quot;</span>
+                        <span class="o">+</span> <span class="s2">&quot;;&quot;</span>
+                    <span class="p">)</span>
+                    <span class="c1"># Not needed anymore.</span>
+                    <span class="c1"># if isinstance(self, Unitary):</span>
+                    <span class="c1">#     definition.append(f&quot;  gphase(-p_0/2);&quot;)</span>
+
+            <span class="n">definition</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;}&quot;</span><span class="p">)</span>
+
+        <span class="n">definition</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">definition</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">return_string</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">definition</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">definition</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="QuantumGate.compile">
+<a class="viewcode-back" href="../../../text/documentation/quantum/gates.html#qhronology.quantum.gates.QuantumGate.compile">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">compile</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">return_string</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">dtype</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">num</span><span class="p">]</span> <span class="o">|</span> <span class="nb">object</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">expand</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span> <span class="o">|</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Compile the quantum gate to OpenQASM.</span>
+
+<span class="sd">        Includes any necessary gate definitions, in addition to instructions.</span>
+
+<span class="sd">        Arguments</span>
+<span class="sd">        ---------</span>
+<span class="sd">        return_string : bool</span>
+<span class="sd">            Whether to return the compiled representation as a multiline string.</span>
+<span class="sd">            If :python:`False`, the string is printed (not returned).</span>
+<span class="sd">            Defaults to :python:`False`.</span>
+<span class="sd">        dtype : type[num] | object</span>
+<span class="sd">            The data type to which the circuit&#39;s constants (gate coefficients, exponents, and parameters) in the compiled representation are cast.</span>
+<span class="sd">            If :python:`object`, conversion is not performed.</span>
+<span class="sd">            Defaults to :python:`object`.</span>
+<span class="sd">        expand : bool</span>
+<span class="sd">            Whether to expand any fundamentally unpartite gates targeting multiple systems into equivalent sequences of single-system gates.</span>
+<span class="sd">            Defaults to :python:`False`.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        None</span>
+<span class="sd">            Returned if :python:`return_string` is :python:`False`.</span>
+<span class="sd">        str</span>
+<span class="sd">            The gate&#39;s OpenQASM instruction(s). Returned if :python:`return_string` is :python:`True`.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">return_string</span> <span class="o">=</span> <span class="kc">False</span> <span class="k">if</span> <span class="n">return_string</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">return_string</span>
+        <span class="n">dtype</span> <span class="o">=</span> <span class="nb">object</span> <span class="k">if</span> <span class="n">dtype</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">dtype</span>
+        <span class="n">expand</span> <span class="o">=</span> <span class="kc">False</span> <span class="k">if</span> <span class="n">expand</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">expand</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">dim</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;&quot;&quot;Gates with dimensionality not equal to 2 cannot be compiled.&quot;&quot;&quot;</span><span class="p">)</span>
+
+        <span class="n">gates</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">&quot;_gates&quot;</span><span class="p">):</span>
+            <span class="n">gates</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gates</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">gates</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+
+        <span class="n">expands</span> <span class="o">=</span> <span class="p">[</span><span class="n">expand</span> <span class="k">for</span> <span class="n">gate</span> <span class="ow">in</span> <span class="n">gates</span><span class="p">]</span>
+
+        <span class="n">nums_systems</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">gate</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">gates</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">gate</span><span class="o">.</span><span class="n">qasm</span> <span class="o">==</span> <span class="s2">&quot;?&quot;</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&quot;&quot;The `</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">gate</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">` gate subclass cannot be compiled.&quot;&quot;&quot;</span><span class="p">)</span>
+
+            <span class="c1"># Force expand</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">gate</span><span class="p">,</span> <span class="n">Measurement</span><span class="p">):</span>
+                <span class="n">expands</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+
+            <span class="c1"># Force no-expand</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">gate</span><span class="p">,</span> <span class="n">Fourier</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">gate</span><span class="o">.</span><span class="n">composite</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+                    <span class="n">expands</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+
+            <span class="n">expanded</span> <span class="o">=</span> <span class="p">[</span><span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">gate</span><span class="p">)]</span>
+            <span class="k">if</span> <span class="n">expands</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">gate</span><span class="o">.</span><span class="n">UNIPARTITE</span> <span class="ow">is</span> <span class="kc">True</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">gate</span><span class="p">,</span> <span class="n">Measurement</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">gate</span><span class="p">,</span> <span class="n">Fourier</span><span class="p">):</span>
+                    <span class="n">expanded</span> <span class="o">=</span> <span class="p">[</span>
+                        <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">gate</span><span class="p">)</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">gate</span><span class="o">.</span><span class="n">targets</span><span class="p">))</span>
+                    <span class="p">]</span>
+                    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">expanded</span><span class="p">):</span>
+                        <span class="n">expanded</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">targets</span> <span class="o">=</span> <span class="p">[</span><span class="n">gate</span><span class="o">.</span><span class="n">targets</span><span class="p">[</span><span class="n">i</span><span class="p">]]</span>
+                    <span class="n">gates</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="o">=</span> <span class="n">expanded</span>
+            <span class="n">nums_systems</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">g</span><span class="o">.</span><span class="n">num_systems</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">expanded</span><span class="p">])</span>
+
+        <span class="n">gates</span> <span class="o">=</span> <span class="n">flatten_list</span><span class="p">(</span><span class="n">gates</span><span class="p">)</span>
+        <span class="n">num_systems_shift</span> <span class="o">=</span> <span class="p">[</span><span class="nb">list</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">num_systems</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">num_systems</span> <span class="ow">in</span> <span class="n">nums_systems</span><span class="p">]</span>
+        <span class="n">num_systems_shift</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="nb">sum</span><span class="p">(</span><span class="n">num_systems_shift</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">n</span><span class="p">])</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">num_systems_shift</span><span class="p">))</span>
+        <span class="p">]</span>
+        <span class="n">num_systems_shift</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="p">[</span><span class="n">num_systems_shift</span><span class="p">[</span><span class="n">n</span><span class="p">]]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">nums_systems</span><span class="p">[</span><span class="n">n</span><span class="p">])</span>
+            <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">num_systems_shift</span><span class="p">))</span>
+        <span class="p">]</span>
+        <span class="n">num_systems_shift</span> <span class="o">=</span> <span class="n">flatten_list</span><span class="p">(</span><span class="n">num_systems_shift</span><span class="p">)</span>
+
+        <span class="c1"># Compile</span>
+        <span class="n">definitions</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">instructions</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">gate</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">gates</span><span class="p">):</span>
+            <span class="n">parameters</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="n">symbolize_expression</span><span class="p">(</span><span class="n">parameter</span><span class="p">,</span> <span class="n">gate</span><span class="o">.</span><span class="n">symbols_list</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">parameter</span> <span class="ow">in</span> <span class="n">gate</span><span class="o">.</span><span class="n">parameters</span>
+            <span class="p">]</span>
+
+            <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">parameter</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">parameters</span><span class="p">):</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="n">parameters_cast</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">parameter</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+                <span class="k">except</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">parameter</span> <span class="o">=</span> <span class="n">parameters_cast</span>
+
+                <span class="c1"># For now, disable parameters from being complex as none of the supported gates take such types.</span>
+                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">parameter</span><span class="p">,</span> <span class="nb">complex</span><span class="p">):</span>
+                    <span class="n">parameter</span> <span class="o">=</span> <span class="n">parameter</span><span class="o">.</span><span class="n">real</span>
+
+                <span class="c1"># Check parameters are complex and convert to f&quot;{real} + {imag}im&quot; format (with correct dtypes) as necessary.</span>
+                <span class="c1"># Currently unused - see above.</span>
+                <span class="k">if</span> <span class="nb">issubclass</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">dtype</span><span class="p">),</span> <span class="nb">complex</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">issubclass</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">parameter</span><span class="p">),</span> <span class="nb">complex</span><span class="p">):</span>
+                    <span class="k">try</span><span class="p">:</span>
+                        <span class="n">parameter_imag</span> <span class="o">=</span> <span class="n">parameter</span><span class="o">.</span><span class="n">imag</span>
+                    <span class="k">except</span><span class="p">:</span>
+                        <span class="n">parameter_complex</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">parameter</span><span class="o">.</span><span class="n">real</span><span class="si">}</span><span class="s2">&quot;</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">parameter_complex</span> <span class="o">=</span> <span class="p">(</span>
+                            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">parameter</span><span class="o">.</span><span class="n">real</span><span class="si">}</span><span class="s2">&quot;</span>
+                            <span class="o">+</span> <span class="p">(</span><span class="mi">1</span> <span class="k">if</span> <span class="n">parameter_imag</span> <span class="o">!=</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">0</span><span class="p">)</span>
+                            <span class="o">*</span> <span class="sa">f</span><span class="s2">&quot; + </span><span class="si">{</span><span class="n">parameter_imag</span><span class="si">}</span><span class="s2">im&quot;</span>
+                        <span class="p">)</span>
+                    <span class="n">parameter</span> <span class="o">=</span> <span class="n">parameter_complex</span>
+
+                <span class="n">parameters</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">parameter</span>
+
+            <span class="c1"># Not needed anymore.</span>
+            <span class="c1"># if isinstance(gate, Unitary) and len(gate.targets) == 1:</span>
+            <span class="c1">#     gphase = -1 * parameters[0] / 2</span>
+            <span class="c1">#     gphase = str(gphase).rstrip(&quot;0&quot;) if &quot;.&quot; in str(gphase) else str(gphase)</span>
+            <span class="c1">#     gphase = str(gphase) + &quot;0&quot; if str(gphase)[-1] == &quot;.&quot; else str(gphase)</span>
+
+            <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">parameter</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">parameters</span><span class="p">):</span>
+                <span class="n">parameter</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">parameter</span><span class="p">)</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">&quot;0&quot;</span><span class="p">)</span> <span class="k">if</span> <span class="s2">&quot;.&quot;</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">parameter</span><span class="p">)</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">parameter</span><span class="p">)</span>
+                <span class="n">parameters</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">parameter</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;0&quot;</span> <span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="n">parameter</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;.&quot;</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">parameter</span><span class="p">)</span>
+
+            <span class="n">definition</span> <span class="o">=</span> <span class="n">gate</span><span class="o">.</span><span class="n">definition</span><span class="p">(</span><span class="n">return_string</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">definition</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">definitions</span><span class="p">:</span>
+                <span class="n">definitions</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">definition</span><span class="p">)</span>
+
+            <span class="n">exponent</span> <span class="o">=</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">gate</span><span class="o">.</span><span class="n">exponent</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">gate</span><span class="o">.</span><span class="n">exponent</span>
+            <span class="n">exponent</span> <span class="o">=</span> <span class="n">symbolize_expression</span><span class="p">(</span><span class="n">exponent</span><span class="p">,</span> <span class="n">gate</span><span class="o">.</span><span class="n">symbols_list</span><span class="p">)</span>
+            <span class="n">exponentiate</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="k">if</span> <span class="n">exponent</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="n">exponentiate</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="k">if</span> <span class="n">dtype</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">try</span><span class="p">:</span>
+                        <span class="n">exponent_cast</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">exponent</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+                    <span class="k">except</span><span class="p">:</span>
+                        <span class="k">pass</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">exponent</span> <span class="o">=</span> <span class="n">exponent_cast</span>
+
+                <span class="c1"># For now, disable exponent from being complex as none of the supported gates take such types.</span>
+                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">exponent</span><span class="p">,</span> <span class="nb">complex</span><span class="p">):</span>
+                    <span class="n">exponent</span> <span class="o">=</span> <span class="n">exponent</span><span class="o">.</span><span class="n">real</span>
+
+            <span class="n">exponent</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">exponent</span><span class="p">)</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">&quot;0&quot;</span><span class="p">)</span> <span class="k">if</span> <span class="s2">&quot;.&quot;</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">exponent</span><span class="p">)</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">exponent</span><span class="p">)</span>
+            <span class="n">exponent</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">exponent</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;0&quot;</span> <span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="n">exponent</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;.&quot;</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">exponent</span><span class="p">)</span>
+
+            <span class="n">coefficient</span> <span class="o">=</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">gate</span><span class="o">.</span><span class="n">coefficient</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">gate</span><span class="o">.</span><span class="n">coefficient</span>
+            <span class="n">coefficient</span> <span class="o">=</span> <span class="n">symbolize_expression</span><span class="p">(</span><span class="n">coefficient</span><span class="p">,</span> <span class="n">gate</span><span class="o">.</span><span class="n">symbols_list</span><span class="p">)</span>
+            <span class="n">global_phase</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="k">if</span> <span class="n">coefficient</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="n">coefficient</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">arg</span><span class="p">(</span><span class="n">coefficient</span><span class="p">)</span>
+                <span class="n">global_phase</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="n">coefficient_cast</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">coefficient</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+                <span class="k">except</span><span class="p">:</span>
+                    <span class="k">pass</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">coefficient</span> <span class="o">=</span> <span class="n">coefficient_cast</span>
+
+                <span class="c1"># For now, disable coefficient from being complex as none of the supported gates take such types.</span>
+                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">coefficient</span><span class="p">,</span> <span class="nb">complex</span><span class="p">):</span>
+                    <span class="n">coefficient</span> <span class="o">=</span> <span class="n">coefficient</span><span class="o">.</span><span class="n">real</span>
+
+            <span class="n">coefficient</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">coefficient</span><span class="p">)</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">&quot;0&quot;</span><span class="p">)</span> <span class="k">if</span> <span class="s2">&quot;.&quot;</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">coefficient</span><span class="p">)</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">coefficient</span><span class="p">)</span>
+            <span class="n">coefficient</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">coefficient</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;0&quot;</span> <span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="n">coefficient</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;.&quot;</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">coefficient</span><span class="p">)</span>
+
+            <span class="n">instructions</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">gate</span><span class="p">,</span> <span class="n">Measurement</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">gate</span><span class="o">.</span><span class="n">controls</span><span class="p">)</span> <span class="o">*</span> <span class="s2">&quot;ctrl @ &quot;</span>
+                <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">gate</span><span class="o">.</span><span class="n">anticontrols</span><span class="p">)</span> <span class="o">*</span> <span class="s2">&quot;negctrl @ &quot;</span>
+                <span class="o">+</span> <span class="n">gate</span><span class="o">.</span><span class="n">conjugation</span> <span class="o">*</span> <span class="s2">&quot;inv @ &quot;</span>
+                <span class="o">+</span> <span class="n">exponentiate</span> <span class="o">*</span> <span class="sa">f</span><span class="s2">&quot;pow(</span><span class="si">{</span><span class="n">exponent</span><span class="si">}</span><span class="s2">) @ &quot;</span><span class="p">)</span>
+                <span class="o">+</span> <span class="p">(</span>
+                    <span class="nb">len</span><span class="p">(</span><span class="n">gate</span><span class="o">.</span><span class="n">targets</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">gate</span><span class="o">.</span><span class="n">UNIPARTITE</span> <span class="ow">is</span> <span class="kc">True</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">gate</span><span class="p">,</span> <span class="n">Fourier</span><span class="p">)</span>
+                    <span class="k">else</span> <span class="mi">1</span>
+                <span class="p">)</span>
+                <span class="o">*</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">gate</span><span class="o">.</span><span class="n">qasm</span><span class="si">}</span><span class="s2">&quot;</span>
+                <span class="o">+</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">parameters</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">gate</span><span class="o">.</span><span class="n">parametrized</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">)</span>
+                <span class="o">*</span> <span class="sa">f</span><span class="s2">&quot;(</span><span class="si">{</span><span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">parameters</span><span class="p">)</span><span class="si">}</span><span class="s2">)&quot;</span>
+                <span class="o">+</span> <span class="s2">&quot; &quot;</span>
+                <span class="o">+</span> <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+                    <span class="p">[</span>
+                        <span class="sa">f</span><span class="s2">&quot;q[</span><span class="si">{</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">num_systems_shift</span><span class="p">[</span><span class="n">index</span><span class="p">]</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">GateStack</span><span class="p">)</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="si">}</span><span class="s2">]&quot;</span>
+                        <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">gate</span><span class="o">.</span><span class="n">controls</span> <span class="o">+</span> <span class="n">gate</span><span class="o">.</span><span class="n">anticontrols</span> <span class="o">+</span> <span class="n">gate</span><span class="o">.</span><span class="n">targets</span>
+                    <span class="p">]</span>
+                <span class="p">)</span>
+                <span class="o">+</span> <span class="s2">&quot;;&quot;</span>
+                <span class="o">+</span> <span class="n">global_phase</span> <span class="o">*</span> <span class="sa">f</span><span class="s2">&quot; gphase(</span><span class="si">{</span><span class="n">coefficient</span><span class="si">}</span><span class="s2">);&quot;</span>
+            <span class="p">)</span>
+            <span class="c1"># Not needed anymore.</span>
+            <span class="c1"># if isinstance(gate, Unitary) and len(gate.targets) == 1:</span>
+            <span class="c1">#     instructions[-1] += f&quot; gphase({gphase});&quot;</span>
+
+        <span class="n">compiled</span> <span class="o">=</span> <span class="n">definitions</span> <span class="o">+</span> <span class="n">instructions</span>
+        <span class="n">compiled</span> <span class="o">=</span> <span class="p">[</span><span class="n">line</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">compiled</span> <span class="k">if</span> <span class="n">line</span> <span class="o">!=</span> <span class="s2">&quot;&quot;</span><span class="p">]</span>
+        <span class="n">compiled</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">compiled</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">return_string</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">compiled</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">compiled</span><span class="p">)</span></div>
 </div>
 
 
@@ -1550,11 +1962,11 @@
 
 <span class="sd">    .. math::</span>
 
-<span class="sd">       \\Unitary(\\theta,\\phi,\\lambda) =</span>
-<span class="sd">           \\begin{bmatrix} \\cos(\\theta/2) &amp; -\\e^{\\eye\\lambda}\\sin(\\theta/2) \\\\</span>
-<span class="sd">           \\e^{\\eye\\phi}\\sin(\\theta/2) &amp; \\e^{\\eye(\\phi + \\lambda)}\\cos(\\theta/2) \\end{bmatrix},</span>
+<span class="sd">       \\Unitary(\\theta,\\phi,\\lambda) = \\frac{1}{2}</span>
+<span class="sd">           \\begin{bmatrix} 1 + \\e^{\\eye\\theta} &amp; -\\eye\\e^{\\eye\\lambda}(1 - \\e^{\\eye\\theta}) \\\\</span>
+<span class="sd">           \\eye\\e^{\\eye\\phi}(1 - \\e^{\\eye\\theta}) &amp; \\e^{\\eye(\\phi + \\lambda)}(1 + \\e^{\\eye\\theta}) \\end{bmatrix},</span>
 
-<span class="sd">    where the *parameters* (:python:`parameters`) :math:`\\theta, \\phi, \\lambda \\in \\Reals` can be interpreted as angles. Note that this form is :math:`2\\pi`-periodic in each of its three parameters, and specifies any element of :math:`\\GroupUnitary(2)` (up to a global phase).</span>
+<span class="sd">    where the three parameters :math:`\\theta, \\phi, \\lambda \\in \\Reals` can be interpreted as *angles* (:python:`angles`). This parametrization constitutes the chosen representation for Qhronology&#39;s implementation of the unitary gate. Note that this form, which is :math:`2\\pi`-periodic in all three parameters, specifies any element of :math:`\\GroupUnitary(2)` up to a global phase (and so is in fact a general representation of :math:`\\GroupSpecialUnitary(2)`).</span>
 
 <span class="sd">    This is fundamentally a single-system gate, and so a copy is placed on each of the subsystems corresponding to the indices in the :python:`targets` property.</span>
 
@@ -1574,19 +1986,22 @@
 <span class="sd">    This means that the constructor does not take :python:`dim` as an argument, nor can the associated property be set.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
+    <span class="n">UNIPARTITE</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">PARAMETRIZED</span> <span class="o">=</span> <span class="kc">True</span>
     <span class="n">INVOLUTORY</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="n">DIM</span> <span class="o">=</span> <span class="mi">2</span>
+    <span class="n">QASM</span> <span class="o">=</span> <span class="s2">&quot;U&quot;</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="o">*</span><span class="n">args</span><span class="p">,</span>
-        <span class="n">parameters</span><span class="p">:</span> <span class="p">(</span>
+        <span class="n">angles</span><span class="p">:</span> <span class="p">(</span>
             <span class="nb">tuple</span><span class="p">[</span><span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span> <span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span> <span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span>
         <span class="p">)</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
     <span class="p">):</span>
-        <span class="n">parameters</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="k">if</span> <span class="n">parameters</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">parameters</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">parameters</span> <span class="o">=</span> <span class="n">parameters</span>
+        <span class="n">angles</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="k">if</span> <span class="n">angles</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">angles</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">angles</span> <span class="o">=</span> <span class="n">angles</span>
         <span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span> <span class="o">=</span> <span class="n">default_arguments</span><span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">,</span> <span class="n">QuantumGate</span><span class="p">,</span> <span class="p">[(</span><span class="s2">&quot;label&quot;</span><span class="p">,</span> <span class="s2">&quot;U&quot;</span><span class="p">)])</span>
         <span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span> <span class="o">=</span> <span class="n">fix_arguments</span><span class="p">(</span>
             <span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">,</span> <span class="n">QuantumGate</span><span class="p">,</span> <span class="p">[(</span><span class="s2">&quot;dim&quot;</span><span class="p">,</span> <span class="n">Unitary</span><span class="o">.</span><span class="n">DIM</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;spec&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)]</span>
@@ -1602,15 +2017,37 @@
         <span class="k">pass</span>
 
     <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">parameters</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span> <span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span> <span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;The 3-tuple of parameter values.&quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parameters</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">qasm</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">Unitary</span><span class="o">.</span><span class="n">QASM</span>
+
+    <span class="nd">@qasm</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">qasm</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">qasm</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="k">pass</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">angles</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;The 3-tuple of angles.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_angles</span>
+
+    <span class="nd">@angles</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">angles</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">angles</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">]</span>
+    <span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_angles</span> <span class="o">=</span> <span class="n">angles</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parameters</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">]:</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="n">symbolize_expression</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">angles</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">symbols_list</span><span class="p">),</span>
+            <span class="n">symbolize_expression</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">angles</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">symbols_list</span><span class="p">),</span>
+            <span class="n">symbolize_expression</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">angles</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">symbols_list</span><span class="p">),</span>
+        <span class="p">)</span>
 
     <span class="nd">@parameters</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">parameters</span><span class="p">(</span>
-        <span class="bp">self</span><span class="p">,</span> <span class="n">parameters</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span> <span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span> <span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">]</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">parameters</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">]</span>
     <span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_parameters</span> <span class="o">=</span> <span class="n">parameters</span>
+        <span class="k">pass</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">matrix</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -1626,18 +2063,18 @@
         <span class="n">operator</span> <span class="o">=</span> <span class="n">generate_identity</span><span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">,</span> <span class="n">numerical</span><span class="o">=</span><span class="n">numerical</span><span class="p">,</span> <span class="n">array</span><span class="o">=</span><span class="n">array_intermediate</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span>
         <span class="p">)</span>
-        <span class="n">param_theta</span> <span class="o">=</span> <span class="n">symbolize_expression</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">symbols_list</span><span class="p">)</span>
-        <span class="n">param_phi</span> <span class="o">=</span> <span class="n">symbolize_expression</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">symbols_list</span><span class="p">)</span>
-        <span class="n">param_lambda</span> <span class="o">=</span> <span class="n">symbolize_expression</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">symbols_list</span><span class="p">)</span>
-        <span class="n">operator</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">(</span>
+        <span class="n">angle_theta</span> <span class="o">=</span> <span class="n">symbolize_expression</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">angles</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">symbols_list</span><span class="p">)</span>
+        <span class="n">angle_phi</span> <span class="o">=</span> <span class="n">symbolize_expression</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">angles</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">symbols_list</span><span class="p">)</span>
+        <span class="n">angle_lambda</span> <span class="o">=</span> <span class="n">symbolize_expression</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">angles</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">symbols_list</span><span class="p">)</span>
+        <span class="n">operator</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Rational</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">(</span>
             <span class="p">[</span>
                 <span class="p">[</span>
-                    <span class="n">sp</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">param_theta</span> <span class="o">/</span> <span class="mi">2</span><span class="p">),</span>
-                    <span class="o">-</span><span class="n">sp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">I</span> <span class="o">*</span> <span class="n">param_lambda</span><span class="p">)</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">param_theta</span> <span class="o">/</span> <span class="mi">2</span><span class="p">),</span>
+                    <span class="mi">1</span> <span class="o">+</span> <span class="n">sp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">I</span> <span class="o">*</span> <span class="n">angle_theta</span><span class="p">),</span>
+                    <span class="o">-</span><span class="n">sp</span><span class="o">.</span><span class="n">I</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">I</span> <span class="o">*</span> <span class="n">angle_lambda</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">sp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">I</span> <span class="o">*</span> <span class="n">angle_theta</span><span class="p">)),</span>
                 <span class="p">],</span>
                 <span class="p">[</span>
-                    <span class="n">sp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">I</span> <span class="o">*</span> <span class="n">param_phi</span><span class="p">)</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">param_theta</span> <span class="o">/</span> <span class="mi">2</span><span class="p">),</span>
-                    <span class="n">sp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">I</span> <span class="o">*</span> <span class="p">(</span><span class="n">param_phi</span> <span class="o">+</span> <span class="n">param_lambda</span><span class="p">))</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">param_theta</span> <span class="o">/</span> <span class="mi">2</span><span class="p">),</span>
+                    <span class="n">sp</span><span class="o">.</span><span class="n">I</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">I</span> <span class="o">*</span> <span class="n">angle_phi</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">sp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">I</span> <span class="o">*</span> <span class="n">angle_theta</span><span class="p">)),</span>
+                    <span class="n">sp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">I</span> <span class="o">*</span> <span class="p">(</span><span class="n">angle_phi</span> <span class="o">+</span> <span class="n">angle_lambda</span><span class="p">))</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">sp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">I</span> <span class="o">*</span> <span class="n">angle_theta</span><span class="p">)),</span>
                 <span class="p">],</span>
             <span class="p">]</span>
         <span class="p">)</span>
@@ -1700,6 +2137,8 @@
 <span class="sd">    This means that the constructor does not take :python:`dim` as an argument, nor can the associated property be set.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
+    <span class="n">UNIPARTITE</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">PARAMETRIZED</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="n">INVOLUTORY</span> <span class="o">=</span> <span class="kc">True</span>
     <span class="n">DIM</span> <span class="o">=</span> <span class="mi">2</span>
     <span class="n">MATRICES</span> <span class="o">=</span> <span class="p">{</span>
@@ -1709,6 +2148,7 @@
         <span class="mi">3</span><span class="p">:</span> <span class="n">sp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]]),</span>
     <span class="p">}</span>
     <span class="n">LABELS</span> <span class="o">=</span> <span class="p">{</span><span class="mi">0</span><span class="p">:</span> <span class="s2">&quot;I&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span> <span class="s2">&quot;X&quot;</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span> <span class="s2">&quot;Y&quot;</span><span class="p">,</span> <span class="mi">3</span><span class="p">:</span> <span class="s2">&quot;Z&quot;</span><span class="p">}</span>
+    <span class="n">QASM</span> <span class="o">=</span> <span class="p">{</span><span class="mi">0</span><span class="p">:</span> <span class="s2">&quot;id&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span> <span class="s2">&quot;x&quot;</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span> <span class="s2">&quot;y&quot;</span><span class="p">,</span> <span class="mi">3</span><span class="p">:</span> <span class="s2">&quot;z&quot;</span><span class="p">}</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">index</span>
@@ -1726,6 +2166,14 @@
 
     <span class="nd">@dim</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">dim</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dim</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+        <span class="k">pass</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">qasm</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">Pauli</span><span class="o">.</span><span class="n">QASM</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">index</span><span class="p">]</span>
+
+    <span class="nd">@qasm</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">qasm</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">qasm</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
         <span class="k">pass</span>
 
     <span class="nd">@property</span>
@@ -1839,6 +2287,8 @@
 <span class="sd">    This means that the constructor does not take :python:`dim` as an argument, nor can the associated property be set.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
+    <span class="n">UNIPARTITE</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">PARAMETRIZED</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="n">INVOLUTORY</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="n">DIM</span> <span class="o">=</span> <span class="mi">3</span>
     <span class="n">MATRICES</span> <span class="o">=</span> <span class="p">{</span>
@@ -1863,6 +2313,7 @@
         <span class="mi">7</span><span class="p">:</span> <span class="s2">&quot;λ_7&quot;</span><span class="p">,</span>
         <span class="mi">8</span><span class="p">:</span> <span class="s2">&quot;λ_8&quot;</span><span class="p">,</span>
     <span class="p">}</span>
+    <span class="n">QASM</span> <span class="o">=</span> <span class="s2">&quot;?&quot;</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">index</span>
@@ -1880,6 +2331,14 @@
 
     <span class="nd">@dim</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">dim</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dim</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+        <span class="k">pass</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">qasm</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">GellMann</span><span class="o">.</span><span class="n">QASM</span>
+
+    <span class="nd">@qasm</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">qasm</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">qasm</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
         <span class="k">pass</span>
 
     <span class="nd">@property</span>
@@ -1941,7 +2400,7 @@
 <span class="sd">               0 &amp; \\e^{\\eye\\theta/2} \\end{bmatrix}.</span>
 <span class="sd">       \\end{aligned}</span>
 
-<span class="sd">    Indexed by :math:`i` (:python:`index`), each matrix in this set is parameterized by the *rotation angle* (:python:`angle`) :math:`\\theta \\in \\Reals`.</span>
+<span class="sd">    Indexed by :math:`i` (:python:`index`), each matrix in this set is parametrized by the *rotation angle* (:python:`angle`) :math:`\\theta \\in \\Reals`.</span>
 
 <span class="sd">    These are fundamentally single-system gates, and so a copy of the specified gate is placed on each of the subsystems corresponding to the indices in the :python:`targets` property.</span>
 
@@ -1973,8 +2432,11 @@
 <span class="sd">    This means that the constructor does not take :python:`dim` as an argument, nor can the associated property be set.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
+    <span class="n">UNIPARTITE</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">PARAMETRIZED</span> <span class="o">=</span> <span class="kc">True</span>
     <span class="n">INVOLUTORY</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="n">DIM</span> <span class="o">=</span> <span class="mi">2</span>
+    <span class="n">QASM</span> <span class="o">=</span> <span class="p">{</span><span class="mi">1</span><span class="p">:</span> <span class="s2">&quot;rx&quot;</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span> <span class="s2">&quot;ry&quot;</span><span class="p">,</span> <span class="mi">3</span><span class="p">:</span> <span class="s2">&quot;rz&quot;</span><span class="p">}</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="n">axis</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">angle</span><span class="p">:</span> <span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span>
@@ -1997,6 +2459,14 @@
         <span class="k">pass</span>
 
     <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">qasm</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">Rotation</span><span class="o">.</span><span class="n">QASM</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">axis</span><span class="p">]</span>
+
+    <span class="nd">@qasm</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">qasm</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">qasm</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="k">pass</span>
+
+    <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">axis</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;The index corresponding to the axis of the desired rotation matrix.&quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_axis</span>
@@ -2013,6 +2483,16 @@
     <span class="nd">@angle</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">angle</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">angle</span><span class="p">:</span> <span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_angle</span> <span class="o">=</span> <span class="n">angle</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parameters</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">]:</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">symbolize_expression</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">angle</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">symbols_list</span><span class="p">),</span> <span class="p">)</span>
+
+    <span class="nd">@parameters</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parameters</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">parameters</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">]</span>
+    <span class="p">):</span>
+        <span class="k">pass</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">matrix</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -2071,23 +2551,23 @@
 
 <span class="sd">    This is built upon the :py:class:`~qhronology.quantum.gates.QuantumGate` class, and so inherits all of its attributes, properties, and methods.</span>
 
-<span class="sd">    Phase gates correspond to *phase operators* :math:`\\Phase`, which, in :math:`\\Dimension` dimensions, can be represented by :math:`\\Dimension \\times \\Dimension` diagonal matrices of the form</span>
+<span class="sd">    Phase gates correspond to *phase operators* :math:`\\Phase`, which in :math:`\\Dimension` dimensions can be represented by :math:`\\Dimension \\times \\Dimension` diagonal matrices of the form</span>
 
 <span class="sd">    .. math::</span>
 
 <span class="sd">       \\begin{aligned}</span>
-<span class="sd">           \\Phase(\\omega) &amp;= \\sum\\limits_{k=0}^{\\Dimension - 1} \\omega^k \\ket{k}\\bra{k} \\\\</span>
+<span class="sd">           \\Phase(\\omega) &amp;= \\sum\\limits_{k=0}^{\\Dimension - 1} \\e^{\\eye \\omega k} \\ket{k}\\bra{k} \\\\</span>
 <span class="sd">           &amp;=</span>
 <span class="sd">           \\begin{bmatrix}</span>
 <span class="sd">               1 &amp; 0 &amp; 0 &amp; \\ldots &amp; 0 \\\\</span>
-<span class="sd">               0 &amp; \\omega &amp; 0 &amp; \\ldots &amp; 0 \\\\</span>
-<span class="sd">               0 &amp; 0 &amp; \\omega^2 &amp; \\ldots &amp; 0 \\\\</span>
+<span class="sd">               0 &amp; \\e^{\\eye \\omega} &amp; 0 &amp; \\ldots &amp; 0 \\\\</span>
+<span class="sd">               0 &amp; 0 &amp; \\e^{2 \\eye \\omega} &amp; \\ldots &amp; 0 \\\\</span>
 <span class="sd">               \\vdots &amp; \\vdots &amp; \\vdots &amp; \\ddots &amp; \\vdots \\\\</span>
-<span class="sd">               0 &amp; 0 &amp; 0 &amp; \\ldots &amp; \\omega^{\\Dimension - 1}</span>
+<span class="sd">               0 &amp; 0 &amp; 0 &amp; \\ldots &amp; \\e^{(\\Dimension - 1) \\eye \\omega}</span>
 <span class="sd">           \\end{bmatrix}</span>
 <span class="sd">       \\end{aligned}</span>
 
-<span class="sd">    where :math:`\\omega \\in \\Complexes` is the *phase* parameter (:python:`phase`).</span>
+<span class="sd">    where :math:`\\omega \\in \\Reals` is the *phase* parameter (:python:`phase`).</span>
 
 <span class="sd">    This is fundamentally a single-system gate, and so a copy is placed on each of the subsystems corresponding to the indices in the :python:`targets` property.</span>
 
@@ -2097,12 +2577,15 @@
 <span class="sd">        Positional arguments, passed directly to the constructor :python:`__init__` of the superclass :py:class:`~qhronology.quantum.gates.QuantumGate`.</span>
 <span class="sd">    phase : num | expr | str</span>
 <span class="sd">        The phase parameter.</span>
-<span class="sd">        Defaults to the unit root given by :python:`sp.exp(2 * sp.pi * sp.I / self.dim)`.</span>
+<span class="sd">        Defaults to :python:`2 * sp.pi / self.dim`.</span>
 <span class="sd">    **kwargs</span>
 <span class="sd">        Arbitrary keyword arguments, passed directly to the constructor :python:`__init__` of the superclass :py:class:`~qhronology.quantum.gates.QuantumGate`.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
+    <span class="n">UNIPARTITE</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">PARAMETRIZED</span> <span class="o">=</span> <span class="kc">True</span>
     <span class="n">INVOLUTORY</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">QASM</span> <span class="o">=</span> <span class="s2">&quot;p&quot;</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -2113,8 +2596,36 @@
         <span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span> <span class="o">=</span> <span class="n">default_arguments</span><span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">,</span> <span class="n">QuantumGate</span><span class="p">,</span> <span class="p">[(</span><span class="s2">&quot;label&quot;</span><span class="p">,</span> <span class="s2">&quot;P&quot;</span><span class="p">)])</span>
         <span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span> <span class="o">=</span> <span class="n">fix_arguments</span><span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">,</span> <span class="n">QuantumGate</span><span class="p">,</span> <span class="p">[(</span><span class="s2">&quot;spec&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)])</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-        <span class="n">phase</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">I</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">)</span> <span class="k">if</span> <span class="n">phase</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">phase</span>
+        <span class="n">phase</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">dim</span> <span class="k">if</span> <span class="n">phase</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">phase</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">phase</span> <span class="o">=</span> <span class="n">phase</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">qasm</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="n">phase</span> <span class="o">=</span> <span class="n">symbolize_expression</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">phase</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">symbols_list</span><span class="p">)</span>
+        <span class="n">qasm</span> <span class="o">=</span> <span class="n">Phase</span><span class="o">.</span><span class="n">QASM</span>
+        <span class="k">if</span> <span class="n">phase</span> <span class="o">==</span> <span class="n">sp</span><span class="o">.</span><span class="n">pi</span><span class="p">:</span>
+            <span class="n">qasm</span> <span class="o">=</span> <span class="s2">&quot;z&quot;</span>
+        <span class="k">if</span> <span class="n">phase</span> <span class="o">==</span> <span class="n">sp</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="n">qasm</span> <span class="o">=</span> <span class="s2">&quot;s&quot;</span>
+        <span class="k">if</span> <span class="n">phase</span> <span class="o">==</span> <span class="n">sp</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">4</span><span class="p">:</span>
+            <span class="n">qasm</span> <span class="o">=</span> <span class="s2">&quot;t&quot;</span>
+        <span class="k">return</span> <span class="n">qasm</span>
+
+    <span class="nd">@qasm</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">qasm</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">qasm</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="k">pass</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parametrized</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="n">parametrized</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">PARAMETRIZED</span>
+        <span class="n">phase</span> <span class="o">=</span> <span class="n">symbolize_expression</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">phase</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">symbols_list</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">phase</span> <span class="ow">in</span> <span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">4</span><span class="p">):</span>
+            <span class="n">parametrized</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">return</span> <span class="n">parametrized</span>
+
+    <span class="nd">@parametrized</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parametrized</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parametrized</span><span class="p">:</span> <span class="nb">bool</span><span class="p">):</span>
+        <span class="k">pass</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">phase</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">:</span>
@@ -2124,6 +2635,16 @@
     <span class="nd">@phase</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">phase</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">phase</span><span class="p">:</span> <span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_phase</span> <span class="o">=</span> <span class="n">phase</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parameters</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">]:</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">symbolize_expression</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">phase</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">symbols_list</span><span class="p">),</span> <span class="p">)</span>
+
+    <span class="nd">@parameters</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parameters</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">parameters</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">]</span>
+    <span class="p">):</span>
+        <span class="k">pass</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">matrix</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -2142,13 +2663,24 @@
         <span class="n">identity</span> <span class="o">=</span> <span class="n">generate_identity</span><span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">,</span> <span class="n">numerical</span><span class="o">=</span><span class="n">numerical</span><span class="p">,</span> <span class="n">array</span><span class="o">=</span><span class="n">array_intermediate</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span>
         <span class="p">)</span>
-        <span class="n">phase</span> <span class="o">=</span> <span class="n">to_numerical</span><span class="p">(</span>
-            <span class="n">symbolize_expression</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">phase</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">symbols_list</span><span class="p">),</span> <span class="n">numerical</span><span class="o">=</span><span class="n">numerical</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span>
+        <span class="n">phase</span> <span class="o">=</span> <span class="n">symbolize_expression</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">phase</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">symbols_list</span><span class="p">)</span>
+        <span class="n">exponential</span> <span class="o">=</span> <span class="n">to_numerical</span><span class="p">(</span>
+            <span class="n">sp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">phase</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">I</span><span class="p">),</span> <span class="n">numerical</span><span class="o">=</span><span class="n">numerical</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span>
         <span class="p">)</span>
         <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">):</span>
-            <span class="n">operator</span> <span class="o">=</span> <span class="n">operator</span> <span class="o">+</span> <span class="n">phase</span><span class="o">**</span><span class="n">k</span> <span class="o">*</span> <span class="n">ket</span><span class="p">(</span>
-                <span class="n">k</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">,</span> <span class="n">numerical</span><span class="o">=</span><span class="n">numerical</span><span class="p">,</span> <span class="n">array</span><span class="o">=</span><span class="n">array_intermediate</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span>
-            <span class="p">)</span> <span class="o">*</span> <span class="n">bra</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">,</span> <span class="n">numerical</span><span class="o">=</span><span class="n">numerical</span><span class="p">,</span> <span class="n">array</span><span class="o">=</span><span class="n">array_intermediate</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+            <span class="n">operator</span> <span class="o">=</span> <span class="n">operator</span> <span class="o">+</span> <span class="n">exponential</span><span class="o">**</span><span class="n">k</span> <span class="o">*</span> <span class="n">ket</span><span class="p">(</span>
+                <span class="n">k</span><span class="p">,</span>
+                <span class="n">dim</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">,</span>
+                <span class="n">numerical</span><span class="o">=</span><span class="n">numerical</span><span class="p">,</span>
+                <span class="n">array</span><span class="o">=</span><span class="n">array_intermediate</span><span class="p">,</span>
+                <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">,</span>
+            <span class="p">)</span> <span class="o">*</span> <span class="n">bra</span><span class="p">(</span>
+                <span class="n">k</span><span class="p">,</span>
+                <span class="n">dim</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">,</span>
+                <span class="n">numerical</span><span class="o">=</span><span class="n">numerical</span><span class="p">,</span>
+                <span class="n">array</span><span class="o">=</span><span class="n">array_intermediate</span><span class="p">,</span>
+                <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">,</span>
+            <span class="p">)</span>
         <span class="n">targets_compliment</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">systems</span><span class="p">)</span> <span class="o">^</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">targets</span><span class="p">))</span>
         <span class="n">ordered</span> <span class="o">=</span> <span class="n">arrange</span><span class="p">([</span><span class="n">targets_compliment</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">targets</span><span class="p">],</span> <span class="p">[</span><span class="n">identity</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="n">operator</span><span class="p">])</span>
         <span class="n">matrix</span> <span class="o">=</span> <span class="n">tensor_product</span><span class="p">(</span><span class="o">*</span><span class="n">ordered</span><span class="p">)</span>
@@ -2166,7 +2698,7 @@
 
 <span class="sd">    This is built upon the :py:class:`~qhronology.quantum.gates.QuantumGate` class, and so inherits all of its attributes, properties, and methods.</span>
 
-<span class="sd">    Diagonal gates correspond to *diagonal operators* :math:`\\Diagonal`, which, in :math:`\\Dimension` dimensions, can be represented by :math:`\\Dimension \\times \\Dimension` diagonal matrices of the form</span>
+<span class="sd">    Diagonal gates correspond to *diagonal operators* :math:`\\Diagonal`, which in :math:`\\Dimension` dimensions can be represented by :math:`\\Dimension \\times \\Dimension` diagonal matrices of the form</span>
 
 <span class="sd">    .. math::</span>
 
@@ -2204,7 +2736,10 @@
 <span class="sd">    Basis elements that are unspecified in the :python:`entries` argument all have a corresponding matrix element of :python:`1`, regardless of the value of :python:`exponentiation`.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
+    <span class="n">UNIPARTITE</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">PARAMETRIZED</span> <span class="o">=</span> <span class="kc">True</span>
     <span class="n">INVOLUTORY</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">QASM</span> <span class="o">=</span> <span class="s2">&quot;?&quot;</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -2219,6 +2754,14 @@
         <span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span> <span class="o">=</span> <span class="n">default_arguments</span><span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">,</span> <span class="n">QuantumGate</span><span class="p">,</span> <span class="p">[(</span><span class="s2">&quot;label&quot;</span><span class="p">,</span> <span class="s2">&quot;D&quot;</span><span class="p">)])</span>
         <span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span> <span class="o">=</span> <span class="n">fix_arguments</span><span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">,</span> <span class="n">QuantumGate</span><span class="p">,</span> <span class="p">[(</span><span class="s2">&quot;spec&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)])</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">qasm</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">Diagonal</span><span class="o">.</span><span class="n">QASM</span>
+
+    <span class="nd">@qasm</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">qasm</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">qasm</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="k">pass</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">entries</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">]:</span>
@@ -2304,7 +2847,10 @@
 <span class="sd">        Arbitrary keyword arguments, passed directly to the constructor :python:`__init__` of the superclass :py:class:`~qhronology.quantum.gates.QuantumGate`.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
+    <span class="n">UNIPARTITE</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">PARAMETRIZED</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="n">INVOLUTORY</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">QASM</span> <span class="o">=</span> <span class="s2">&quot;swap&quot;</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
         <span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span> <span class="o">=</span> <span class="n">default_arguments</span><span class="p">(</span>
@@ -2316,6 +2862,14 @@
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
 <span class="w">                </span><span class="sd">&quot;&quot;&quot;A `targets` list of exactly two (2) system indices must be provided.&quot;&quot;&quot;</span>
             <span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">qasm</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">Swap</span><span class="o">.</span><span class="n">QASM</span>
+
+    <span class="nd">@qasm</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">qasm</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">qasm</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="k">pass</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">matrix</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -2346,7 +2900,18 @@
             <span class="n">matrix</span> <span class="o">=</span> <span class="n">matrix</span> <span class="o">+</span> <span class="n">ket</span><span class="p">(</span>
                 <span class="n">permuted</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">,</span> <span class="n">numerical</span><span class="o">=</span><span class="n">numerical</span><span class="p">,</span> <span class="n">array</span><span class="o">=</span><span class="n">array_intermediate</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span>
             <span class="p">)</span> <span class="o">*</span> <span class="n">bra</span><span class="p">(</span><span class="n">level</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">,</span> <span class="n">numerical</span><span class="o">=</span><span class="n">numerical</span><span class="p">,</span> <span class="n">array</span><span class="o">=</span><span class="n">array_intermediate</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">cast</span><span class="p">(</span><span class="n">matrix</span><span class="p">,</span> <span class="n">numerical</span><span class="o">=</span><span class="n">numerical</span><span class="p">,</span> <span class="n">array</span><span class="o">=</span><span class="n">array</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">cast</span><span class="p">(</span><span class="n">matrix</span><span class="p">,</span> <span class="n">numerical</span><span class="o">=</span><span class="n">numerical</span><span class="p">,</span> <span class="n">array</span><span class="o">=</span><span class="n">array</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">definition</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">return_string</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span> <span class="o">|</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="n">return_string</span> <span class="o">=</span> <span class="kc">False</span> <span class="k">if</span> <span class="n">return_string</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">return_string</span>
+
+        <span class="k">if</span> <span class="n">return_string</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">&quot;&quot;</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">)</span></div>
 
 
 
@@ -2382,7 +2947,10 @@
 <span class="sd">        Arbitrary keyword arguments, passed directly to the constructor :python:`__init__` of the superclass :py:class:`~qhronology.quantum.gates.QuantumGate`.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
+    <span class="n">UNIPARTITE</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">PARAMETRIZED</span> <span class="o">=</span> <span class="kc">True</span>
     <span class="n">INVOLUTORY</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">QASM</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;odd&quot;</span><span class="p">:</span> <span class="s2">&quot;x&quot;</span><span class="p">,</span> <span class="s2">&quot;even&quot;</span><span class="p">:</span> <span class="s2">&quot;id&quot;</span><span class="p">}</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="n">shift</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
         <span class="n">shift</span> <span class="o">=</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">shift</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">shift</span>
@@ -2392,6 +2960,14 @@
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
     <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">qasm</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">Summation</span><span class="o">.</span><span class="n">QASM</span><span class="p">[</span><span class="s2">&quot;even&quot;</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">shift</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="s2">&quot;odd&quot;</span><span class="p">]</span>
+
+    <span class="nd">@qasm</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">qasm</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">qasm</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="k">pass</span>
+
+    <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">shift</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;The shift parameter.&quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_shift</span>
@@ -2399,6 +2975,16 @@
     <span class="nd">@shift</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">shift</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">shift</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_shift</span> <span class="o">=</span> <span class="n">shift</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parameters</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">]:</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">symbolize_expression</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">shift</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">symbols_list</span><span class="p">),</span> <span class="p">)</span>
+
+    <span class="nd">@parameters</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parameters</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">parameters</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">]</span>
+    <span class="p">):</span>
+        <span class="k">pass</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">matrix</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -2468,9 +3054,12 @@
 <span class="sd">    This means that the constructor does not take :python:`dim` as an argument, nor can the associated property be set.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
+    <span class="n">UNIPARTITE</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">PARAMETRIZED</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="n">INVOLUTORY</span> <span class="o">=</span> <span class="kc">True</span>
     <span class="n">DIM</span> <span class="o">=</span> <span class="mi">2</span>
     <span class="n">SHIFT</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">QASM</span> <span class="o">=</span> <span class="s2">&quot;x&quot;</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
         <span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span> <span class="o">=</span> <span class="n">default_arguments</span><span class="p">(</span>
@@ -2487,6 +3076,14 @@
 
     <span class="nd">@dim</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">dim</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dim</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+        <span class="k">pass</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">qasm</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">Not</span><span class="o">.</span><span class="n">QASM</span>
+
+    <span class="nd">@qasm</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">qasm</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">qasm</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
         <span class="k">pass</span>
 
     <span class="nd">@property</span>
@@ -2547,12 +3144,23 @@
 <span class="sd">        Arbitrary keyword arguments, passed directly to the constructor :python:`__init__` of the superclass :py:class:`~qhronology.quantum.gates.QuantumGate`.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
+    <span class="n">UNIPARTITE</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">PARAMETRIZED</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="n">INVOLUTORY</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">QASM</span> <span class="o">=</span> <span class="s2">&quot;h&quot;</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
         <span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span> <span class="o">=</span> <span class="n">default_arguments</span><span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">,</span> <span class="n">QuantumGate</span><span class="p">,</span> <span class="p">[(</span><span class="s2">&quot;label&quot;</span><span class="p">,</span> <span class="s2">&quot;H&quot;</span><span class="p">)])</span>
         <span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span> <span class="o">=</span> <span class="n">fix_arguments</span><span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">,</span> <span class="n">QuantumGate</span><span class="p">,</span> <span class="p">[(</span><span class="s2">&quot;spec&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)])</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">qasm</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">Hadamard</span><span class="o">.</span><span class="n">QASM</span>
+
+    <span class="nd">@qasm</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">qasm</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">qasm</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="k">pass</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">matrix</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -2657,7 +3265,10 @@
 <span class="sd">        Arbitrary keyword arguments, passed directly to the constructor :python:`__init__` of the superclass :py:class:`~qhronology.quantum.gates.QuantumGate`.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
+    <span class="n">UNIPARTITE</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">PARAMETRIZED</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="n">INVOLUTORY</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">QASM</span> <span class="o">=</span> <span class="p">{</span><span class="kc">False</span><span class="p">:</span> <span class="s2">&quot;f&quot;</span><span class="p">,</span> <span class="kc">True</span><span class="p">:</span> <span class="s2">&quot;F&quot;</span><span class="p">}</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -2673,6 +3284,14 @@
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">composite</span> <span class="o">=</span> <span class="n">composite</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">reverse</span> <span class="o">=</span> <span class="n">reverse</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">qasm</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">Fourier</span><span class="o">.</span><span class="n">QASM</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">reverse</span><span class="p">]</span>
+
+    <span class="nd">@qasm</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">qasm</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">qasm</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="k">pass</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">composite</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
@@ -2784,7 +3403,55 @@
                 <span class="p">[</span><span class="n">targets_compliment</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">targets</span><span class="p">],</span> <span class="p">[</span><span class="n">identity</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="n">operator</span><span class="p">]</span>
             <span class="p">)</span>
             <span class="n">matrix</span> <span class="o">=</span> <span class="n">tensor_product</span><span class="p">(</span><span class="o">*</span><span class="n">ordered</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">cast</span><span class="p">(</span><span class="n">matrix</span><span class="p">,</span> <span class="n">numerical</span><span class="o">=</span><span class="n">numerical</span><span class="p">,</span> <span class="n">array</span><span class="o">=</span><span class="n">array</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">cast</span><span class="p">(</span><span class="n">matrix</span><span class="p">,</span> <span class="n">numerical</span><span class="o">=</span><span class="n">numerical</span><span class="p">,</span> <span class="n">array</span><span class="o">=</span><span class="n">array</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">definition</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">return_string</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span> <span class="o">|</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="n">return_string</span> <span class="o">=</span> <span class="kc">False</span> <span class="k">if</span> <span class="n">return_string</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">return_string</span>
+
+        <span class="n">definition</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">targets</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">composite</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
+            <span class="n">definition</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="s2">&quot;gate &quot;</span>
+                <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">targets</span><span class="p">)</span> <span class="o">*</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">qasm</span><span class="si">}</span><span class="s2">&quot;</span>
+                <span class="o">+</span> <span class="s2">&quot; &quot;</span>
+                <span class="o">+</span> <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="sa">f</span><span class="s2">&quot;q_</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">targets</span><span class="p">))])</span>
+                <span class="o">+</span> <span class="s2">&quot; {&quot;</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">targets</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">targets</span><span class="p">)))</span>
+
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">reverse</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+                <span class="n">targets</span><span class="o">.</span><span class="n">reverse</span><span class="p">()</span>
+
+            <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">targets</span><span class="p">:</span>
+                <span class="n">count</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">targets</span><span class="p">)</span> <span class="o">-</span> <span class="n">t</span>
+                <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">count</span><span class="p">):</span>
+                    <span class="k">if</span> <span class="n">c</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                        <span class="n">definition</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                            <span class="s2">&quot;  &quot;</span>
+                            <span class="o">+</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">Hadamard</span><span class="o">.</span><span class="n">QASM</span><span class="si">}</span><span class="s2"> &quot;</span>
+                            <span class="o">+</span> <span class="sa">f</span><span class="s2">&quot;q_</span><span class="si">{</span><span class="n">t</span><span class="si">}</span><span class="s2">&quot;</span>
+                            <span class="o">+</span> <span class="s2">&quot;;&quot;</span>
+                        <span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">definition</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                            <span class="s2">&quot;  &quot;</span>
+                            <span class="o">+</span> <span class="sa">f</span><span class="s2">&quot;ctrl @ &quot;</span>
+                            <span class="o">+</span> <span class="sa">f</span><span class="s2">&quot;pow(</span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="o">**</span><span class="n">c</span><span class="p">)</span><span class="si">}</span><span class="s2">) @ &quot;</span>
+                            <span class="o">+</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">Phase</span><span class="p">(</span><span class="n">phase</span><span class="o">=</span><span class="n">sp</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span><span class="o">.</span><span class="n">qasm</span><span class="si">}</span><span class="s2"> &quot;</span>
+                            <span class="o">+</span> <span class="sa">f</span><span class="s2">&quot;q_</span><span class="si">{</span><span class="n">targets</span><span class="p">[</span><span class="n">t</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">c</span><span class="p">]</span><span class="si">}</span><span class="s2">, &quot;</span>
+                            <span class="o">+</span> <span class="sa">f</span><span class="s2">&quot;q_</span><span class="si">{</span><span class="n">t</span><span class="si">}</span><span class="s2">;&quot;</span>
+                        <span class="p">)</span>
+
+            <span class="n">definition</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;}&quot;</span><span class="p">)</span>
+
+        <span class="n">definition</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">definition</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">return_string</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">definition</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">definition</span><span class="p">)</span></div>
 
 
 
@@ -2838,6 +3505,10 @@
 <span class="sd">    The :python:`targets` argument must be specified as a list of numerical indices of the subsystem(s) to be measured. The number of indices must match the number of systems spanned by all given operators.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
+    <span class="n">UNIPARTITE</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">PARAMETRIZED</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">QASM</span> <span class="o">=</span> <span class="s2">&quot;measure&quot;</span>
+
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="o">*</span><span class="n">args</span><span class="p">,</span>
@@ -2856,6 +3527,14 @@
         <span class="p">)</span>
         <span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span> <span class="o">=</span> <span class="n">fix_arguments</span><span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">,</span> <span class="n">QuantumGate</span><span class="p">,</span> <span class="p">[(</span><span class="s2">&quot;spec&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)])</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">qasm</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">Measurement</span><span class="o">.</span><span class="n">QASM</span>
+
+    <span class="nd">@qasm</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">qasm</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">qasm</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="k">pass</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">operators</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">mat</span> <span class="o">|</span> <span class="n">arr</span> <span class="o">|</span> <span class="n">QuantumObject</span><span class="p">]:</span>
@@ -2919,7 +3598,18 @@
         <span class="n">dtype</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dtype</span> <span class="k">if</span> <span class="n">dtype</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">dtype</span>
         <span class="k">return</span> <span class="n">generate_identity</span><span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">num_systems</span><span class="p">,</span> <span class="n">numerical</span><span class="o">=</span><span class="n">numerical</span><span class="p">,</span> <span class="n">array</span><span class="o">=</span><span class="n">array</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span>
-        <span class="p">)</span></div>
+        <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">definition</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">return_string</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span> <span class="o">|</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="n">return_string</span> <span class="o">=</span> <span class="kc">False</span> <span class="k">if</span> <span class="n">return_string</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">return_string</span>
+
+        <span class="k">if</span> <span class="n">return_string</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">&quot;&quot;</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">)</span></div>
 
 
 
@@ -2962,7 +3652,7 @@
 <span class="sd">        Defaults to :python:`numpy.complex128`.</span>
 <span class="sd">    label : str</span>
 <span class="sd">        The unformatted string used to represent the gate in mathematical expressions.</span>
-<span class="sd">        Defaults to :python:`&quot;⊗&quot;.join([gate.label for gate in gates])`.</span>
+<span class="sd">        Defaults to :python:`&quot;⊗&quot;.join([gate.notation for gate in gates])`.</span>
 <span class="sd">    notation : str</span>
 <span class="sd">        The formatted string used to represent the gate in mathematical expressions.</span>
 <span class="sd">        When not :python:`None`, overrides the value passed to :python:`label`.</span>
@@ -2994,10 +3684,19 @@
         <span class="n">label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">notation</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">gates</span> <span class="o">=</span> <span class="p">[</span><span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">gate</span><span class="p">)</span> <span class="k">for</span> <span class="n">gate</span> <span class="ow">in</span> <span class="n">gates</span><span class="p">]</span>
+        <span class="n">gates_list</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">gate</span> <span class="ow">in</span> <span class="n">gates</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">gate</span><span class="p">,</span> <span class="s2">&quot;_gates&quot;</span><span class="p">):</span>
+                <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">gate</span><span class="o">.</span><span class="n">gates</span><span class="p">:</span>
+                    <span class="n">gates_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">g</span><span class="p">))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">gates_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">gate</span><span class="p">))</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">gates</span> <span class="o">=</span> <span class="n">flatten_list</span><span class="p">(</span><span class="n">gates_list</span><span class="p">)</span>
+        
         <span class="n">merge</span> <span class="o">=</span> <span class="kc">False</span> <span class="k">if</span> <span class="n">merge</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">merge</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">merge</span> <span class="o">=</span> <span class="n">merge</span>
-        <span class="n">label</span> <span class="o">=</span> <span class="s2">&quot;⊗&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">gate</span><span class="o">.</span><span class="n">label</span> <span class="k">for</span> <span class="n">gate</span> <span class="ow">in</span> <span class="n">gates</span><span class="p">])</span> <span class="k">if</span> <span class="n">label</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">label</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="s2">&quot;⊗&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">gate</span><span class="o">.</span><span class="n">label</span> <span class="k">if</span> <span class="n">gate</span><span class="o">.</span><span class="n">_notation</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">gate</span><span class="o">.</span><span class="n">notation</span> <span class="k">for</span> <span class="n">gate</span> <span class="ow">in</span> <span class="n">gates</span><span class="p">])</span> <span class="k">if</span> <span class="n">label</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">label</span>
         <span class="n">num_systems</span> <span class="o">=</span> <span class="nb">max</span><span class="p">([</span><span class="n">gate</span><span class="o">.</span><span class="n">num_systems</span> <span class="k">for</span> <span class="n">gate</span> <span class="ow">in</span> <span class="n">gates</span><span class="p">])</span> <span class="k">if</span> <span class="n">num_systems</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">num_systems</span>
 
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
@@ -3143,6 +3842,22 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">substitutions</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">substitutions</span><span class="p">):</span>
         <span class="k">pass</span>
 
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">exponent</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">1</span>
+
+    <span class="nd">@exponent</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">exponent</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">exponent</span><span class="p">:</span> <span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="k">pass</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">coefficient</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">1</span>
+
+    <span class="nd">@coefficient</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">coefficient</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">coefficient</span><span class="p">:</span> <span class="n">num</span> <span class="o">|</span> <span class="n">expr</span> <span class="o">|</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="k">pass</span>
+
     <span class="k">def</span><span class="w"> </span><span class="nf">matrix</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">numerical</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -3180,37 +3895,6 @@
         <span class="n">dtype</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dtype</span> <span class="k">if</span> <span class="n">dtype</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">dtype</span>
 
         <span class="n">gate</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">matrix</span><span class="p">(</span><span class="n">numerical</span><span class="o">=</span><span class="n">numerical</span><span class="p">,</span> <span class="n">array</span><span class="o">=</span><span class="n">array_intermediate</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
-
-        <span class="c1"># Exponentiate</span>
-        <span class="k">if</span> <span class="n">exponent</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">exponent</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
-            <span class="n">exponent</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">exponent</span>
-        <span class="k">if</span> <span class="n">exponent</span> <span class="o">!=</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">exponent</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">False</span><span class="p">:</span>
-            <span class="n">exponent</span> <span class="o">=</span> <span class="n">symbolize_expression</span><span class="p">(</span><span class="n">exponent</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">symbols_list</span><span class="p">)</span>
-            <span class="n">plus</span> <span class="o">=</span> <span class="n">to_numerical</span><span class="p">(</span>
-                <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">sp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">I</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">exponent</span><span class="p">))</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">numerical</span><span class="o">=</span><span class="n">numerical</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span>
-            <span class="p">)</span>
-            <span class="n">minus</span> <span class="o">=</span> <span class="n">to_numerical</span><span class="p">(</span>
-                <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">sp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">I</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">exponent</span><span class="p">))</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">numerical</span><span class="o">=</span><span class="n">numerical</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span>
-            <span class="p">)</span>
-            <span class="n">identity</span> <span class="o">=</span> <span class="n">generate_identity</span><span class="p">(</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">num_systems</span><span class="p">,</span>
-                <span class="n">numerical</span><span class="o">=</span><span class="n">numerical</span><span class="p">,</span>
-                <span class="n">array</span><span class="o">=</span><span class="n">array_intermediate</span><span class="p">,</span>
-                <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">,</span>
-            <span class="p">)</span>
-            <span class="n">gate</span> <span class="o">=</span> <span class="n">plus</span> <span class="o">*</span> <span class="n">identity</span> <span class="o">+</span> <span class="n">minus</span> <span class="o">*</span> <span class="n">gate</span>
-
-        <span class="c1"># Coefficient</span>
-        <span class="k">if</span> <span class="n">coefficient</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">coefficient</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
-            <span class="n">coefficient</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">coefficient</span>
-        <span class="k">if</span> <span class="n">coefficient</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">False</span><span class="p">:</span>
-            <span class="n">coefficient</span> <span class="o">=</span> <span class="n">symbolize_expression</span><span class="p">(</span><span class="n">coefficient</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">symbols_list</span><span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">coefficient</span> <span class="o">=</span> <span class="mi">1</span>
-        <span class="k">if</span> <span class="n">coefficient</span> <span class="o">!=</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">coefficient</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">False</span><span class="p">:</span>
-            <span class="n">coefficient</span> <span class="o">=</span> <span class="n">to_numerical</span><span class="p">(</span><span class="n">coefficient</span><span class="p">,</span> <span class="n">numerical</span><span class="o">=</span><span class="n">numerical</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
-            <span class="n">gate</span> <span class="o">=</span> <span class="n">coefficient</span> <span class="o">*</span> <span class="n">gate</span>
-
         <span class="n">gate</span> <span class="o">=</span> <span class="n">symbolize_expression</span><span class="p">(</span><span class="n">gate</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">symbols_list</span><span class="p">)</span>
 
         <span class="c1"># Substitutions</span>
@@ -3228,7 +3912,33 @@
         <span class="k">if</span> <span class="n">conjugation</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
             <span class="n">gate</span> <span class="o">=</span> <span class="n">conjugate_transpose</span><span class="p">(</span><span class="n">gate</span><span class="p">)</span>
 
-        <span class="k">return</span> <span class="n">cast</span><span class="p">(</span><span class="n">gate</span><span class="p">,</span> <span class="n">numerical</span><span class="o">=</span><span class="n">numerical</span><span class="p">,</span> <span class="n">array</span><span class="o">=</span><span class="n">array</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">cast</span><span class="p">(</span><span class="n">gate</span><span class="p">,</span> <span class="n">numerical</span><span class="o">=</span><span class="n">numerical</span><span class="p">,</span> <span class="n">array</span><span class="o">=</span><span class="n">array</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">definition</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">return_string</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">bingus</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span> <span class="o">|</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="n">return_string</span> <span class="o">=</span> <span class="kc">False</span> <span class="k">if</span> <span class="n">return_string</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">return_string</span>
+
+        <span class="n">gates</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;_gates&#39;</span><span class="p">):</span>
+            <span class="n">gates</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gates</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">gates</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+
+        <span class="n">definitions</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">gate</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">gates</span><span class="p">):</span>
+            <span class="n">definition</span> <span class="o">=</span> <span class="n">gate</span><span class="o">.</span><span class="n">definition</span><span class="p">(</span><span class="n">return_string</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">definition</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">definitions</span><span class="p">:</span>
+                <span class="n">definitions</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">definition</span><span class="p">)</span>
+
+        <span class="n">definitions</span> <span class="o">=</span> <span class="p">[</span><span class="n">definition</span> <span class="k">for</span> <span class="n">definition</span> <span class="ow">in</span> <span class="n">definitions</span> <span class="k">if</span> <span class="n">definition</span> <span class="o">!=</span> <span class="s2">&quot;&quot;</span><span class="p">]</span>
+        <span class="n">definitions</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">definitions</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">return_string</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">definitions</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">definitions</span><span class="p">)</span></div>
 
 
 
@@ -3273,7 +3983,7 @@
 <span class="sd">        Defaults to :python:`numpy.complex128`.</span>
 <span class="sd">    label : str</span>
 <span class="sd">        The unformatted string used to represent the gate in mathematical expressions.</span>
-<span class="sd">        Defaults to :python:`&quot;⊗&quot;.join([gate.label for gate in gates])`.</span>
+<span class="sd">        Defaults to :python:`&quot;⊗&quot;.join([gate.notation for gate in gates])`.</span>
 <span class="sd">    notation : str</span>
 <span class="sd">        The formatted string used to represent the gate in mathematical expressions.</span>
 <span class="sd">        When not :python:`None`, overrides the value passed to :python:`label`.</span>

@@ -1,9 +1,8 @@
 # Acquire the latest MathJax release and put it in the correct place.
 
-rm -rf ./es5
-git clone https://github.com/mathjax/MathJax.git ./mj-tmp
-mv -f ./mj-tmp/es5 ./
-rm -rf ./mj-tmp
+rm -rf ./mathjax
+git clone https://github.com/mathjax/MathJax.git ./mathjax-tmp
+mv -f ./mathjax-temp ./mathjax
 
 # https://github.com/mathjax/MathJax/blob/master/README.md#reducing-the-size-of-the-components-directory
 # Indeed, you should be able to remove everything other than ``tex-chtml.js``,

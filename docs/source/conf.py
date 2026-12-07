@@ -219,9 +219,9 @@ mathjax_path = "./js/MathJax/mathjax/tex-chtml.js"
 # mathjax_path = "./js/MathJax/mathjax/tex-mml-chtml.js"
 
 sys.path.append(os.path.relpath("./preamble/"))
-from macros_mathjax import mathjax_config as mathjax4_config
+from macros_mathjax import mathjax_config as mathjax3_config
 
-mathjax4_config |= {
+mathjax3_config |= {
   "output": {
     # "font": 'mathjax-newcm',
     # "font": 'mathjax-modern',
