@@ -3080,7 +3080,7 @@ class VisualizationMixin:
         )
 
         for k, connections in enumerate(connections_list):
-            if "METER" in family and k in self.targets:
+            if "METER" in family_list[k] and k in self.targets:
                 connections_list[k]["right"] = "classical"
 
         partitions = partition_systems(self.systems, self.boundaries)
