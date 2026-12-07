@@ -1708,10 +1708,35 @@ class QuantumCircuit(SymbolicsProperties):
 
         compiled = []
         circuit = copy.deepcopy(self)
+        columns = []
+        for index, gate in enumerate(circuit.gates):
+            column = []
+            if hasattr(gate, "_gates"):
+                column = copy.deepcopy(gate.gates)
+            else:
+                column = [copy.deepcopy(gate)]
+
+            structure = []
+            for i, g in enumerate(column):
+                if isinstance(g, Measurement):
+                    for _ in g.targets:
+                        structure.append([1])
+                elif g.UNIPARTITE is True:
+                    structure.append(1)
+                else:
+                    structure.append([1] if len(g.targets) == 0 else 1)
+
+            if structure != []:
+                if flatten_list(structure) != structure:
+                    for s in structure:
+                        columns.append(flatten_list([s]))
+                else:
+                    columns += [structure]
+
         circuit.decompactify()
 
         targets_measurements = list(set(flatten_list(
-            [gate.targets for gate in self.gates if isinstance(gate, Measurement)]
+            [gate.targets for gate in circuit.gates if isinstance(gate, Measurement)]
         )))
         num_bits = len(targets_measurements)
 
@@ -1722,21 +1747,24 @@ class QuantumCircuit(SymbolicsProperties):
 
         if headings is True:
             header.append("// Registers")
-        header.append(f"qubit[{self.num_systems}] q;")
-        num_gates = 0
+
+        header.append(f"qubit[{circuit.num_systems}] q;")
+
         num_nots = 0
-        if len(self.inputs) != 0:
+        if len(circuit.inputs) != 0:
             bitstring = encode(
                 integer=decode(circuit.input()),
-                num_systems=self.num_systems,
+                num_systems=circuit.num_systems,
                 return_type=str,
             )
             for index, bit in enumerate(bitstring):
                 if bit == "1":
                     header.append(f"{Not.QASM} q[{index}];")
                     num_nots += 1
+
         if num_bits > 0:
             header.append(f"bit[{num_bits}] c;")
+
         header.append("")
 
         for gate in circuit.gates:
@@ -1782,19 +1810,16 @@ class QuantumCircuit(SymbolicsProperties):
                     f"c[{targets_measurements.index(int(bit))}] = " + line
                 )
 
-        num_gates += len(instructions)
-
         if headings is True and len(instructions) != 0:
             instructions.insert(0, "// Instructions")
 
         if align is True:
-            header.insert(
-                2,
-                "// @columns "
-                + f"{[0] * num_nots + list(range(1 if num_nots != 0 else 0, num_gates + 1 if num_nots != 0 else num_gates))}".replace(
-                    " ", ""
-                ),
-            )
+            columns = [
+                [index + 1 if num_nots != 0 else index] * len(column)
+                for index, column in enumerate(columns)
+            ]
+            columns = flatten_list(columns)
+            header.insert(2, "// @columns " + f"{[0] * num_nots + columns}".replace(" ", ""))
 
         compiled = header + definitions + instructions
         compiled = "\n".join(compiled)
