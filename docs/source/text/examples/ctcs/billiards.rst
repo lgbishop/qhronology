@@ -367,28 +367,28 @@ Additionally, if we construct the clock so that its ground-state energy :math:`\
 
 then the operator :eq:`eq:billiards_P-CTCs_operator_orthogonalization` further reduces to
 
-.. math:: \OperatorPCTC' = \left.\OperatorPCTC\right|_{\substack{\TimeDelta = p \Dimension \TimeOrthogonalization\\ \Energy_1 = \frac{\pi\hbar}{p \Dimension \TimeOrthogonalization}(1 + 2q)}} = \left(1 - \Dimension\right)\ket{0}\bra{0}.
+.. math:: \OperatorPCTC^\prime = \left.\OperatorPCTC\right|_{\substack{\TimeDelta = p \Dimension \TimeOrthogonalization\\ \Energy_1 = \frac{\pi\hbar}{p \Dimension \TimeOrthogonalization}(1 + 2q)}} = \left(1 - \Dimension\right)\ket{0}\bra{0}.
    :label: eq:billiards_P-CTCs_operator_constrained
 
 After renormalization, the corresponding P-CTC output is then, of course, simply the vacuum state, i.e., :math:`\ket{0}`. This cannot be valid however, because the initial input state :eq:`eq:clock_density` did not include any vacuum term. So what happened to the clock?
 
 To answer this question, we can use the vacuum-including entangled state
 
-.. math:: \ket{\StatePure}^{\indices{\text{rec},\CR}} = \sqrt{\ParameterVacuum}\ket{0}^{\indices{\text{rec}}} \otimes \ket{0}^{\indices{\CR}} + \sqrt{1 - \ParameterVacuum}\ket{\qclock(0)}^{\indices{\text{rec}}} \otimes \ket{\qclock(0)}^{\indices{\CR}}, \qquad 0 \leq \ParameterVacuum \leq 1,
+.. math:: \ket{\StatePure}^{\indices{\mathrm{rec},\CR}} = \sqrt{\ParameterVacuum}\ket{0}^{\indices{\mathrm{rec}}} \otimes \ket{0}^{\indices{\CR}} + \sqrt{1 - \ParameterVacuum}\ket{\qclock(0)}^{\indices{\mathrm{rec}}} \otimes \ket{\qclock(0)}^{\indices{\CR}}, \qquad 0 \leq \ParameterVacuum \leq 1,
    :label: eq:billiards_P-CTCs_entangled
 
-as input to our circuit. Here, the state existing in the first system may be interpreted as a record of what we send into the CR system. With this entanglement, we find the P-CTC unnormalized pure-state output, corresponding to our circuit's ordinary operator :math:`\VacuumIdentity^{\indices{\text{rec}}} \otimes \OperatorPCTC^{\indices{\CR}}` from :eq:`eq:billiards_P-CTCs_operator`, to be
+as input to our circuit. Here, the state existing in the first system may be interpreted as a record of what we send into the CR system. With this entanglement, we find the P-CTC unnormalized pure-state output, corresponding to our circuit's ordinary operator :math:`\VacuumIdentity^{\indices{\mathrm{rec}}} \otimes \OperatorPCTC^{\indices{\CR}}` from :eq:`eq:billiards_P-CTCs_operator`, to be
 
 .. math::
 
    \begin{aligned}
-      \bigl(\VacuumIdentity^{\indices{\text{rec}}} \otimes \OperatorPCTC^{\indices{\CR}}\bigr) \ket{\StatePure}^{\indices{\text{rec},\CR}} &\propto \sqrt{\ParameterVacuum}\,\trace[\VacuumRotation(\TimeDelta)]\,\ket{0}^{\indices{\text{rec}}} \otimes \ket{0}^{\indices{\CR}} \\
-      &\quad + \sqrt{1 - \ParameterVacuum}\,\ket{\qclock(0)}^{\indices{\text{rec}}} \otimes \bigl[\ket{\qclock(0)} + \ket{\qclock(\TimeDelta)}\bigr]^{\indices{\CR}}.
+      \bigl(\VacuumIdentity^{\indices{\mathrm{rec}}} \otimes \OperatorPCTC^{\indices{\CR}}\bigr) \ket{\StatePure}^{\indices{\mathrm{rec},\CR}} &\propto \sqrt{\ParameterVacuum}\,\trace[\VacuumRotation(\TimeDelta)]\,\ket{0}^{\indices{\mathrm{rec}}} \otimes \ket{0}^{\indices{\CR}} \\
+      &\quad + \sqrt{1 - \ParameterVacuum}\,\ket{\qclock(0)}^{\indices{\mathrm{rec}}} \otimes \bigl[\ket{\qclock(0)} + \ket{\qclock(\TimeDelta)}\bigr]^{\indices{\CR}}.
    \end{aligned}
 
 The persistence of the entanglement means that when the record indicates that we did not send in a clock, we will not observe a clock in the CR output. Conversely, when we definitely did send in a clock, we must observe a clock exiting the CTC region, which is exactly what one intuitively expects. However, under the conditions :eq:`eq:orthogonalization_time_multiple` and :eq:`eq:billiards_P-CTCs_energy_vanish` which yield the operator :eq:`eq:billiards_P-CTCs_operator_constrained`, the entanglement of our input state :eq:`eq:billiards_P-CTCs_entangled` breaks,
 
-.. math:: \bigl(\VacuumIdentity^{\indices{\text{rec}}}\otimes\OperatorPCTC^{\prime \indices{\CR}}\bigr) \ket{\StatePure}^{\indices{\text{rec},\CR}} \propto \ket{0}^{\indices{\text{rec}}} \otimes \ket{0}^{\indices{\CR}},
+.. math:: \bigl(\VacuumIdentity^{\indices{\mathrm{rec}}}\otimes\OperatorPCTC^{\prime \indices{\CR}}\bigr) \ket{\StatePure}^{\indices{\mathrm{rec},\CR}} \propto \ket{0}^{\indices{\mathrm{rec}}} \otimes \ket{0}^{\indices{\CR}},
 
 regardless of the value of :math:`\ParameterVacuum` (provided it is non-zero). Thus, the mere presence of the interaction with the CTC in the future implies that the record subsystem will show that no clock was ever prepared, even though the initial state :eq:`eq:billiards_P-CTCs_entangled` included the possibility that a clock was there (which would show up in the record if the future interaction with the CTC was avoided).
 
