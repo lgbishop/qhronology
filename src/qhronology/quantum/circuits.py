@@ -15,12 +15,13 @@ A class for the creation of quantum circuits.
 # https://peps.python.org/pep-0749/
 from __future__ import annotations
 import copy
+from itertools import zip_longest
 from typing import Any
 
 import numpy as np
 
+from qhronology.mechanics.matrices import decode, encode
 from qhronology.mechanics.operations import densify
-from qhronology.mechanics.matrices import encode, decode
 from qhronology.quantum.gates import (
     GateInterleave,
     GateStack,
@@ -470,6 +471,190 @@ class QuantumCircuit(SymbolicsProperties):
         ):
             is_vector = False
         return is_vector
+
+    def eq(self, other: Any) -> bool:  # A == B
+        """Test for equality between the circuit's output state (:python:`A`) and :python:`other` (:python:`B`).
+        This is achieved by performing an element-wise comparison of their matrix representations.
+        Corresponds to the statement :python:`A == B`.
+        """
+        if hasattr(other, "output"):
+            return self.output() == other.output(numerical=self.numerical, array=self.array, dtype=self.dtype)
+        else:
+            try:
+                other = cast(other, numerical=self.numerical, array=self.array, dtype=self.dtype)
+            except:
+                return False
+            else:
+                return self.output() == other
+
+    def __eq__(self, other: Any) -> bool:
+        return self.eq(other)
+
+    def ne(self, other: Any) -> bool:  # A != B
+        """Test for inequality between the circuit's output state (:python:`A`) and :python:`other` (:python:`B`).
+        This is achieved by performing an element-wise comparison of their matrix representations.
+        Corresponds to the statement :python:`A != B`.
+        """
+        return not self.eq(other)
+
+    def __ne__(self, other: Any) -> bool:
+        return self.ne(other)
+
+    def contains(self, item: Any) -> bool:  # B in A
+        """Test if the element :python:`item` (:python:`B`) is in the matrix representation of the circuit's output state (:python:`A`).
+        Corresponds to the statement :python:`B in A`.
+        """
+        return item in self.output()
+
+    def __contains__(self, item: Any) -> bool:
+        return self.contains(item)
+
+    def getitem(self, index: int) -> num | expr:  # A[B]
+        """Return the element in the matrix representation of the circuit's output state (:python:`A`) located at the index :python:`index` (:python:`B`).
+        Corresponds to the list access :python:`A[B]`.
+        """
+        return self.output()[index]
+
+    def __getitem__(self, index: int) -> num | expr:
+        return self.getitem(index)
+
+    def and_(self, other: QuantumCircuit) -> QuantumCircuit:  # A & B
+        """Compose the circuit (:math:`A`) with :python:`other` (:math:`B`) by combining them with a tensor product.
+        Corresponds to the operation :python:`A & B`.
+        This method is equivalent to both :py:meth:`~qhronology.quantum.circuits.QuantumCircuit.or_` and :py:meth:`~qhronology.quantum.circuits.QuantumCircuit.xor_` and their respective operations.
+        """
+        A = copy.deepcopy(self)
+        B = copy.deepcopy(other)
+        zero_state = QuantumState(
+            form=Forms.VECTOR.value,
+            kind=Kinds.PURE.value,
+            spec=[(1, [0])],
+            dim=self.dim,
+            numerical=self.numerical,
+            array=self.array,
+            dtype=self.dtype,
+            symbols=dict(),
+            substitutions=[],
+            simplification=False,
+            conjugation=False,
+            norm=False,
+            label="0",
+            notation=None,
+            debug=False,
+        )
+        B_traces = [trace + A.num_systems for trace in B.traces]
+        B_postselections = [
+            (postselection[0], [i + A.num_systems for i in postselection[1]])
+            for postselection in B.postselections
+        ]
+
+        gate_compositions = []
+        for gate_A, gate_B in zip_longest(A.gates, B.gates):
+            if gate_A is None:
+                if isinstance(gate_B, GateInterleave):
+                    for i, g in enumerate(gate_B.gates):
+                        gate_B.gates[i].num_systems += A.num_systems
+                        gate_B.gates[i].targets = [
+                            target + A.num_systems for target in g.targets
+                        ]
+                        gate_B.gates[i].controls = [
+                            control + A.num_systems for control in g.controls
+                        ]
+                        gate_B.gates[i].anticontrols = [
+                            anticontrol + A.num_systems for anticontrol in g.anticontrols
+                        ]
+                elif isinstance(gate_B, GateStack):
+                    gate_B.gates[0].num_systems += A.num_systems
+                    gate_B.gates[0].targets = [
+                        target + A.num_systems for target in gate_B.gates[0].targets
+                    ]
+                    gate_B.gates[0].controls = [
+                        control + A.num_systems for control in gate_B.gates[0].controls
+                    ]
+                    gate_B.gates[0].anticontrols = [
+                        anticontrol + A.num_systems for anticontrol in gate_B.gates[0].anticontrols
+                    ]
+                else:
+                    gate_B.num_systems += A.num_systems
+                    gate_B.targets = [
+                        target + A.num_systems for target in gate_B.targets
+                    ]
+                    gate_B.controls = [
+                        control + A.num_systems for control in gate_B.controls
+                    ]
+                    gate_B.anticontrols = [
+                        anticontrol + A.num_systems for anticontrol in gate_B.anticontrols
+                    ]
+                gate_compositions.append(gate_B)
+            elif gate_B is None:
+                gate_compositions.append(gate_A)
+            else:
+                gate_compositions.append(GateStack(gate_A, gate_B))
+
+        return QuantumCircuit(
+            inputs=A.inputs
+            + [zero_state] * (self.num_systems_respecting - self.num_systems_inputs)
+            + B.inputs,
+            gates=gate_compositions,
+            traces=A.traces + B_traces,
+            postselections=A.postselections + B_postselections,
+            numerical=A.numerical | B.numerical,
+            array=A.array | B.array,
+            dtype=A.dtype if A.dtype == B.dtype else None,
+            symbols=A.symbols | B.symbols,
+            substitutions=A.substitutions + B.substitutions,
+            simplification=A.simplification | B.simplification,
+        )
+
+    def __and__(self, other: QuantumCircuit) -> QuantumCircuit:
+        return self.and_(other)
+
+    def mul(self, other: QuantumCircuit) -> QuantumCircuit:  # A * B
+        """Compose the circuit (:math:`A`) with :python:`other` (:math:`B`) by combining them sequentially with a matrix product.
+        Corresponds to the operation :python:`A * B`.
+        This method is equivalent to :py:meth:`~qhronology.quantum.circuits.QuantumCircuit.matmul` and its respective operation.
+        """
+        A = copy.deepcopy(self)
+        B = copy.deepcopy(other)
+        A.gates += B.gates
+        A.traces += B.traces
+        A.postselections += B.postselections
+        A.symbols |= B.symbols
+        A.substitutions += B.substitutions
+        return A
+
+    def __mul__(self, other: QuantumCircuit) -> QuantumCircuit:
+        return self.mul(other)
+
+    def matmul(self, other: QuantumCircuit) -> QuantumCircuit:  # A @ B
+        """Compose the circuit (:math:`A`) with :python:`other` (:math:`B`) by combining them sequentially with a matrix product.
+        Corresponds to the operation :python:`A @ B`.
+        This method is equivalent to :py:meth:`~qhronology.quantum.circuits.QuantumCircuit.mul` and its respective operation. See :py:meth:`~qhronology.quantum.circuits.QuantumCircuit.mul` for usage examples.
+        """
+        return self.mul(other)
+
+    def __matmul__(self, other: QuantumCircuit) -> QuantumCircuit:
+        return self.matmul(other)
+
+    def or_(self, other: QuantumCircuit) -> QuantumCircuit:  # A | B
+        """Compose the circuit (:math:`A`) with :python:`other` (:math:`B`) by combining them with a tensor product.
+        Corresponds to the operation :python:`A | B`.
+        This method is equivalent to both :py:meth:`~qhronology.quantum.circuits.QuantumCircuit.and_` and :py:meth:`~qhronology.quantum.circuits.QuantumCircuit.xor_` and their respective operations. See :py:meth:`~qhronology.quantum.circuits.QuantumCircuit.and_` for usage examples.
+        """
+        return self.and_(other)
+
+    def __or__(self, other: QuantumCircuit) -> QuantumCircuit:
+        return self.or_(other)
+
+    def xor_(self, other: QuantumCircuit) -> QuantumCircuit:  # A ^ B
+        """Compose the circuit (:math:`A`) with :python:`other` (:math:`B`) by combining them with a tensor product.
+        Corresponds to the operation :python:`A ^ B`.
+        This method is equivalent to both :py:meth:`~qhronology.quantum.circuits.QuantumCircuit.and_` and :py:meth:`~qhronology.quantum.circuits.QuantumCircuit.or_` and their respective operations. See :py:meth:`~qhronology.quantum.circuits.QuantumCircuit.and_` for usage examples.
+        """
+        return self.and_(other)
+
+    def __xor__(self, other: QuantumCircuit) -> QuantumCircuit:
+        return self.xor_(other)
 
     def input(
         self,

@@ -512,6 +512,531 @@ Read-only properties
 
    \hrulefillthick
 
+.. _`sec:docs_circuits_overloadings`:
+
+Operator overloadings
+---------------------
+
+Note that the infix operators corresponding to each of the following methods are also supported.
+
+.. automethod:: qhronology.quantum.circuits.QuantumCircuit.eq
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. automethod:: qhronology.quantum.circuits.QuantumCircuit.ne
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. automethod:: qhronology.quantum.circuits.QuantumCircuit.contains
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. automethod:: qhronology.quantum.circuits.QuantumCircuit.getitem
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. automethod:: qhronology.quantum.circuits.QuantumCircuit.and_
+
+.. The below examples are not indented (using adjustwidth instead) because otherwise the \tcblowerspaced gets extra spacing above it.
+
+.. raw:: latex
+
+   \begin{adjustwidth}{2.5em}{0cm}
+
+.. rubric:: :styleheader6:`Examples`
+
+.. raw:: latex
+
+   \begin{codetitled}{Tensor composition of GHZ state and W state generators}{}
+
+.. literalinclude:: /text/examples/docstrings/circuit_composition_tensor_generators.py
+   :language: python
+   :caption: Tensor composition of GHZ state and W state generators
+
+.. raw:: latex
+
+   \tcblowerspaced
+
+.. code:: python
+
+   >>> generator_ghz.diagram()
+
+.. raw:: latex
+
+   \includegraphics[scale=1.25, trim=-0.02cm 0.00cm 0 -0.10cm]{text_examples_docstrings_circuit_composition_tensor_generators_generator_ghz.pdf}
+   \vspace{-1\baselineskip}
+
+..
+
+   .. only:: html
+
+      .. image:: /figures/output/text_examples_docstrings_circuit_composition_tensor_generators_generator_ghz-dark.png
+         :scale: 36 %
+         :align: left
+         :class: only-dark
+
+   .. only:: html
+
+      .. image:: /figures/output/text_examples_docstrings_circuit_composition_tensor_generators_generator_ghz-light.png
+         :scale: 36 %
+         :align: left
+         :class: only-light
+
+.. code:: python
+
+   >>> generator_w.diagram()
+
+.. raw:: latex
+
+   \includegraphics[scale=1.25, trim=-0.02cm 0.00cm 0 -0.10cm]{text_examples_docstrings_circuit_composition_tensor_generators_generator_w.pdf}
+   \vspace{-1\baselineskip}
+
+..
+
+   .. only:: html
+
+      .. image:: /figures/output/text_examples_docstrings_circuit_composition_tensor_generators_generator_w-dark.png
+         :scale: 36 %
+         :align: left
+         :class: only-dark
+
+   .. only:: html
+
+      .. image:: /figures/output/text_examples_docstrings_circuit_composition_tensor_generators_generator_w-light.png
+         :scale: 36 %
+         :align: left
+         :class: only-light
+
+.. code:: python
+
+   >>> generators.diagram()
+
+.. raw:: latex
+
+   \includegraphics[scale=1.25, trim=-0.02cm 0.00cm 0 -0.10cm]{text_examples_docstrings_circuit_composition_tensor_generators_generators.pdf}
+   \vspace{-1\baselineskip}
+
+..
+
+   .. only:: html
+
+      .. image:: /figures/output/text_examples_docstrings_circuit_composition_tensor_generators_generators-dark.png
+         :scale: 36 %
+         :align: left
+         :class: only-dark
+
+   .. only:: html
+
+      .. image:: /figures/output/text_examples_docstrings_circuit_composition_tensor_generators_generators-light.png
+         :scale: 36 %
+         :align: left
+         :class: only-light
+
+.. code:: python
+
+   >>> ghz_state.print()
+   ρ_GHZ = 1/2|0,0,0⟩⟨0,0,0| + 1/2|0,0,0⟩⟨1,1,1| + 1/2|1,1,1⟩⟨0,0,0| + 1/2|1,1,1⟩⟨1,1,1|
+   >>> w_state.print()
+   ρ_W = 1/3|0,0,1⟩⟨0,0,1| + 1/3|0,0,1⟩⟨0,1,0| + 1/3|0,0,1⟩⟨1,0,0| + 1/3|0,1,0⟩⟨0,0,1| + 1/3|0,1,0⟩⟨0,1,0| + 1/3|0,1,0⟩⟨1,0,0| + 1/3|1,0,0⟩⟨0,0,1| + 1/3|1,0,0⟩⟨0,1,0| + 1/3|1,0,0⟩⟨1,0,0|
+
+.. raw:: latex
+
+   \end{codetitled}
+
+.. raw:: latex
+
+   \begin{codetitled}{Tensor composition of quantum teleportation and Bell preselection}{}
+
+.. literalinclude:: /text/examples/docstrings/circuit_composition_tensor_teleportation.py
+   :language: python
+   :caption: Tensor composition of quantum teleportation and Bell preselection
+
+.. raw:: latex
+
+   \tcblowerspaced
+
+.. code:: python
+
+   >>> teleporter.diagram(sep=(2, 1), force_separation=True)
+
+.. raw:: latex
+
+   \includegraphics[scale=1.25, trim=-0.02cm 0.00cm 0 -0.10cm]{text_examples_docstrings_circuit_composition_tensor_teleportation_teleporter.pdf}
+   \vspace{-1\baselineskip}
+
+..
+
+   .. only:: html
+
+      .. image:: /figures/output/text_examples_docstrings_circuit_composition_tensor_teleportation_teleporter-dark.png
+         :scale: 36 %
+         :align: left
+         :class: only-dark
+
+   .. only:: html
+
+      .. image:: /figures/output/text_examples_docstrings_circuit_composition_tensor_teleportation_teleporter-light.png
+         :scale: 36 %
+         :align: left
+         :class: only-light
+
+.. code:: python
+
+   >>> bell_preselection.diagram()
+
+.. raw:: latex
+
+   \includegraphics[scale=1.25, trim=-0.02cm 0.00cm 0 -0.10cm]{text_examples_docstrings_circuit_composition_tensor_teleportation_bell_preselection.pdf}
+   \vspace{-1\baselineskip}
+
+..
+
+   .. only:: html
+
+      .. image:: /figures/output/text_examples_docstrings_circuit_composition_tensor_teleportation_bell_preselection-dark.png
+         :scale: 36 %
+         :align: left
+         :class: only-dark
+
+   .. only:: html
+
+      .. image:: /figures/output/text_examples_docstrings_circuit_composition_tensor_teleportation_bell_preselection-light.png
+         :scale: 36 %
+         :align: left
+         :class: only-light
+
+.. code:: python
+
+   >>> teleporter_postselected.diagram(sep=(2, 1), force_separation=True)
+
+.. raw:: latex
+
+   \includegraphics[scale=1.25, trim=-0.02cm 0.00cm 0 -0.10cm]{text_examples_docstrings_circuit_composition_tensor_teleportation_teleporter_postselected.pdf}
+   \vspace{-1\baselineskip}
+
+..
+
+   .. only:: html
+
+      .. image:: /figures/output/text_examples_docstrings_circuit_composition_tensor_teleportation_teleporter_postselected-dark.png
+         :scale: 36 %
+         :align: left
+         :class: only-dark
+
+   .. only:: html
+
+      .. image:: /figures/output/text_examples_docstrings_circuit_composition_tensor_teleportation_teleporter_postselected-light.png
+         :scale: 36 %
+         :align: left
+         :class: only-light
+
+.. code:: python
+
+   >>> teleporting_state.print()
+   |ψ⟩ = a|0⟩ + b|1⟩
+   >>> teleported_state.print()
+   ρ = a*conjugate(a)|0⟩⟨0| + a*conjugate(b)|0⟩⟨1| + b*conjugate(a)|1⟩⟨0| + b*conjugate(b)|1⟩⟨1|
+
+.. raw:: latex
+
+   \end{codetitled}
+
+.. raw:: latex
+
+   \end{adjustwidth}
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. automethod:: qhronology.quantum.circuits.QuantumCircuit.mul
+
+.. The below examples are not indented (using adjustwidth instead) because otherwise the \tcblowerspaced gets extra spacing above it.
+
+.. raw:: latex
+
+   \begin{adjustwidth}{2.5em}{0cm}
+
+.. rubric:: :styleheader6:`Examples`
+
+.. raw:: latex
+
+   \begin{codetitled}{Multiplication composition of GHZ state and W state generators}{}
+
+.. literalinclude:: /text/examples/docstrings/circuit_composition_multiplication_generators.py
+   :language: python
+   :caption: Multiplication composition of GHZ state and W state generators
+
+.. raw:: latex
+
+   \tcblowerspaced
+
+.. code:: python
+
+   >>> generator_ghz.diagram()
+
+.. raw:: latex
+
+   \includegraphics[scale=1.25, trim=-0.02cm 0.00cm 0 -0.10cm]{text_examples_docstrings_circuit_composition_multiplication_generators_generator_ghz.pdf}
+   \vspace{-1\baselineskip}
+
+..
+
+   .. only:: html
+
+      .. image:: /figures/output/text_examples_docstrings_circuit_composition_multiplication_generators_generator_ghz-dark.png
+         :scale: 36 %
+         :align: left
+         :class: only-dark
+
+   .. only:: html
+
+      .. image:: /figures/output/text_examples_docstrings_circuit_composition_multiplication_generators_generator_ghz-light.png
+         :scale: 36 %
+         :align: left
+         :class: only-light
+
+.. code:: python
+
+   >>> generator_w.diagram()
+
+.. raw:: latex
+
+   \includegraphics[scale=1.25, trim=-0.02cm 0.00cm 0 -0.10cm]{text_examples_docstrings_circuit_composition_multiplication_generators_generator_w.pdf}
+   \vspace{-1\baselineskip}
+
+..
+
+   .. only:: html
+
+      .. image:: /figures/output/text_examples_docstrings_circuit_composition_multiplication_generators_generator_w-dark.png
+         :scale: 36 %
+         :align: left
+         :class: only-dark
+
+   .. only:: html
+
+      .. image:: /figures/output/text_examples_docstrings_circuit_composition_multiplication_generators_generator_w-light.png
+         :scale: 36 %
+         :align: left
+         :class: only-light
+
+.. code:: python
+
+   >>> generators.diagram()
+
+.. raw:: latex
+
+   \includegraphics[scale=1.25, trim=-0.02cm 0.00cm 0 -0.10cm]{text_examples_docstrings_circuit_composition_multiplication_generators_generators.pdf}
+   \vspace{-1\baselineskip}
+
+..
+
+   .. only:: html
+
+      .. image:: /figures/output/text_examples_docstrings_circuit_composition_multiplication_generators_generators-dark.png
+         :scale: 36 %
+         :align: left
+         :class: only-dark
+
+   .. only:: html
+
+      .. image:: /figures/output/text_examples_docstrings_circuit_composition_multiplication_generators_generators-light.png
+         :scale: 36 %
+         :align: left
+         :class: only-light
+
+.. code:: python
+
+   >>> output_state.print()
+   |ψ⟩ = -sqrt(3)/6|0,0,0⟩ + sqrt(6)/6|0,0,1⟩ + sqrt(6)/6|0,1,0⟩ + sqrt(3)/6|0,1,1⟩ + sqrt(6)/6|1,0,0⟩ + -sqrt(3)/3|1,1,0⟩
+
+.. raw:: latex
+
+   \end{codetitled}
+
+.. raw:: latex
+
+   \begin{codetitled}{Multiplication composition of quantum teleportation and Bell preselection}{}
+
+.. literalinclude:: /text/examples/docstrings/circuit_composition_multiplication_teleportation.py
+   :language: python
+   :caption: Multiplication composition of quantum teleportation and Bell preselection
+
+.. raw:: latex
+
+   \tcblowerspaced
+
+.. code:: python
+
+   >>> input_states.diagram(sep=(5, 1))
+
+.. raw:: latex
+
+   \includegraphics[scale=1.25, trim=-0.02cm 0.00cm 0 -0.10cm]{text_examples_docstrings_circuit_composition_multiplication_teleportation_input_states.pdf}
+   \vspace{-1\baselineskip}
+
+..
+
+   .. only:: html
+
+      .. image:: /figures/output/text_examples_docstrings_circuit_composition_multiplication_teleportation_input_states-dark.png
+         :scale: 36 %
+         :align: left
+         :class: only-dark
+
+   .. only:: html
+
+      .. image:: /figures/output/text_examples_docstrings_circuit_composition_multiplication_teleportation_input_states-light.png
+         :scale: 36 %
+         :align: left
+         :class: only-light
+
+.. code:: python
+
+   >>> bell_preparation.diagram(sep=(2, 1), force_separation=True, visible={"gates"})
+
+.. raw:: latex
+
+   \includegraphics[scale=1.25, trim=-0.02cm 0.00cm 0 -0.10cm]{text_examples_docstrings_circuit_composition_multiplication_teleportation_bell_preparation.pdf}
+   \vspace{-1\baselineskip}
+
+..
+
+   .. only:: html
+
+      .. image:: /figures/output/text_examples_docstrings_circuit_composition_multiplication_teleportation_bell_preparation-dark.png
+         :scale: 36 %
+         :align: left
+         :class: only-dark
+
+   .. only:: html
+
+      .. image:: /figures/output/text_examples_docstrings_circuit_composition_multiplication_teleportation_bell_preparation-light.png
+         :scale: 36 %
+         :align: left
+         :class: only-light
+
+.. code:: python
+
+   >>> entanglement.diagram(sep=(2, 1), force_separation=True, visible={"gates"})
+
+.. raw:: latex
+
+   \includegraphics[scale=1.25, trim=-0.02cm 0.00cm 0 -0.10cm]{text_examples_docstrings_circuit_composition_multiplication_teleportation_entanglement.pdf}
+   \vspace{-1\baselineskip}
+
+..
+
+   .. only:: html
+
+      .. image:: /figures/output/text_examples_docstrings_circuit_composition_multiplication_teleportation_entanglement-dark.png
+         :scale: 36 %
+         :align: left
+         :class: only-dark
+
+   .. only:: html
+
+      .. image:: /figures/output/text_examples_docstrings_circuit_composition_multiplication_teleportation_entanglement-light.png
+         :scale: 36 %
+         :align: left
+         :class: only-light
+
+.. code:: python
+
+   >>> measurements.diagram(sep=(2, 1), force_separation=True, visible={"gates", "outputs"})
+
+.. raw:: latex
+
+   \includegraphics[scale=1.25, trim=-0.02cm 0.00cm 0 -0.10cm]{text_examples_docstrings_circuit_composition_multiplication_teleportation_measurements.pdf}
+   \vspace{-1\baselineskip}
+
+..
+
+   .. only:: html
+
+      .. image:: /figures/output/text_examples_docstrings_circuit_composition_multiplication_teleportation_measurements-dark.png
+         :scale: 36 %
+         :align: left
+         :class: only-dark
+
+   .. only:: html
+
+      .. image:: /figures/output/text_examples_docstrings_circuit_composition_multiplication_teleportation_measurements-light.png
+         :scale: 36 %
+         :align: left
+         :class: only-light
+
+.. code:: python
+
+   >>> teleporter_postselected.diagram(sep=(2, 1), force_separation=True)
+
+.. raw:: latex
+
+   \includegraphics[scale=1.25, trim=-0.02cm 0.00cm 0 -0.10cm]{text_examples_docstrings_circuit_composition_multiplication_teleportation_teleporter_postselected.pdf}
+   \vspace{-1\baselineskip}
+
+..
+
+   .. only:: html
+
+      .. image:: /figures/output/text_examples_docstrings_circuit_composition_multiplication_teleportation_teleporter_postselected-dark.png
+         :scale: 36 %
+         :align: left
+         :class: only-dark
+
+   .. only:: html
+
+      .. image:: /figures/output/text_examples_docstrings_circuit_composition_multiplication_teleportation_teleporter_postselected-light.png
+         :scale: 36 %
+         :align: left
+         :class: only-light
+
+.. code:: python
+
+   >>> teleporting_state.print()
+   |ψ⟩ = a|0⟩ + b|1⟩
+   >>> teleported_state.print()
+   ρ = a*conjugate(a)|0⟩⟨0| + a*conjugate(b)|0⟩⟨1| + b*conjugate(a)|1⟩⟨0| + b*conjugate(b)|1⟩⟨1|
+
+.. raw:: latex
+
+   \end{codetitled}
+
+.. raw:: latex
+
+   \end{adjustwidth}
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. automethod:: qhronology.quantum.circuits.QuantumCircuit.matmul
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. automethod:: qhronology.quantum.circuits.QuantumCircuit.or_
+
+.. raw:: latex
+
+   \hrulefillthick
+
+.. automethod:: qhronology.quantum.circuits.QuantumCircuit.xor_
+
+.. raw:: latex
+
+   \hrulefillthick
+
 .. _`sec:docs_circuits_methods`:
 
 Methods
