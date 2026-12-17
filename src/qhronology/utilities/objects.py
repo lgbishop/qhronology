@@ -385,42 +385,50 @@ class QuantumObject(VisualizationMixin, SymbolicsProperties):
     def debug(self, debug: bool):
         self._debug = debug
 
-    def eq(self, other: QuantumObject) -> bool:  # A == B
+    def eq(self, other: Any) -> bool:  # A == B
         """Test for equality between the object (:python:`A`) and :python:`other` (:python:`B`).
         This is achieved by performing an element-wise comparison of their matrix representations.
         Corresponds to the statement :python:`A == B`.
         """
-        return self.output() == other.output()
+        if hasattr(other, "output"):
+            return self.output() == other.output(numerical=self.numerical, array=self.array, dtype=self.dtype)
+        else:
+            try:
+                other = cast(other, numerical=self.numerical, array=self.array, dtype=self.dtype)
+            except:
+                return False
+            else:
+                return self.output() == other
 
-    def __eq__(self, other: QuantumObject) -> bool:
+    def __eq__(self, other: Any) -> bool:
         return self.eq(other)
 
-    def ne(self, other: QuantumObject) -> bool:  # A != B
+    def ne(self, other: Any) -> bool:  # A != B
         """Test for inequality between the object (:python:`A`) and :python:`other` (:python:`B`).
         This is achieved by performing an element-wise comparison of their matrix representations.
         Corresponds to the statement :python:`A != B`.
         """
-        return self.output() != other.output()
+        return not self.eq(other)
 
-    def __ne__(self, other: QuantumObject) -> bool:
+    def __ne__(self, other: Any) -> bool:
         return self.ne(other)
 
-    def contains(self, item) -> QuantumObject:  # B in A
+    def contains(self, item: Any) -> bool:  # B in A
         """Test if the element :python:`item` (:python:`B`) is in the matrix representation of the object (:python:`A`).
         Corresponds to the statement :python:`B in A`.
         """
         return item in self.output()
 
-    def __contains__(self, item) -> QuantumObject:
-        return self.contains(other)
+    def __contains__(self, item: Any) -> bool:
+        return self.contains(item)
 
-    def getitem(self, index: int) -> QuantumObject:  # A[B]
+    def getitem(self, index: int) -> num | expr:  # A[B]
         """Return the element in the matrix representation of the object (:python:`A`) located at the index :python:`index` (:python:`B`).
         Corresponds to the list access :python:`A[B]`.
         """
         return self.output()[index]
 
-    def __getitem__(self, index: int) -> QuantumObject:
+    def __getitem__(self, index: int) -> num | expr:
         return self.getitem(index)
 
     def matrix(
