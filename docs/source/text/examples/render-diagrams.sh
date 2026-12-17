@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 PATH_INPUT="./"
 THREADS=8
+PATTERN=".diagram"
 
 rm -f ./jobs-examples.txt
 for f in $(find "$PATH_INPUT" -type f -name "*.py"); do
@@ -16,43 +17,35 @@ mapfile -t jobs < ./jobs-examples.txt
 
 for FILE in "${jobs[@]}"; do
     (
-    # FILENAME="${FILENAME##*/}" # Remove parent directories
     NAME=$(basename $FILE)
-    NAME="${NAME%.*}" # Remove extension
-    PATH_RELATIVE=$(dirname $FILE) # Get the directory of the file
+    NAME="${NAME%.*}"
+    PATH_RELATIVE=$(dirname $FILE)
     PATH_ABSOLUTE=$(realpath $FILE)
 
-    # BREAK="Output"
-    BREAK=".diagram"
-    SCRIPT="${PATH_RELATIVE}/${NAME}-truncated.py"
+    echo $FILE
+    NUM_OCCURRENCES=$(grep -c "$PATTERN" "$FILE")
+    IFS=$'\n'
+    LINES=($(grep "$PATTERN" "$FILE"))
+    unset IFS
 
-    touch "$SCRIPT"
-
-    # Read the entire file into an array
-    mapfile -t LINES < "$FILE"
-
-    # Find the first occurrence of BREAK
-    INDEX_LAST=-1
-    for i in "${!LINES[@]}"; do
-        if [[ "${LINES[i]}" == *"$BREAK"* ]]; then
-            INDEX_LAST=$i
-			break
+    for ((i=0;i<NUM_OCCURRENCES;i++)); do
+        APPEND=""
+        if [[ "${#LINES[@]}" -gt 1 ]]; then
+            APPEND="${LINES[i]%.*}"
+            NUM_DUPLICATES=$(echo ${LINES[@]} | grep -Fo "${APPEND}${PATTERN}" | wc -l)
+            if [[ "$NUM_DUPLICATES" -gt 1 ]]; then
+                COUNT=$(echo ${LINES[@]:0:i} | grep -Fo "${APPEND}${PATTERN}" | wc -l)
+                APPEND="${LINES[i]%.*}_${COUNT}"
+            fi
+            APPEND="_${APPEND}"
         fi
+        SCRIPT="${PATH_RELATIVE}/${NAME}${APPEND}-script.py"
+        awk -v s="$PATTERN" -v n=$((i+1)) 'index($0, s) { c++; if (c != n) next } { print }' "$FILE" > "$SCRIPT"
+        sed -i -e '/.print/d' "$SCRIPT"
+        PYTHONPATH="$PYTHONPATH:$(pwd)/../../../../../qhronology/src/" /run/current-system/sw/bin/python -B "$SCRIPT" > "${PATH_RELATIVE}/${NAME}${APPEND}.txt" 2>&1
+        # echo "$SCRIPT"
+        rm -f "$SCRIPT"
     done
-
-    # If a BREAK was found, write lines up to and including the last BREAK to SCRIPT
-    if [ $INDEX_LAST -ne -1 ]; then
-        for ((i=0; i<=INDEX_LAST; i++)); do
-            echo "${LINES[i]}" >> "$SCRIPT"
-        done
-    fi
-
-    echo "${PATH_ABSOLUTE%.*}-truncated.py"
-
-    cat "$SCRIPT"
-
-    PYTHONPATH="$PYTHONPATH:$(pwd)/../../../../../qhronology/src/" /run/current-system/sw/bin/python -B "${PATH_ABSOLUTE%.*}-truncated.py" > "${PATH_RELATIVE}/${NAME}.txt" 2>&1
-    rm -f "$SCRIPT"
 
     ) &
 

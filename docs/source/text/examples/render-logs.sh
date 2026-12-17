@@ -16,10 +16,9 @@ mapfile -t jobs < ./jobs-examples.txt
 
 for FILE in "${jobs[@]}"; do
     (
-    # FILENAME="${FILENAME##*/}" # Remove parent directories
     NAME=$(basename $FILE)
-    NAME="${NAME%.*}" # Remove extension
-    PATH_RELATIVE=$(dirname $FILE) # Get the directory of the file
+    NAME="${NAME%.*}"
+    PATH_RELATIVE=$(dirname $FILE)
     PATH_ABSOLUTE=$(realpath $FILE)
 
     echo "${PATH_ABSOLUTE%.*}"
