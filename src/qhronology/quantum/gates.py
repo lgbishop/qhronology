@@ -353,15 +353,21 @@ class QuantumGate(QuantumObject):
     def num_systems(self) -> int:
         """The number of systems that the gate spans.
         Must be a non-negative integer."""
-        return max(self._num_systems, max(self.targets + self.controls + self.anticontrols) + 1)
+        return max(self._num_systems, self.num_systems_min)
 
     @num_systems.setter
     def num_systems(self, num_systems: int):
-        if num_systems < max(self.targets + self.controls + self.anticontrols) + 1:
+        if num_systems < self.num_systems_min:
             raise ValueError(
                 f"""The specified number of systems ({num_systems}) is smaller than the largest index given in `targets`, `controls`, and `anticontrols`."""
             )
         self._num_systems = num_systems
+
+    @property
+    def num_systems_min(self) -> int:
+        """The minimum number of systems that the gate spans.
+        Must be a non-negative integer."""
+        return max(self.targets + self.controls + self.anticontrols) + 1
 
     @property
     def boundaries(self) -> list[int]:
@@ -3018,7 +3024,7 @@ class Measurement(QuantumGate):
     ) -> list[mat | arr]:
         """A list of matrix representations of all operators in the :python:`operators` property.
 
-        Is a read-only property.
+        This is a read-only property.
 
         This is used specifically in the :py:class:`~qhronology.quantum.circuits.QuantumCircuit` class when instances of it contain :python:`Measurement` gate instances in their :python:`gates` property.
         """
@@ -3139,18 +3145,35 @@ class GateInterleave(QuantumGate):
     ):
         gates_list = []
         for gate in gates:
-            if hasattr(gate, "_gates"):
+            if type(gate) == GateInterleave:
                 for g in gate.gates:
                     gates_list.append(copy.deepcopy(g))
+            elif type(gate) == GateStack:
+                for i, g in enumerate(gate.gates):
+                    g = copy.deepcopy(g)
+                    shift = sum([n.num_systems for n in gate.gates[0:i]])
+                    g.num_systems += shift
+                    g.targets = [target + shift for target in g.targets]
+                    g.controls = [control + shift for control in g.controls]
+                    g.anticontrols = [anticontrol + shift for anticontrol in g.anticontrols]
+                    gates_list.append(g)
             else:
                 gates_list.append(copy.deepcopy(gate))
 
         self.gates = flatten_list(gates_list)
-        
+
         merge = False if merge is None else merge
         self.merge = merge
-        label = "⊗".join([gate.label if gate._notation is None else gate.notation for gate in gates]) if label is None else label
-        num_systems = max([gate.num_systems for gate in gates]) if num_systems is None else num_systems
+        label = (
+            "⊗".join([gate.label if gate._notation is None else gate.notation for gate in gates])
+            if label is None
+            else label
+        )
+        num_systems = (
+            max([gate.num_systems for gate in self.gates])
+            if num_systems is None
+            else num_systems
+        )
 
         super().__init__(
             spec=None,
@@ -3246,19 +3269,11 @@ class GateInterleave(QuantumGate):
 
     @num_systems.setter
     def num_systems(self, num_systems: int):
-        num_systems_min = max(
-            [
-                max(gate.targets + gate.controls + gate.anticontrols) + 1
-                for gate in self.gates
-            ]
-        )
+        num_systems_min = max([gate.num_systems_min for gate in self.gates])
         if num_systems < num_systems_min:
             raise ValueError(
                 f"""One or more of the interleaved gates cannot have its number of systems set to {num_systems}."""
             )
-        else:
-            for index, gate in enumerate(self.gates):
-                self.gates[index].num_systems = num_systems
         self._num_systems = num_systems
 
     @property
@@ -3326,6 +3341,8 @@ class GateInterleave(QuantumGate):
             self.dim**self.num_systems, numerical=numerical, array=array_intermediate, dtype=dtype
         )
         for gate in self.gates:
+            gate = copy.deepcopy(gate)
+            gate.num_systems = self.num_systems
             matrix = matrix_multiplication(
                 gate.output(numerical=numerical, array=array_intermediate, dtype=dtype), matrix
             )
@@ -3452,14 +3469,57 @@ class GateStack(GateInterleave):
         label: str | None = None,
         notation: str | None = None,
     ):
-        num_systems = sum([gate.num_systems for gate in gates]) if num_systems is None else num_systems
-        super().__init__(
-            *gates,
-            merge=merge,
+
+        gates_list = []
+        for gate in gates:
+            gate = copy.deepcopy(gate)
+            if type(gate) == GateInterleave:
+                gate.gates.sort(key=lambda g: g.num_systems_min)
+                num_systems_list = []
+                for i, g in enumerate(gate.gates):
+                    g = copy.deepcopy(g)
+                    shift = -gate.gates[i - 1].num_systems_min if i > 0 else 0
+                    g.targets = [target + shift for target in g.targets]
+                    g.controls = [control + shift for control in g.controls]
+                    g.anticontrols = [anticontrol + shift for anticontrol in g.anticontrols]
+                    if i == len(gate.gates) - 1:
+                        g.num_systems = gate.num_systems - sum(num_systems_list)
+                    else:
+                        g.num_systems = g.num_systems_min
+                    num_systems_list.append(g.num_systems)
+                    gates_list.append(g)
+            elif type(gate) == GateStack:
+                for g in gate.gates:
+                    gates_list.append(copy.deepcopy(g))
+            else:
+                gates_list.append(copy.deepcopy(gate))
+
+        self.gates = flatten_list(gates_list)
+
+        merge = False if merge is None else merge
+        self.merge = merge
+        label = (
+            "⊗".join([gate.label if gate._notation is None else gate.notation for gate in gates])
+            if label is None
+            else label
+        )
+        num_systems = (
+            sum([gate.num_systems for gate in self.gates])
+            if num_systems is None
+            else num_systems
+        )
+
+        QuantumGate.__init__(
+            self,
+            spec=None,
             num_systems=num_systems,
             numerical=numerical,
             array=array,
             dtype=dtype,
+            simplification=None,
+            conjugation=False,
+            exponent=1,
+            coefficient=1,
             label=label,
             notation=notation,
         )
@@ -3524,21 +3584,10 @@ class GateStack(GateInterleave):
 
     @num_systems.setter
     def num_systems(self, num_systems: int):
-        gate_last = self.gates[-1]
-        num_systems_last_min = (
-            max(gate_last.targets + gate_last.controls + gate_last.anticontrols) + 1
-        )
-        num_systems_except_last = max(
-            0, sum([gate.num_systems for gate in self.gates[0:-1]])
-        )
-        num_systems_total_min = num_systems_last_min + num_systems_except_last
-        if num_systems < num_systems_total_min:
+        num_systems_min = sum([gate.num_systems for gate in self.gates])
+        if num_systems < num_systems_min:
             raise ValueError(
-                f"""The number of systems of the stack of gates ({num_systems_total_min}) cannot be less than the number of systems specified ({num_systems})."""
-            )
-        else:
-            self.gates[-1].num_systems = num_systems_last_min + (
-                num_systems - num_systems_total_min
+                f"""The number of systems of the stack of gates ({num_systems_min}) cannot be less than the number of systems specified ({num_systems})."""
             )
         self._num_systems = num_systems
 
@@ -3557,7 +3606,14 @@ class GateStack(GateInterleave):
             gate.output(numerical=numerical, array=array_intermediate, dtype=dtype)
             for gate in self.gates
         ]
-        matrix = tensor_product(*matrices)
+
+        identity = generate_identity(
+            self.dim, numerical=numerical, array=array_intermediate, dtype=dtype
+        )
+        matrix = tensor_product(
+            *matrices,
+            *[identity] * (self.num_systems - sum([gate.num_systems for gate in self.gates])),
+        )
         return cast(matrix, numerical=numerical, array=array, dtype=dtype)
 
 

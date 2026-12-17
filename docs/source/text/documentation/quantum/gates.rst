@@ -729,6 +729,12 @@ Read-only properties
 
    \hrulefillthick
 
+.. autoproperty:: qhronology.quantum.gates.QuantumGate.num_systems_min
+
+.. raw:: latex
+
+   \hrulefillthick
+
 .. autoproperty:: qhronology.quantum.gates.QuantumGate.qasm
 
 .. raw:: latex
